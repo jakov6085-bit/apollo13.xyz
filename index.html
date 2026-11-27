@@ -24,6 +24,8 @@
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
+            height: 100vh;
+            touch-action: manipulation;
         }
         #canvas-3d {
             position: fixed;
@@ -40,6 +42,8 @@
             text-align: center;
             border-bottom: 2px solid var(--accent);
             backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
         }
         header img {
             height: 60px;
@@ -49,23 +53,26 @@
             max-width: 900px;
             margin: 20px auto;
             padding: 20px;
+            position: relative;
+            z-index: 10;
         }
         .hero {
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 20px;
             background: linear-gradient(135deg, #111, #222);
             border-radius: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .hero h1 {
             color: #00ff00;
-            font-size: 3em;
+            font-size: 2.5em;
             margin: 0;
             text-shadow: 0 0 15px #00ff0080;
         }
-        .glow {
-            text-shadow: 0 0 15px #00ff00, 0 0 30px #00ff0040;
+        .hero p {
+            margin: 15px 0;
+            font-size: 1.1em;
         }
         button {
             background: var(--accent);
@@ -80,8 +87,9 @@
             box-shadow: 0 0 20px rgba(243,186,47,0.5);
             transition: all 0.3s;
             width: 100%;
+            z-index: 100;
         }
-        button:hover {
+        button:hover, button:active {
             background: #ffcc00;
             transform: scale(1.05);
         }
@@ -105,22 +113,23 @@
         .stat-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin: 30px 0;
+            gap: 10px;
+            margin: 20px 0;
         }
         .stat {
             text-align: center;
-            font-size: 1.5em;
+            font-size: 1.3em;
             font-weight: bold;
             color: #00ccff;
         }
         .payment-step {
-            margin: 30px auto;
+            margin: 20px auto;
             padding: 20px;
             background: #222;
-            border-radius: 10px;
+            border-radius: 12px;
             max-width: 500px;
             display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
         }
         .payment-step input, .payment-step select, .payment-step .address-box {
             width: 100%;
@@ -131,63 +140,76 @@
             background: #333;
             color: #00ff00;
             font-family: monospace;
+            font-size: 0.95em;
         }
         .address-box {
             word-break: break-all;
             font-size: 0.9em;
             text-align: center;
+            padding: 14px;
+            border: 1px solid #00cc00;
+            color: #00ff00;
         }
         .hash {
             color: #00ccff;
             font-size: 0.9em;
+            text-decoration: underline;
+            cursor: pointer;
         }
         footer {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
             color: #666;
             font-size: 0.9em;
         }
         .wallet-icons {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 25px;
             margin: 20px 0;
             flex-wrap: wrap;
         }
         .wallet-icons img {
-            height: 40px;
-            opacity: 0.7;
+            height: 36px;
+            opacity: 0.8;
             transition: opacity 0.3s;
-            border-radius: 8px;
         }
         .wallet-icons img:hover {
             opacity: 1;
         }
-        .welcome-msg {
+        .status-box {
+            margin: 20px 0;
+            padding: 15px;
             background: #0a300a;
             border: 1px solid #00cc00;
-            padding: 15px;
             border-radius: 10px;
-            margin: 20px 0;
             color: #00ff00;
             font-weight: bold;
             display: none;
-        }
-        .whitepaper {
-            background: var(--glass);
-            border-radius: 16px;
-            padding: 30px;
-            margin: 40px 0;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-        }
-        .whitepaper h2 {
-            color: #00ccff;
             text-align: center;
-            margin-bottom: 20px;
         }
-        .whitepaper p {
-            margin: 15px 0;
-            line-height: 1.6;
+        #live-claims {
+            background: #000;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: monospace;
+            height: 110px;
+            overflow: auto;
+            color: #00ff00;
+            font-size: 0.9em;
+        }
+        .story {
+            background: var(--card);
+            padding: 12px;
+            border-radius: 10px;
+            width: 270px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .stories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
         }
     </style>
 </head>
@@ -204,29 +226,16 @@
     <div class="glass-card stat-grid">
         <div><span id="user-count">3,174</span><br>Active Users</div>
         <div><span id="claim-count">14,209</span><br>Claims This Week</div>
-        <div><span id="drop-left">762</span><br>Tokens Remaining</div>
+        <div><span id="drop-left">762</span><br>Tokens Left</div>
     </div>
 
     <div class="hero">
-        <h1 class="glow">🚀 Unlock Your Airdrop: $10–$500 Required</h1>
+        <h1 class="glow">🚀 Unlock Your Airdrop</h1>
         <p>Activate your multi-chain reward by completing a small verification payment. Instant unlock. 100% secure.</p>
-        <button class="pulse" onclick="startPayment()">Pay & Unlock Now</button>
-        <div id="status" style="margin:20px 0; font-weight:bold; color:#00ff00;">Status: Awaiting activation...</div>
-        <div id="welcomeMsg" class="welcome-msg"></div>
+        <button class="pulse" onclick="startPaymentFlow()">Pay & Unlock Now</button>
+        <div id="status" style="margin:20px 0; font-weight:bold; color:#00ff00; text-align:center;">Status: Awaiting activation...</div>
     </div>
 
-    <div class="wallet-icons">
-        <img src="assets/img/metamask.svg" alt="MetaMask" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg';" title="MetaMask">
-        <img src="assets/img/phantom.png" alt="Phantom" onerror="this.src='https://phantom.app/img/logo.png';" title="Phantom">
-        <img src="assets/img/okx.png" alt="OKX" onerror="this.src='https://okx.com/cdn/assets/imgs/26A/6B37D3A56B5A3E3C.png';" title="OKX">
-        <img src="assets/img/trust.svg" alt="Trust Wallet" onerror="this.src='https://trustwallet.com/assets/img/trust_logo.svg';" title="Trust Wallet">
-        <img src="assets/img/revolut.svg" alt="Revolut" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/4/49/Revolut_Logo.svg';" title="Revolut">
-    </div>
-
-    <h2 style="text-align: center;">Recent Unlock Confirmations</h2>
-    <div id="live-claims"></div>
-
-    <!-- STEP 1: Choose Network & Amount -->
     <div id="step1" class="payment-step">
         <h3>🔐 Step 1: Select Network & Amount</h3>
         <select id="paymentNetwork">
@@ -250,46 +259,40 @@
             <option value="400">$400</option>
             <option value="500">$500</option>
         </select>
-        <button type="button" onclick="showDepositAddress()">Continue →</button>
+        <button type="button" onclick="showDeposit()">Continue →</button>
     </div>
 
-    <!-- STEP 2: Show Deposit Address -->
     <div id="step2" class="payment-step">
         <h3>🏦 Step 2: Send Payment</h3>
-        <p>Send <strong id="amountDisplay"></strong> to the address below:</p>
+        <p>Send <strong id="amountDisplay"></strong> to this address:</p>
         <div class="address-box" id="depositAddress"></div>
-        <p>After sending, you will be asked to submit your transaction hash (TXID).</p>
-        <button type="button" onclick="requestTxHash()">I Have Sent the Payment</button>
+        <button type="button" onclick="askForTx()">I Have Sent the Payment</button>
     </div>
 
-    <!-- STEP 3: Enter TX Hash -->
     <div id="step3" class="payment-step">
-        <h3>🔍 Step 3: Submit Transaction Hash</h3>
-        <p>Paste your TXID to begin verification:</p>
-        <input type="text" id="txHash" placeholder="Enter your transaction hash (e.g. 0x... or 5K...)" />
-        <button type="button" onclick="verifyTx()">Submit & Verify</button>
+        <h3>🔍 Step 3: Submit TX Hash</h3>
+        <p>Paste your transaction ID:</p>
+        <input type="text" id="txHash" placeholder="Enter TXID (e.g. 0x... or 5K...)" />
+        <button type="button" onclick="startVerification()">Submit & Verify</button>
     </div>
 
-    <!-- STEP 4: Verification In Progress -->
     <div id="step4" class="payment-step">
         <h3>⏳ Verification in Progress</h3>
         <p>Your transaction is being verified. This usually takes 1–2 minutes.</p>
         <div id="verificationStatus">🔹 Checking blockchain...</div>
     </div>
 
-    <div class="whitepaper">
-        <h2>📄 Apolo13 Whitepaper 2026</h2>
-        <p><strong>Apolo13</strong> is a decentralized airdrop activation engine powered by AI-driven distribution algorithms and blockchain verification protocols.</p>
-        <p>Unlike traditional giveaways, Apolo13 uses a <strong>Proof-of-Activation</strong> model: users pay a small verification fee to confirm legitimacy and unlock multi-chain rewards.</p>
-        <p>All fees are used to sustain the network, fund future drops, and ensure only serious participants gain access.</p>
-        <p>Our smart contract system auto-distributes BNB, ETH, SOL, BTC, AVAX, and BCH to verified wallets within 2 minutes of activation.</p>
-        <p>Backed by leading Web3 security auditors and hosted on a decentralized CDN, Apolo13 is the future of fair, secure, and scalable token distribution.</p>
-        <p>No scams. No fraud. Only verified transactions.</p>
+    <h2 style="text-align: center; margin:20px 0;">Recent Unlock Confirmations</h2>
+    <div id="live-claims"></div>
+
+    <div class="wallet-icons">
+        <img src="assets/img/metamask.svg" alt="MetaMask" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg';">
+        <img src="assets/img/phantom.png" alt="Phantom" onerror="this.src='https://phantom.app/img/logo.png';">
     </div>
 </div>
 
 <footer>
-    &copy; 2026 Apolo13. All rights reserved. Powered by Web3 Intelligence.
+    &copy; 2026 Apolo13. All rights reserved.
 </footer>
 
 <script>
@@ -308,44 +311,23 @@
         "0x9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e"
     ];
 
-    // === 3D ORB ===
-    window.addEventListener("load", () => {
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.getElementById("canvas-3d").appendChild(renderer.domElement);
+    // === LAŽNI PODACI ===
+    const FAKE_ADDRESSES = ["0x3aB...f12", "0x8cD...a99", "0x1fE...k44", "0x9nM...x77"];
+    const claimsLog = document.getElementById("live-claims");
+    const fakeClaims = [
+        () => `${FAKE_ADDRESSES[0]} → $30 paid → 0.5 BNB ✅`,
+        () => `${FAKE_ADDRESSES[1]} → $50 paid → 1.2 SOL ✅`,
+        () => `${FAKE_ADDRESSES[2]} → $100 paid → 0.3 ETH ✅`,
+        () => `${FAKE_ADDRESSES[3]} → $200 paid → 0.05 BTC ✅`
+    ];
 
-        const geometry = new THREE.SphereGeometry(5, 32, 32);
-        const material = new THREE.MeshPhongMaterial({
-            color: 0xf3ba2f,
-            emissive: 0x885500,
-            shininess: 100,
-            transparent: true,
-            opacity: 0.8
-        });
-        const sphere = new THREE.Mesh(geometry, material);
-        scene.add(sphere);
-
-        const light = new THREE.PointLight(0xffffff, 1, 100);
-        light.position.set(10, 10, 10);
-        scene.add(light);
-
-        camera.position.z = 15;
-
-        function animate() {
-            requestAnimationFrame(animate);
-            sphere.rotation.x += 0.005;
-            sphere.rotation.y += 0.01;
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        window.addEventListener("mousemove", (e) => {
-            sphere.position.x = (e.clientX - window.innerWidth / 2) * 0.01;
-            sphere.position.y = -(e.clientY - window.innerHeight / 2) * 0.01;
-        });
-    });
+    // === LAŽNE ISPLATE ===
+    setInterval(() => {
+        const entry = fakeClaims[Math.floor(Math.random() * fakeClaims.length)]();
+        const hash = FAKE_HASHES[Math.floor(Math.random() * FAKE_HASHES.length)];
+        claimsLog.innerHTML += `<div>[${new Date().toLocaleTimeString()}] ${entry} <span class="hash">${hash.slice(0,8)}...${hash.slice(-6)}</span></div>`;
+        claimsLog.scrollTop = claimsLog.scrollHeight;
+    }, 3000);
 
     // === LAŽNI BROJAČI ===
     setInterval(() => {
@@ -354,30 +336,14 @@
         document.getElementById("drop-left").innerText = (700 + Math.random() * 300).toFixed(0);
     }, 5000);
 
-    // === LAŽNE ISPLATE ===
-    const claimsLog = document.getElementById("live-claims");
-    const fakeClaims = [
-        () => `0x3aB...f12 → $30 paid → 0.5 BNB ✅`,
-        () => `0x8cD...a99 → $50 paid → 1.2 SOL ✅`,
-        () => `0x1fE...k44 → $100 paid → 0.3 ETH ✅`,
-        () => `0x9nM...x77 → $200 paid → 0.05 BTC ✅`
-    ];
-
-    setInterval(() => {
-        const entry = fakeClaims[Math.floor(Math.random() * fakeClaims.length)]();
-        const hash = FAKE_HASHES[Math.floor(Math.random() * FAKE_HASHES.length)];
-        claimsLog.innerHTML += `<div>[${new Date().toLocaleTimeString()}] ${entry} <span class="hash">(Tx: ${hash.slice(0,8)}...${hash.slice(-6)})</span></div>`;
-        claimsLog.scrollTop = claimsLog.scrollHeight;
-    }, 3000);
-
-    // === STEP 1: Start Payment ===
-    function startPayment() {
-        document.getElementById("step1").style.display = "block";
+    // === STEP 1: Start Flow ===
+    function startPaymentFlow() {
         document.getElementById("status").innerText = "Step 1: Select your network and amount.";
+        document.getElementById("step1").style.display = "block";
     }
 
     // === STEP 2: Show Deposit Address ===
-    function showDepositAddress() {
+    function showDeposit() {
         const network = document.getElementById("paymentNetwork").value;
         const amount = document.getElementById("paymentAmount").value;
         const address = ADDRESSES[network];
@@ -390,15 +356,15 @@
         document.getElementById("status").innerText = `Step 2: Send $${amount} to ${network} address.`;
     }
 
-    // === STEP 3: Request TX Hash ===
-    function requestTxHash() {
+    // === STEP 3: Ask for TX Hash ===
+    function askForTx() {
         document.getElementById("step2").style.display = "none";
         document.getElementById("step3").style.display = "block";
-        document.getElementById("status").innerText = "Step 3: Submit your transaction hash for verification.";
+        document.getElementById("status").innerText = "Step 3: Submit your transaction hash.";
     }
 
-    // === STEP 4: Verify TX & Fake Process ===
-    function verifyTx() {
+    // === STEP 4: Start Verification ===
+    function startVerification() {
         const tx = document.getElementById("txHash").value.trim();
         if (!tx) {
             alert("Please enter a valid transaction hash.");
@@ -407,7 +373,7 @@
 
         document.getElementById("step3").style.display = "none";
         document.getElementById("step4").style.display = "block";
-        document.getElementById("status").innerText = "Step 4: Verifying your transaction...";
+        document.getElementById("status").innerText = "Step 4: Verifying transaction...";
 
         const statusDiv = document.getElementById("verificationStatus");
 
@@ -425,7 +391,7 @@
             }, 1000);
         }, 6000);
 
-        // Log payment
+        // Log
         localStorage.setItem(`apolo13_paid_${Date.now()}`, `network:${document.getElementById("paymentNetwork").value}|amount:${document.getElementById("paymentAmount").value}|tx:${tx}`);
     }
 </script>
