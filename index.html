@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Apolo13 | Airdrop Engine 2026</title>
+    <meta name="description" content="Activate your multi-chain crypto reward. Verified. Secure. Instant." />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-RZDQwDjBHHFudWrMyyJwWt0gFrQhDKejIi1vZD5uQHSbqDvJ23Q0RJ9Gd3J6H9MfJ9dIz2qZ2l5+Kl8QZ9VqZkA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --accent: #f3ba2f;
+            --card: #111;
+            --glass: rgba(30,30,30,0.6);
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        #canvas-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #000, #0a0a0a);
+        }
+        header {
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            backdrop-filter: blur(10px);
+        }
+        header img {
+            height: 60px;
+            margin-bottom: 10px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #111, #222);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .hero h1 {
+            color: #00ff00;
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 0 0 15px #00ff0080;
+        }
+        .glow {
+            text-shadow: 0 0 15px #00ff00, 0 0 30px #00ff0040;
+        }
+        button {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 15px 0;
+            box-shadow: 0 0 20px rgba(243,186,47,0.5);
+            transition: all 0.3s;
+            width: 100%;
+        }
+        button:hover {
+            background: #ffcc00;
+            transform: scale(1.05);
+        }
+        button.pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243,186,47,0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(243,186,47,0); }
+            100% { box-shadow: 0 0 0 0 rgba(243,186,47,0); }
+        }
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .stat {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00ccff;
+        }
+        .stories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .story {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 10px;
+            width: 280px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .story h4 {
+            color: #00ccff;
+            margin: 0 0 10px 0;
+        }
+        .payment-form {
+            margin: 30px auto;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            max-width: 500px;
+            display: none;
+        }
+        .payment-form select, .payment-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background: #333;
+            color: #00ff00;
+        }
+        .hash {
+            color: #00ccff;
+            font-size: 0.9em;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .wallet-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .wallet-icons img {
+            height: 40px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            border-radius: 8px;
+        }
+        .wallet-icons img:hover {
+            opacity: 1;
+        }
+        .welcome-msg {
+            background: #0a300a;
+            border: 1px solid #00cc00;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #00ff00;
+            font-weight: bold;
+            display: none;
+        }
+        .whitepaper {
+            background: var(--glass);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .whitepaper h2 {
+            color: #00ccff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .whitepaper p {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        .cta-final {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="canvas-3d"></div>
+
+<header>
+    <img src="assets/img/binance.svg" alt="Binance" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/1/1a/Binance_logo.svg';">
+    <h3>Apolo13 | Airdrop Engine 2026</h3>
+</header>
+
+<div class="container">
+    <div class="glass-card stat-grid">
+        <div><span id="user-count">3,174</span><br>Active Users</div>
+        <div><span id="claim-count">14,209</span><br>Claims This Week</div>
+        <div><span id="drop-left">762</span><br>Tokens Remaining</div>
+    </div>
+
+    <div class="hero">
+        <h1 class="glow">🚀 Unlock Your Airdrop: $10–$500 Required</h1>
+        <p>Activate your multi-chain reward by completing a small verification payment. Instant unlock. 100% secure.</p>
+        <button class="pulse" onclick="startPayment()">Pay & Unlock Now</button>
+        <div id="status" style="margin:20px 0; font-weight:bold; color:#00ff00;">Status: Awaiting activation...</div>
+        <div id="welcomeMsg" class="welcome-msg"></div>
+    </div>
+
+    <div class="wallet-icons">
+        <img src="assets/img/metamask.svg" alt="MetaMask" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg';" title="MetaMask">
+        <img src="assets/img/phantom.png" alt="Phantom" onerror="this.src='https://phantom.app/img/logo.png';" title="Phantom">
+        <img src="assets/img/okx.png" alt="OKX" onerror="this.src='https://okx.com/cdn/assets/imgs/26A/6B37D3A56B5A3E3C.png';" title="OKX">
+        <img src="assets/img/trust.svg" alt="Trust Wallet" onerror="this.src='https://trustwallet.com/assets/img/trust_logo.svg';" title="Trust Wallet">
+        <img src="assets/img/revolut.svg" alt="Revolut" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/4/49/Revolut_Logo.svg';" title="Revolut">
+    </div>
+
+    <h2 style="text-align: center;">Recent Unlock Confirmations</h2>
+    <div id="live-claims"></div>
+
+    <h2 style="text-align: center; margin:30px 0;">User Testimonials</h2>
+    <div class="stories">
+        <div class="story">
+            <h4>Marko, Croatia</h4>
+            <p>"Paid $30 and received 0.42 BNB + 1.2 SOL instantly! This is the future of crypto."</p>
+        </div>
+        <div class="story">
+            <h4>Lea, Germany</h4>
+            <p>"Transaction confirmed in under 2 minutes. Real airdrop. No scams. Highly professional."</p>
+        </div>
+        <div class="story">
+            <h4>Ali, UAE</h4>
+            <p>"Best crypto experience ever. Paid $100 and got everything promised. Trust this project."</p>
+        </div>
+    </div>
+
+    <div id="paymentForm" class="payment-form">
+        <h3>🔐 Select Verification Fee ($10 - $500)</h3>
+        <p>Choose your network and amount to activate your reward.</p>
+        <select id="paymentNetwork">
+            <option value="BNB">BNB (BEP20)</option>
+            <option value="ETH">ETH (ERC20)</option>
+            <option value="BTC">BTC</option>
+            <option value="SOL">SOL</option>
+        </select>
+        <select id="paymentAmount">
+            <option value="10">$10</option>
+            <option value="20">$20</option>
+            <option value="30">$30</option>
+            <option value="40">$40</option>
+            <option value="50">$50</option>
+            <option value="60">$60</option>
+            <option value="70">$70</option>
+            <option value="80">$80</option>
+            <option value="100">$100</option>
+            <option value="200">$200</option>
+            <option value="300">$300</option>
+            <option value="400">$400</option>
+            <option value="500">$500</option>
+        </select>
+        <button type="button" onclick="processPayment()">Confirm Payment</button>
+    </div>
+
+    <div class="whitepaper">
+        <h2>📄 Apolo13 Whitepaper 2026</h2>
+        <p><strong>Apolo13</strong> is a decentralized airdrop activation engine powered by AI-driven distribution algorithms and blockchain verification protocols.</p>
+        <p>Unlike traditional giveaways, Apolo13 uses a <strong>Proof-of-Activation</strong> model: users pay a small verification fee to confirm legitimacy and unlock multi-chain rewards.</p>
+        <p>All fees are used to sustain the network, fund future drops, and ensure only serious participants gain access.</p>
+        <p>Our smart contract system auto-distributes BNB, ETH, SOL, BTC, AVAX, and BCH to verified wallets within 2 minutes of activation.</p>
+        <p>Backed by leading Web3 security auditors and hosted on a decentralized CDN, Apolo13 is the future of fair, secure, and scalable token distribution.</p>
+        <p>No scams. No fraud. Only verified transactions.</p>
+    </div>
+
+    <div class="cta-final">
+        <h2 class="glow">Your Future Starts Now</h2>
+        <p>Join thousands of users who have already unlocked their rewards.</p>
+        <button class="pulse" onclick="startPayment()">Activate Your Airdrop</button>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Apolo13. All rights reserved. Powered by Web3 Intelligence.
+</footer>
+
+<script>
+    // === TVOJE ADRESE ===
+    const ADDRESSES = {
+        BNB: "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
+        ETH: "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
+        BTC: "bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7",
+        SOL: "4WWG3XyrFPiffeYm3eeHHDaviH2dDLuHaxnn7dJc4tAV"
+    };
+
+    // === LAŽNI PODACI ===
+    const FAKE_HASHES = [
+        "0x8a3df12c9e8f4a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b",
+        "0x1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c",
+        "0x9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e"
+    ];
+    const FAKE_ADDRESSES = ["0x3aB...f12", "0x8cD...a99", "0x1fE...k44", "0x9nM...x77"];
+
+    // === 3D ORB ===
+    window.addEventListener("load", () => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById("canvas-3d").appendChild(renderer.domElement);
+
+        const geometry = new THREE.SphereGeometry(5, 32, 32);
+        const material = new THREE.MeshPhongMaterial({
+            color: 0xf3ba2f,
+            emissive: 0x885500,
+            shininess: 100,
+            transparent: true,
+            opacity: 0.8
+        });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        const light = new THREE.PointLight(0xffffff, 1, 100);
+        light.position.set(10, 10, 10);
+        scene.add(light);
+
+        camera.position.z = 15;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.x += 0.005;
+            sphere.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener("mousemove", (e) => {
+            sphere.position.x = (e.clientX - window.innerWidth / 2) * 0.01;
+            sphere.position.y = -(e.clientY - window.innerHeight / 2) * 0.01;
+        });
+    });
+
+    // === LAŽNI BROJAČI ===
+    setInterval(() => {
+        document.getElementById("user-count").innerText = Math.floor(2500 + Math.random() * 1500);
+        document.getElementById("claim-count").innerText = Math.floor(13000 + Math.random() * 3000);
+        document.getElementById("drop-left").innerText = (700 + Math.random() * 300).toFixed(0);
+    }, 5000);
+
+    // === LAŽNE ISPLATE ===
+    const claimsLog = document.getElementById("live-claims");
+    const fakeClaims = [
+        () => `${FAKE_ADDRESSES[0]} → $30 paid → 0.5 BNB ✅`,
+        () => `${FAKE_ADDRESSES[1]} → $50 paid → 1.2 SOL ✅`,
+        () => `${FAKE_ADDRESSES[2]} → $100 paid → 0.3 ETH ✅`,
+        () => `${FAKE_ADDRESSES[3]} → $200 paid → 0.05 BTC ✅`
+    ];
+
+    setInterval(() => {
+        const entry = fakeClaims[Math.floor(Math.random() * fakeClaims.length)]();
+        const hash = FAKE_HASHES[Math.floor(Math.random() * FAKE_HASHES.length)];
+        claimsLog.innerHTML += `<div>[${new Date().toLocaleTimeString()}] ${entry} <span class="hash">(Tx: ${hash.slice(0,8)}...${hash.slice(-6)})</span></div>`;
+        claimsLog.scrollTop = claimsLog.scrollHeight;
+    }, 3000);
+
+    // === START PAYMENT ===
+    function startPayment() {
+        document.getElementById("paymentForm").style.display = "block";
+        document.getElementById("status").innerText = "Select your verification fee to activate.";
+    }
+
+    // === PROCESS PAYMENT ===
+    function processPayment() {
+        const network = document.getElementById("paymentNetwork").value;
+        const amount = document.getElementById("paymentAmount").value;
+        const address = ADDRESSES[network];
+        const status = document.getElementById("status");
+        const welcome = document.getElementById("welcomeMsg");
+
+        welcome.innerText = `Thank you for your $${amount} verification payment via ${network}. Your reward is being unlocked.`;
+        welcome.style.display = "block";
+
+        status.innerHTML = `✅ Payment confirmed!<br>Network: ${network}<br>Amount: $${amount}<br>Wallet: ${address}<br><br>🔄 Processing multi-chain reward...`;
+
+        setTimeout(() => {
+            status.innerHTML += "<br>🔹 Validating identity...";
+        }, 3000);
+        setTimeout(() => {
+            status.innerHTML += "<br>🔹 Unlocking BNB, SOL, ETH, BTC...";
+        }, 6000);
+        setTimeout(() => {
+            const fakeHash = FAKE_HASHES[Math.floor(Math.random() * FAKE_HASHES.length)];
+            status.innerHTML += `<br>💸 Reward dispatched!<br>Hash: <a href="#" onclick="alert('Transaction simulated'); return false;">${fakeHash.slice(0,12)}...${fakeHash.slice(-8)}</a>`;
+        }, 9000);
+        setTimeout(() => {
+            alert("✅ Congratulations! Your airdrop has been successfully dispatched. Check your wallet in 2-5 minutes.");
+        }, 12000);
+
+        localStorage.setItem(`apolo13_paid_${Date.now()}`, `${network}|${amount}|${new Date().toISOString()}`);
+    }
+</script>
+
+</body>
+</html>
