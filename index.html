@@ -13,11 +13,12 @@
             --accent: #f3ba2f;
             --card: #111;
             --glass: rgba(30,30,30,0.6);
+            --border: rgba(255,215,0,0.2);
         }
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'Segoe UI', Arial, sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
             padding: 0;
             overflow-x: hidden;
@@ -25,7 +26,6 @@
             -webkit-user-select: none;
             user-select: none;
             height: 100vh;
-            touch-action: manipulation;
         }
         #canvas-3d {
             position: fixed;
@@ -37,17 +37,22 @@
             background: linear-gradient(135deg, #000, #0a0a0a);
         }
         header {
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.9);
             padding: 20px;
             text-align: center;
             border-bottom: 2px solid var(--accent);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             position: relative;
             z-index: 10;
         }
         header img {
             height: 60px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+        }
+        header h3 {
+            margin: 0;
+            font-size: 1.1em;
+            color: #ccc;
         }
         .container {
             max-width: 900px;
@@ -73,6 +78,7 @@
         .hero p {
             margin: 15px 0;
             font-size: 1.1em;
+            color: #ccc;
         }
         button {
             background: var(--accent);
@@ -104,7 +110,7 @@
         .glass-card {
             background: var(--glass);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,215,0,0.2);
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 20px;
             margin: 20px 0;
@@ -124,31 +130,55 @@
         }
         .payment-step {
             margin: 20px auto;
-            padding: 20px;
-            background: #222;
-            border-radius: 12px;
+            padding: 25px;
+            background: #1a1a1a;
+            border-radius: 16px;
             max-width: 500px;
             display: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,215,0,0.1);
         }
-        .payment-step input, .payment-step select, .payment-step .address-box {
+        .payment-step h3 {
+            color: #00ccff;
+            margin-top: 0;
+            text-align: center;
+        }
+        .payment-step select, .payment-step input {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             margin: 10px 0;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             background: #333;
             color: #00ff00;
-            font-family: monospace;
-            font-size: 0.95em;
+            font-size: 1em;
         }
         .address-box {
-            word-break: break-all;
-            font-size: 0.9em;
-            text-align: center;
-            padding: 14px;
+            background: #000;
             border: 1px solid #00cc00;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: monospace;
+            font-size: 0.95em;
             color: #00ff00;
+            text-align: center;
+            word-break: break-all;
+            margin: 15px 0;
+        }
+        .copy-btn {
+            background: #00cc00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background: #00ff00;
         }
         .hash {
             color: #00ccff;
@@ -177,17 +207,6 @@
         .wallet-icons img:hover {
             opacity: 1;
         }
-        .status-box {
-            margin: 20px 0;
-            padding: 15px;
-            background: #0a300a;
-            border: 1px solid #00cc00;
-            border-radius: 10px;
-            color: #00ff00;
-            font-weight: bold;
-            display: none;
-            text-align: center;
-        }
         #live-claims {
             background: #000;
             padding: 12px;
@@ -211,6 +230,13 @@
             gap: 15px;
             justify-content: center;
         }
+        .status-text {
+            margin: 15px 0;
+            font-weight: bold;
+            color: #00ff00;
+            text-align: center;
+            font-size: 1.1em;
+        }
     </style>
 </head>
 <body>
@@ -233,9 +259,10 @@
         <h1 class="glow">🚀 Unlock Your Airdrop</h1>
         <p>Activate your multi-chain reward by completing a small verification payment. Instant unlock. 100% secure.</p>
         <button class="pulse" onclick="startPaymentFlow()">Pay & Unlock Now</button>
-        <div id="status" style="margin:20px 0; font-weight:bold; color:#00ff00; text-align:center;">Status: Awaiting activation...</div>
+        <div id="status" class="status-text">Status: Awaiting activation...</div>
     </div>
 
+    <!-- STEP 1: Select Network & Amount -->
     <div id="step1" class="payment-step">
         <h3>🔐 Step 1: Select Network & Amount</h3>
         <select id="paymentNetwork">
@@ -262,24 +289,28 @@
         <button type="button" onclick="showDeposit()">Continue →</button>
     </div>
 
+    <!-- STEP 2: Show Deposit Address -->
     <div id="step2" class="payment-step">
         <h3>🏦 Step 2: Send Payment</h3>
-        <p>Send <strong id="amountDisplay"></strong> to this address:</p>
+        <p>Send <strong id="amountDisplay"></strong> to the address below:</p>
         <div class="address-box" id="depositAddress"></div>
+        <button class="copy-btn" onclick="copyAddress()">📋 Copy Address</button>
         <button type="button" onclick="askForTx()">I Have Sent the Payment</button>
     </div>
 
+    <!-- STEP 3: Enter TX Hash -->
     <div id="step3" class="payment-step">
         <h3>🔍 Step 3: Submit TX Hash</h3>
-        <p>Paste your transaction ID:</p>
-        <input type="text" id="txHash" placeholder="Enter TXID (e.g. 0x... or 5K...)" />
+        <p>Paste your transaction ID to begin verification:</p>
+        <input type="text" id="txHash" placeholder="Enter full TXID (e.g. 0x...)" />
         <button type="button" onclick="startVerification()">Submit & Verify</button>
     </div>
 
+    <!-- STEP 4: Verification In Progress -->
     <div id="step4" class="payment-step">
         <h3>⏳ Verification in Progress</h3>
         <p>Your transaction is being verified. This usually takes 1–2 minutes.</p>
-        <div id="verificationStatus">🔹 Checking blockchain...</div>
+        <div id="verificationStatus" style="margin:15px 0; font-family:monospace; color:#00ccff;">🔹 Checking blockchain...</div>
     </div>
 
     <h2 style="text-align: center; margin:20px 0;">Recent Unlock Confirmations</h2>
@@ -353,7 +384,17 @@
 
         document.getElementById("step1").style.display = "none";
         document.getElementById("step2").style.display = "block";
-        document.getElementById("status").innerText = `Step 2: Send $${amount} to ${network} address.`;
+        document.getElementById("status").innerText = `Step 2: Copy and send $${amount} to ${network}.`;
+    }
+
+    // === COPY ADDRESS ===
+    function copyAddress() {
+        const address = document.getElementById("depositAddress").innerText;
+        navigator.clipboard.writeText(address).then(() => {
+            alert("✅ Address copied to clipboard: " + address.slice(0,12) + "...");
+        }).catch(err => {
+            prompt("Copy address:", address);
+        });
     }
 
     // === STEP 3: Ask for TX Hash ===
@@ -391,7 +432,7 @@
             }, 1000);
         }, 6000);
 
-        // Log
+        // Log payment
         localStorage.setItem(`apolo13_paid_${Date.now()}`, `network:${document.getElementById("paymentNetwork").value}|amount:${document.getElementById("paymentAmount").value}|tx:${tx}`);
     }
 </script>
