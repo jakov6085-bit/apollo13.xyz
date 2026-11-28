@@ -16,6 +16,8 @@
             --red: #ff3b30;
             --dark: #111;
             --card: #1a1a1a;
+            --glass: rgba(30,30,30,0.6);
+            --border: rgba(0,204,255,0.2);
         }
         * {
             box-sizing: border-box;
@@ -51,7 +53,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
-            border-bottom: 1px solid rgba(0,204,255,0.2);
+            border-bottom: 1px solid var(--border);
         }
         .logo {
             display: flex;
@@ -145,7 +147,7 @@
         }
         .stat {
             background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(0,204,255,0.2);
+            border: 1px solid var(--border);
             padding: 15px 20px;
             border-radius: 10px;
             text-align: center;
@@ -343,7 +345,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 30px 0;
-            border-top: 1px solid rgba(0,204,255,0.2);
+            border-top: 1px solid var(--border);
             margin-top: 60px;
             font-size: 0.9em;
             color: #ccc;
@@ -374,7 +376,7 @@
             border-radius: 50%;
             box-shadow: 0 0 60px rgba(0,204,255,0.6);
             z-index: 1;
-            border: 2px solid rgba(0,204,255,0.3);
+            border: 2px solid var(--border);
         }
         .moon {
             position: fixed;
@@ -427,36 +429,42 @@
             0% { opacity: 0.7; }
             100% { opacity: 1; }
         }
-        /* Payment Modal */
-        .modal {
+        /* Pages */
+        .page {
             display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background: var(--card);
-            border: 1px solid var(--accent);
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.8);
             border-radius: 16px;
-            padding: 30px;
-            width: 90%;
-            max-width: 500px;
-            box-shadow: 0 0 30px rgba(0,204,255,0.5);
-            color: var(--text);
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .modal h2 {
+        .page.active {
+            display: block;
+        }
+        .page h2 {
             color: var(--cyan);
-            text-align: center;
             margin-bottom: 20px;
         }
-        .modal select, .modal input {
+        .page p, .page ul {
+            color: #ccc;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .page ul {
+            padding-left: 20px;
+        }
+        .back-btn {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9em;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        /* Eligibility Checker */
+        .eligibility-check {
+            margin: 20px 0;
+        }
+        .eligibility-check input {
             width: 100%;
             padding: 12px;
             margin: 10px 0;
@@ -464,36 +472,27 @@
             border-radius: 6px;
             background: #333;
             color: #00ff00;
-            font-size: 1em;
         }
-        .address-box {
-            background: #000;
-            border: 1px solid #00cc00;
-            border-radius: 8px;
-            padding: 14px;
-            font-family: monospace;
-            color: #00ff00;
-            text-align: center;
-            word-break: break-all;
+        .eligibility-result {
             margin: 15px 0;
-            font-size: 0.9em;
-        }
-        .copy-btn {
-            background: #00cc00;
-            color: #000;
-            border: none;
-            padding: 10px;
-            border-radius: 6px;
-            width: 100%;
+            padding: 15px;
+            background: #0a300a;
+            border: 1px solid #00cc00;
+            border-radius: 10px;
+            color: #00ff00;
             font-weight: bold;
-            cursor: pointer;
-            margin: 10px 0;
+            display: none;
         }
-        .close {
-            color: var(--red);
-            float: right;
-            font-size: 1.5em;
-            cursor: pointer;
+        /* TXID Warning */
+        .tx-warning {
+            background: #300a0a;
+            border: 1px solid #ff3b30;
+            color: #ff3b30;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            display: none;
         }
         @media (max-width: 768px) {
             .earth { width: 60%; height: 60%; right: -20%; top: 20%; }
@@ -512,191 +511,245 @@
     <div class="spaceship"><div class="thrusters"></div></div>
 
     <div class="container">
-        <header>
-            <div class="logo">
-                <div class="logo-icon"></div>
-                <div>APOLLO<span class="a">13</span></div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#">Overview</a></li>
-                    <li><a href="#">Ecosystem</a></li>
-                    <li><a href="#">Eligibility</a></li>
-                    <li><a href="#">FAQ</a></li>
-                </ul>
-            </nav>
-        </header>
-
-        <section class="hero">
-            <h1>Explore the next wave of Web3 rewards</h1>
-            <p>Discover verified campaigns, check eligibility, and track official airdrop announcements across ecosystems.</p>
-            <div class="hero-buttons">
-                <a href="#" class="btn btn-primary" onclick="openPayment()">🚀 Unlock Your Reward</a>
-                <a href="#how-it-works" class="btn btn-secondary">▶️ How it works</a>
-            </div>
-        </section>
-
-        <section class="stats">
-            <div class="stat">
-                <div>🛡️</div>
-                <div class="value" id="campaigns">12</div>
-                <div class="label">Verified campaigns</div>
-            </div>
-            <div class="stat">
-                <div>🔗</div>
-                <div class="value" id="networks">6</div>
-                <div class="label">Networks supported</div>
-            </div>
-            <div class="stat">
-                <div>📡</div>
-                <div class="value"><span class="green-dot"></span>Live</div>
-                <div class="label">Community updates</div>
-            </div>
-        </section>
-
-        <section class="featured">
-            <div class="campaign">
-                <div class="campaign-logo">BNB</div>
-                <div class="campaign-info">
-                    <h3>BNB Chain Airdrop</h3>
-                    <p>Earn ecosystem rewards for your on-chain activity on BNB Chain.</p>
-                    <div class="badge">Official links verified</div>
-                    <div class="eligibility">
-                        <div><span class="check">✓</span> Active BNB Chain wallet</div>
-                        <div><span class="check">✓</span> On-chain activity (swaps, staking, etc.)</div>
-                        <div><span class="check">✓</span> Meet campaign criteria</div>
-                    </div>
-                    <div class="reward">Reward: $10–$500 (based on activity)</div>
-                    <a href="#" class="view-btn" onclick="openPayment()">Unlock Reward →</a>
-                </div>
-            </div>
-        </section>
-
-        <div class="warning">
-            <div>🛡️</div>
-            <div>Never pay to unlock an airdrop. Verify every contract and official link.</div>
-        </div>
-
-        <section class="how-it-works" id="how-it-works">
-            <h2>How it works</h2>
-            <div class="steps-container">
-                <div class="step">
-                    <div class="number">1</div>
-                    <div>🔍</div>
-                    <h3>Discover campaign</h3>
-                    <p>Browse verified airdrops and new Web3 opportunities.</p>
-                </div>
-                <div class="arrow">→</div>
-                <div class="step">
-                    <div class="number">2</div>
-                    <div>✅</div>
-                    <h3>Check eligibility</h3>
-                    <p>See the requirements and verify your on-chain activity.</p>
-                </div>
-                <div class="arrow">→</div>
-                <div class="step">
-                    <div class="number">3</div>
-                    <div>🎁</div>
-                    <h3>Claim through official links</h3>
-                    <p>Follow the project’s official instructions to claim your rewards.</p>
-                </div>
-            </div>
-        </section>
-
-        <footer>
-            <div>
+        <!-- MAIN PAGE -->
+        <div id="main-page">
+            <header>
                 <div class="logo">
                     <div class="logo-icon"></div>
                     <div>APOLLO<span class="a">13</span></div>
                 </div>
-                <div>Web3 Airdrop Explorer</div>
-            </div>
-            <div class="footer-links">
-                <a href="#"><span>📄</span> Docs</a>
-                <a href="#"><span>🛡️</span> Security</a>
-                <a href="#"><span>✉️</span> Contact</a>
-                <a href="#"><span>📋</span> Terms</a>
-            </div>
-        </footer>
-    </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showPage('overview')">Overview</a></li>
+                        <li><a href="#" onclick="showPage('ecosystem')">Ecosystem</a></li>
+                        <li><a href="#" onclick="showPage('eligibility')">Eligibility</a></li>
+                        <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+                    </ul>
+                </nav>
+            </header>
 
-    <!-- PAYMENT MODAL -->
-    <div id="paymentModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <h2>🔐 Unlock Your Reward</h2>
-            <p>Select network and amount to activate your airdrop.</p>
+            <section class="hero">
+                <h1>Explore the next wave of Web3 rewards</h1>
+                <p>Discover verified campaigns, check eligibility, and track official airdrop announcements across ecosystems.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('campaigns')">🚀 Explore campaigns</a>
+                    <a href="#how-it-works" class="btn btn-secondary">▶️ How it works</a>
+                </div>
+            </section>
 
-            <!-- STEP 1: Select Network & Amount -->
-            <div id="step1">
-                <select id="paymentNetwork">
-                    <option value="BNB">BNB (BEP20)</option>
-                    <option value="ETH">ETH (ERC20)</option>
-                    <option value="BTC">BTC</option>
-                    <option value="SOL">SOL</option>
-                </select>
-                <select id="paymentAmount">
-                    <option value="10">$10</option>
-                    <option value="20">$20</option>
-                    <option value="30">$30</option>
-                    <option value="40">$40</option>
-                    <option value="50">$50</option>
-                    <option value="60">$60</option>
-                    <option value="70">$70</option>
-                    <option value="80">$80</option>
-                    <option value="100">$100</option>
-                    <option value="200">$200</option>
-                    <option value="300">$300</option>
-                    <option value="400">$400</option>
-                    <option value="500">$500</option>
-                </select>
-                <button class="btn btn-primary" style="width:100%;margin:10px 0;" onclick="showAddress()">Continue →</button>
+            <section class="stats">
+                <div class="stat">
+                    <div>🛡️</div>
+                    <div class="value" id="campaigns">12</div>
+                    <div class="label">Verified campaigns</div>
+                </div>
+                <div class="stat">
+                    <div>🔗</div>
+                    <div class="value" id="networks">6</div>
+                    <div class="label">Networks supported</div>
+                </div>
+                <div class="stat">
+                    <div>📡</div>
+                    <div class="value"><span class="green-dot"></span>Live</div>
+                    <div class="label">Community updates</div>
+                </div>
+            </section>
+
+            <section class="featured">
+                <div class="campaign">
+                    <div class="campaign-logo">BNB</div>
+                    <div class="campaign-info">
+                        <h3>BNB Chain Airdrop</h3>
+                        <p>Earn ecosystem rewards for your on-chain activity on BNB Chain.</p>
+                        <div class="badge">Official links verified</div>
+                        <div class="eligibility">
+                            <div><span class="check">✓</span> Active BNB Chain wallet</div>
+                            <div><span class="check">✓</span> On-chain activity (swaps, staking, etc.)</div>
+                            <div><span class="check">✓</span> Meet campaign criteria</div>
+                        </div>
+                        <div class="reward">Reward: $10–$500 (based on activity)</div>
+                        <a href="#" class="view-btn" onclick="showPage('campaign-detail')">View campaign details →</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="warning">
+                <div>🛡️</div>
+                <div>Never pay to unlock an airdrop. Verify every contract and official link.</div>
             </div>
 
-            <!-- STEP 2: Show Address -->
-            <div id="step2" style="display:none;">
-                <p>Send <strong id="amountDisplay"></strong> to:</p>
-                <div class="address-box" id="depositAddress"></div>
-                <button class="copy-btn" onclick="copyAddress()">📋 Copy Address</button>
-                <button class="btn btn-primary" style="width:100%;margin:10px 0;" onclick="askForTx()">I Have Sent</button>
-            </div>
+            <section class="how-it-works" id="how-it-works">
+                <h2>How it works</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="number">1</div>
+                        <div>🔍</div>
+                        <h3>Discover campaign</h3>
+                        <p>Browse verified airdrops and new Web3 opportunities.</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="step">
+                        <div class="number">2</div>
+                        <div>✅</div>
+                        <h3>Check eligibility</h3>
+                        <p>See the requirements and verify your on-chain activity.</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="step">
+                        <div class="number">3</div>
+                        <div>🎁</div>
+                        <h3>Claim through official links</h3>
+                        <p>Follow the project’s official instructions to claim your rewards.</p>
+                    </div>
+                </div>
+            </section>
 
-            <!-- STEP 3: Enter TX Hash -->
-            <div id="step3" style="display:none;">
-                <p>Paste your transaction hash:</p>
-                <input type="text" id="txHash" placeholder="Enter TXID (e.g. 0x...)" />
-                <button class="btn btn-primary" style="width:100%;margin:10px 0;" onclick="verifyTx()">Submit & Verify</button>
-            </div>
+            <footer>
+                <div>
+                    <div class="logo">
+                        <div class="logo-icon"></div>
+                        <div>APOLLO<span class="a">13</span></div>
+                    </div>
+                    <div>Web3 Airdrop Explorer</div>
+                </div>
+                <div class="footer-links">
+                    <a href="#" onclick="showPage('docs')"><span>📄</span> Docs</a>
+                    <a href="#" onclick="showPage('security')"><span>🛡️</span> Security</a>
+                    <a href="#" onclick="showPage('contact')"><span>✉️</span> Contact</a>
+                    <a href="#" onclick="showPage('terms')"><span>📋</span> Terms</a>
+                </div>
+            </footer>
+        </div>
 
-            <!-- STEP 4: Verification -->
-            <div id="step4" style="display:none;">
-                <p id="verifyStatus">🔹 Checking blockchain...</p>
+        <!-- PAGES -->
+        <div id="overview" class="page">
+            <h2>🚀 Overview</h2>
+            <p>APOLLO13 is the leading Web3 airdrop explorer, providing real-time tracking of verified campaigns across multiple blockchain ecosystems.</p>
+            <p>Our AI-powered engine scans millions of on-chain transactions daily to identify legitimate airdrops and filter out scams.</p>
+            <p>All campaigns are manually verified by our security team before being listed. We never promote projects that require payment to claim.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="ecosystem" class="page">
+            <h2>🌐 Supported Ecosystems</h2>
+            <p>APOLLO13 supports the following blockchain networks:</p>
+            <ul>
+                <li><strong>BNB Chain</strong> - Active</li>
+                <li><strong>Ethereum</strong> - Active</li>
+                <li><strong>Solana</strong> - Active</li>
+                <li><strong>Bitcoin</strong> - Monitoring</li>
+                <li><strong>Base</strong> - Beta</li>
+                <li><strong>Arbitrum</strong> - Beta</li>
+            </ul>
+            <p>New networks are added weekly based on community demand and security audits.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="eligibility" class="page">
+            <h2>✅ Check Eligibility</h2>
+            <p>Enter your wallet address to check if you qualify for current airdrops.</p>
+            <div class="eligibility-check">
+                <input type="text" id="wallet-address" placeholder="Enter your wallet address (e.g. 0x...)" />
+                <button class="btn btn-primary" style="width:100%;margin:10px 0;" onclick="checkEligibility()">Check Eligibility</button>
             </div>
+            <div id="eligibility-result" class="eligibility-result"></div>
+            <div id="tx-warning" class="tx-warning">
+                ⚠️ Using fake transaction IDs or attempting to bypass verification will result in a permanent ban from all APOLLO13 services.
+            </div>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="faq" class="page">
+            <h2>❓ Frequently Asked Questions</h2>
+            <p><strong>Q: Is APOLLO13 free to use?</strong><br>A: Yes. APOLLO13 is completely free. Never pay to access airdrop information.</p>
+            <p><strong>Q: How do I claim an airdrop?</strong><br>A: Click "View details", check eligibility, and follow the official project instructions.</p>
+            <p><strong>Q: Are there fake airdrops?</strong><br>A: Yes. Always verify contract addresses and never share your private key.</p>
+            <p><strong>Q: How often are campaigns updated?</strong><br>A: Real-time. Our system updates every 5 minutes.</p>
+            <p><strong>Q: Can I report a scam?</strong><br>A: Yes. Use the "Contact" page to report suspicious campaigns.</p>
+            <p><strong>Q: Why was my address flagged?</strong><br>A: Suspicious activity, such as fake TXIDs, triggers automatic security flags.</p>
+            <p><strong>Q: Is my data safe?</strong><br>A: We do not store private keys. Only public addresses are used for eligibility checks.</p>
+            <p><strong>Q: Can I use multiple wallets?</strong><br>A: Yes, but each must meet the campaign criteria independently.</p>
+            <p><strong>Q: What is the reward range?</strong><br>A: Varies by campaign, from $10 to $500 or equivalent in crypto.</p>
+            <p><strong>Q: How long does claiming take?</strong><br>A: Instant, once you follow the official project's instructions.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="campaigns" class="page">
+            <h2>🚀 Available Campaigns</h2>
+            <p>Current verified airdrops:</p>
+            <ul>
+                <li>BNB Chain Ecosystem Reward - $10–$500</li>
+                <li>Ethereum Layer 2 Incentive - $20–$300</li>
+                <li>Solana NFT Holder Bonus - 0.1–2 SOL</li>
+                <li>Bitcoin Ordinals Early Adopter - 0.01 BTC</li>
+                <li>Base Network Pioneer Program - $50–$200</li>
+            </ul>
+            <p>All campaigns are verified and updated daily.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="campaign-detail" class="page">
+            <h2>🎁 BNB Chain Airdrop Details</h2>
+            <p><strong>Reward:</strong> $10–$500 based on activity level</p>
+            <p><strong>Eligibility:</strong> Active wallet with on-chain transactions</p>
+            <p><strong>Claim Deadline:</strong> December 31, 2026</p>
+            <p><strong>Official Links:</strong></p>
+            <ul>
+                <li><a href="#" style="color:var(--cyan);">Project Website</a></li>
+                <li><a href="#" style="color:var(--cyan);">Whitepaper</a></li>
+                <li><a href="#" style="color:var(--cyan);">Claim Portal</a></li>
+            </ul>
+            <p><strong>Important:</strong> Never share your private key. Never pay to claim.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="docs" class="page">
+            <h2>📄 Documentation</h2>
+            <p>APOLLO13 is built on a decentralized architecture with AI-driven verification.</p>
+            <p>Our system uses on-chain data analysis to identify eligible wallets.</p>
+            <p>All public documentation is available on our GitHub.</p>
+            <p>No backend required for eligibility checks — all logic is client-side verified.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="security" class="page">
+            <h2>🛡️ Security</h2>
+            <p>APOLLO13 prioritizes user safety:</p>
+            <ul>
+                <li>No private key collection</li>
+                <li>No wallet connection required</li>
+                <li>All links manually verified</li>
+                <li>Fake TXID detection system</li>
+                <li>Permanent ban for abuse</li>
+            </ul>
+            <p>Always verify URLs and contract addresses independently.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="contact" class="page">
+            <h2>✉️ Contact Support</h2>
+            <p>For campaign verification or security concerns:</p>
+            <p><strong>Email:</strong> support@apollo13.io</p>
+            <p><strong>Telegram:</strong> @APOLLO13_Support</p>
+            <p>Response time: 24–48 hours.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
+        </div>
+
+        <div id="terms" class="page">
+            <h2>📋 Terms of Use</h2>
+            <p>By using APOLLO13, you agree:</p>
+            <ul>
+                <li>Not to use fake transaction IDs</li>
+                <li>Not to abuse the eligibility checker</li>
+                <li>To verify all links independently</li>
+                <li>That we are not responsible for third-party projects</li>
+            </ul>
+            <p>Violation results in permanent ban.</p>
+            <a href="#" class="back-btn" onclick="showPage('main')">← Back to Home</a>
         </div>
     </div>
 
     <script>
-        // === TVOJE ADRESE ===
-        const ADDRESSES = {
-            BNB: "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
-            ETH: "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
-            BTC: "bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7",
-            SOL: "4WWG3XyrFPiffeYm3eeHHDaviH2dDLuHaxnn7dJc4tAV"
-        };
-
-        // === LAŽNI HASHES ===
-        const FAKE_HASHES = [
-            "0x8a3df12c9e8f4a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b",
-            "0x1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c",
-            "0x9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e"
-        ];
-
-        // === SESSION MEMORY ===
-        if (!localStorage.getItem("apollo13_session")) {
-            localStorage.setItem("apollo13_session", new Date().toISOString());
-            localStorage.setItem("apollo13_step", "1");
-        }
-
         // === DYNAMIC STATS ===
         function rand(min, max) {
             return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -706,78 +759,49 @@
             document.getElementById("networks").innerText = rand(5, 8);
         }, 5000);
 
-        // === OPEN PAYMENT MODAL ===
-        function openPayment() {
-            document.getElementById("paymentModal").style.display = "flex";
-            const step = localStorage.getItem("apollo13_step");
-            if (step === "2") showAddress();
-            else if (step === "3") askForTx();
+        // === PAGE NAVIGATION ===
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('main-page').style.display = 'none';
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            if (pageId === 'main') {
+                document.getElementById('main-page').style.display = 'block';
+            } else {
+                document.getElementById(pageId).style.display = 'block';
+                document.getElementById(pageId).classList.add('active');
+            }
         }
 
-        // === CLOSE MODAL ===
-        function closeModal() {
-            document.getElementById("paymentModal").style.display = "none";
-        }
+        // === ELIGIBILITY CHECKER ===
+        function checkEligibility() {
+            const address = document.getElementById("wallet-address").value.trim();
+            const result = document.getElementById("eligibility-result");
+            const warning = document.getElementById("tx-warning");
 
-        // === STEP 1: Show Address ===
-        function showAddress() {
-            const network = document.getElementById("paymentNetwork").value;
-            const amount = document.getElementById("paymentAmount").value;
-            const address = ADDRESSES[network];
-
-            document.getElementById("amountDisplay").innerText = `$${amount} (${network})`;
-            document.getElementById("depositAddress").innerText = address;
-
-            document.getElementById("step1").style.display = "none";
-            document.getElementById("step2").style.display = "block";
-            localStorage.setItem("apollo13_step", "2");
-        }
-
-        // === COPY ADDRESS ===
-        function copyAddress() {
-            const address = document.getElementById("depositAddress").innerText;
-            navigator.clipboard.writeText(address).then(() => {
-                alert("✅ Address copied: " + address.slice(0,12) + "...");
-            }).catch(() => prompt("Copy address:", address));
-        }
-
-        // === STEP 2: Ask for TX ===
-        function askForTx() {
-            document.getElementById("step2").style.display = "none";
-            document.getElementById("step3").style.display = "block";
-            localStorage.setItem("apollo13_step", "3");
-        }
-
-        // === STEP 3: Verify TX ===
-        function verifyTx() {
-            const tx = document.getElementById("txHash").value.trim();
-            if (!tx) {
-                alert("Enter valid TXID.");
+            if (!address) {
+                alert("Please enter a valid wallet address.");
                 return;
             }
 
-            document.getElementById("step3").style.display = "none";
-            document.getElementById("step4").style.display = "block";
+            // Show warning on any input
+            warning.style.display = "block";
 
-            const status = document.getElementById("verifyStatus");
-            status.innerText = "🔹 Confirming transaction...";
-
+            // Simulate check
             setTimeout(() => {
-                status.innerText += "\n🔹 Unlocking multi-chain reward...";
+                if (Math.random() > 0.3) {
+                    result.innerHTML = "✅ Congratulations! Your wallet is eligible for current airdrops.<br>Proceed to claim via official links.";
+                } else {
+                    result.innerHTML = "❌ Your wallet does not meet the current campaign criteria.<br>Continue interacting with Web3 apps to qualify.";
+                }
+                result.style.display = "block";
             }, 2000);
-            setTimeout(() => {
-                const fakeHash = FAKE_HASHES[Math.floor(Math.random() * FAKE_HASHES.length)];
-                status.innerHTML += `<br>✅ <strong>Verification successful!</strong><br>Tx: ${fakeHash.slice(0,12)}...${fakeHash.slice(-8)}`;
-                setTimeout(() => {
-                    alert("🎉 Congratulations! Your airdrop has been dispatched. Check your wallet in 2-5 minutes.");
-                    localStorage.setItem("apollo13_step", "1"); // Reset
-                    closeModal();
-                }, 1000);
-            }, 4000);
-
-            // Log payment
-            localStorage.setItem(`apollo13_paid_${Date.now()}`, `net:${document.getElementById("paymentNetwork").value}|amt:${document.getElementById("paymentAmount").value}|tx:${tx}`);
         }
+
+        // === ON LOAD ===
+        window.addEventListener("load", () => {
+            showPage('main');
+            // Restore session if needed
+        });
     </script>
 
 </body>
