@@ -3,18 +3,18 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Apollo 13 | Premium P2U Mining Protocol</title>
+ <title>Apollo 13 | Premium P2U Investment</title>
  <style>
 :root {
  --bg-dark: #050507;
- --bg-panel: #0b0d12;
- --bg-card: #14161f;
+ --bg-panel: #0f111a;
+ --bg-card: #161b29;
  --primary: #00d2ff;
  --accent: #7000ff;
  --text-main: #ffffff;
- --text-muted: #8b9bb4;
+ --text-muted: #6c7a89;
  --success: #00ff9d;
- --danger: #ff4757;
+ --danger: #ff2a6d;
  --border: rgba(255, 255, 255, 0.08);
  --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
  }
@@ -32,13 +32,14 @@
  overflow-x: hidden;
  }
 
+ /* --- Utility Classes --- */
 .hidden { display: none !important; }
-.fade-in { animation: fadeIn 0.6s ease-out; }
- @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.5s ease-out; }
+ @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
  /* --- Header --- */
  header {
- background: rgba(5, 5, 7, 0.98);
+ background: rgba(5, 5, 7, 0.95);
  border-bottom: 1px solid var(--border);
  padding: 1rem 2rem;
  position: sticky;
@@ -60,17 +61,6 @@
  letter-spacing: -1px;
  }
 
-.network-status {
- display: flex;
- align-items: center;
- gap: 10px;
- font-size: 0.8rem;
- color: var(--success);
- font-weight: bold;
- }
-.blink { animation: blinker 1.5s linear infinite; }
- @keyframes blinker { 50% { opacity: 0; } }
-
 .nav-links { display: flex; gap: 2rem; }
 .nav-item {
  color: var(--text-muted);
@@ -85,8 +75,8 @@
 .nav-item:hover,.nav-item.active { color: var(--primary); }
 .nav-item.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--primary); }
 
- /* --- Layout --- */
- main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+ /* --- Main Content --- */
+ main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
 
  h1 { font-size: 2.4rem; margin-bottom: 0.5rem; font-weight: 800; }
  h2 { font-size: 1.6rem; color: var(--primary); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; display: inline-block; }
@@ -118,7 +108,7 @@
 
 .form-group { margin-bottom: 1.5rem; }
  label { display: block; margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.9rem; }
- input, select, textarea {
+ input, select {
  width: 100%;
  padding: 1rem;
  background: var(--bg-dark);
@@ -184,7 +174,7 @@
 .wallet-addr { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-muted); word-break: break-all; line-height: 1.4; margin-bottom: 1rem; }
 .wallet-balance { font-size: 2rem; font-weight: 800; color: var(--success); margin-bottom: 1rem; }
 
- /* --- Tables & Lists --- */
+ /* --- Tables --- */
 .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--bg-card); border-radius: 8px; overflow: hidden; }
 .data-table th { text-align: left; padding: 1rem; background: rgba(255,255,255,0.03); color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
 .data-table td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
@@ -233,26 +223,17 @@
 .pkg-name { font-weight: bold; color: var(--text-main); }
 .pkg-amount { font-size: 1.2rem; color: var(--success); font-weight: bold; margin-top: 5px; }
 
- /* --- Images --- */
-.miner-img {
- width: 100%;
- height: 150px;
- object-fit: cover;
+ /* --- Instructions Panel --- */
+.instruction-panel {
+ background: rgba(255,255,255,0.03);
+ border-left: 4px solid var(--primary);
+ padding: 1.5rem;
  border-radius: 8px;
- margin-bottom: 1rem;
- border: 1px solid var(--border);
+ margin-bottom: 2rem;
  }
-.miner-header {
- display: flex;
- align-items: center;
- gap: 1rem;
- margin-bottom: 0.5rem;
- }
-.miner-title {
- font-size: 1.2rem;
- font-weight: bold;
- color: var(--text-main);
- }
+.instruction-panel h3 { margin-top: 0; color: var(--primary); }
+.instruction-panel ol { margin: 0; padding-left: 1.5rem; color: var(--text-muted); }
+.instruction-panel li { margin-bottom: 0.5rem; }
 
  /* --- Mobile --- */
  @media(max-width: 768px) {
@@ -269,10 +250,7 @@
 
  <!-- Header -->
  <header>
- <div class="logo" onclick="app.navigate('dashboard')">APOLLO 13 <span style="font-size: 0.8rem; color: var(--primary); vertical-align: middle;">v4.0 ULTIMATE</span></div>
- <div class="network-status">
- <span class="blink">●</span> LIVE MINING NODE
- </div>
+ <div class="logo" onclick="app.navigate('dashboard')">APOLLO 13</div>
  <nav class="nav-links">
  <div class="nav-item active" onclick="app.navigate('dashboard')">Dashboard</div>
  <div class="nav-item" onclick="app.navigate('mining')">Mining Farm</div>
@@ -290,62 +268,63 @@
  <section id="dashboard" class="section active fade-in">
  <div class="fade-in">
  <h1>Command Center</h1>
- <p class="text-muted" style="color: var(--text-muted); margin-bottom: 2rem;">Monitor your mining rigs and investment portfolio in real-time.</p>
+ <p class="text-muted" style="color: var(--text-muted); margin-bottom: 2rem;">Welcome to your investment dashboard.</p>
 
+ <!-- Instructions -->
+ <div class="instruction-panel">
+ <h3>Purpose of this Dashboard</h3>
+ <p style="color: var(--text-main); margin-bottom: 1rem;">This is your central hub for managing your reserves, viewing active mining rigs, and initiating payouts.</p>
+ <ol>
+ <li><strong>View Balance:</strong> See your current available funds at the top right.</li>
+ <li><strong>Start Mining:</strong> Click the "Staking" button to lock funds and generate yield.</li>
+ <li><strong>Check Rigs:</strong> Visit the "Mining Farm" tab to see our hardware status.</li>
+ <li><strong>Withdraw:</strong> Go to "Withdraw" to move funds to your external wallet.</li>
+ </ol>
+ </div>
+
+ <!-- Stats -->
  <div class="stats-grid">
  <div class="stat-card">
  <div class="stat-label">Total Balance</div>
  <div class="stat-val" id="dashTotalBalance">$0.00</div>
- <div style="color: var(--success); font-size: 0.8rem;">▲ 12.4% today</div>
+ <div style="color: var(--success); font-size: 0.8rem;">Available for trading</div>
  </div>
  <div class="stat-card">
- <div class="stat-label">Active Rigs</div>
- <div class="stat-val" id="dashActiveRigs">0</div>
- <div style="color: var(--primary); font-size: 0.8rem;">Processing Hashrate</div>
+ <div class="stat-label">Active Stakes</div>
+ <div class="stat-val" id="dashActiveStakes">0</div>
+ <div style="color: var(--primary); font-size: 0.8rem;">Generating profit</div>
  </div>
  <div class="stat-card">
- <div class="stat-label">Total Deposited</div>
- <div class="stat-val" id="dashTotalDeposited">$0.00</div>
- <div style="color: var(--text-muted); font-size: 0.8rem;">All time</div>
- </div>
- <div class="stat-card">
- <div class="stat-label">Pending Withdrawals</div>
- <div class="stat-val" id="dashPendingWithdrawals">$0.00</div>
- <div style="color: var(--danger); font-size: 0.8rem;">Waiting for confirmation</div>
+ <div class="stat-label">Network Hashrate</div>
+ <div class="stat-val">450 EH/s</div>
+ <div style="color: var(--text-muted); font-size: 0.8rem;">Global Mining Power</div>
  </div>
  </div>
 
- <!-- Quick Actions -->
- <div class="form-row">
- <div class="stat-card" style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
- <h3>Quick Actions</h3>
- <div style="display: flex; gap: 1rem;">
- <button class="btn btn-primary" onclick="app.navigate('staking')">Start Mining</button>
- <button class="btn btn-outline" onclick="app.navigate('withdraw')">Withdraw Funds</button>
- </div>
- </div>
- <div class="stat-card" style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);">
- <h3>System Status</h3>
- <div class="stats-grid" style="margin-bottom: 0;">
- <div class="stat-box">
- <div class="stat-label">Network Hashrate</div>
- <div class="stat-value" style="color: var(--primary);">450 EH/s</div>
- </div>
- <div class="stat-box">
- <div class="stat-label">Active Users</div>
- <div class="stat-value" id="liveUsers">12,405</div>
- </div>
- </div>
- </div>
+ <!-- Actions -->
+ <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+ <button class="btn btn-primary" onclick="app.navigate('staking')">Go to Staking</button>
+ <button class="btn btn-outline" onclick="app.navigate('withdraw')">Go to Withdraw</button>
  </div>
  </div>
  </section>
 
- <!-- 2. MINING FARM SECTION (WITH IMAGES) -->
+ <!-- 2. MINING FARM SECTION -->
  <section id="mining" class="section fade-in">
  <div class="fade-in">
  <h1>Mining Farm</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">View our fleet of industrial miners operating in the cloud.</p>
+ <p class="text-muted" style="margin-bottom: 2rem;">Real-time monitoring of our industrial mining fleet.</p>
+
+ <!-- Instructions -->
+ <div class="instruction-panel">
+ <h3>How to Use the Mining Farm</h3>
+ <p style="color: var(--text-main); margin-bottom: 1rem;">Each card displays a specific piece of hardware. Click "View Specs" to learn more about the manufacturer, hash rate, and power consumption.</p>
+ <ol>
+ <li><strong>Monitor Status:</strong> Check which rigs are currently "Online" or "Offline" in the status badge.</li>
+ <li><strong>View Specs:</strong> Click the blue button on any card to see technical details and manufacturer info.</li>
+ <li><strong>View Stores:</strong> Each wallet address links to a specific network store.</li>
+ </ol>
+ </div>
 
  <div class="wallet-grid">
  <!-- ASIC Miner 1 -->
@@ -354,7 +333,7 @@
  <div class="miner-header">
  <div class="miner-title">Antminer S19 XP</div>
  </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">High-performance Bitcoin mining unit. Operating at 140 TH/s. Stable power consumption.</p>
+ <p style="font-size: 0.9rem; color: var(--text-muted);">High-performance Bitcoin mining unit.</p>
  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
  <span class="status-badge status-active">Online</span>
  <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('Antminer S19 XP', 'Manufacturer: Bitmain. Model: S19 XP. Hashrate: 140 TH/s. Power: 3250W. Status: Mining Bitcoin since Dec 2024.')">View Specs</button>
@@ -367,10 +346,10 @@
  <div class="miner-header">
  <div class="miner-title">WhatsMiner M60S+</div>
  </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">Next-gen Ethereum/Altcoin miner. Optimized efficiency with active cooling systems.</p>
+ <p style="font-size: 0.9rem; color: var(--text-muted);">Next-gen Ethereum/Altcoin miner.</p>
  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
  <span class="status-badge status-active">Online</span>
- <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('WhatsMiner M60S+', 'Manufacturer: MicroBT. Model: M60S+. Efficiency: 30 J/TH. Status: 24/7 Operation. Cooling: Liquid cooled.')">View Specs</button>
+ <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('WhatsMiner M60S+', 'Manufacturer: MicroBT. Model: M60S+. Efficiency: 30 J/TH. Status: 24/7 Operation.')">View Specs</button>
  </div>
  </div>
 
@@ -378,12 +357,12 @@
  <div class="wallet-card">
  <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=1000&auto=format&fit=crop" alt="GPU Rig" class="miner-img">
  <div class="miner-header">
- <div class="miner-title">NVIDIA RTX 4090 Farm</div>
+ <div class="miner-title">RTX 4090 Farm</div>
  </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">High-end GPU mining rig. Designed for Zilliqa and Cardano staking pools.</p>
+ <p style="font-size: 0.9rem; color: var(--text-muted);">High-end GPU mining rig.</p>
  <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
  <span class="status-badge status-active">Online</span>
- <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('RTX 4090 Farm', 'Configuration: 8x NVIDIA RTX 4090. VRAM: 24GB. Power: 1200W. Use Case: GPU Mining / AI Training.')">View Specs</button>
+ <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('RTX 4090 Farm', 'Configuration: 8x NVIDIA RTX 4090. Use Case: GPU Mining / AI Training.')">View Specs</button>
  </div>
  </div>
  </div>
@@ -393,7 +372,19 @@
  <!-- 3. STAKING SECTION -->
  <section id="staking" class="section fade-in">
  <h1>Staking Protocol</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Lock funds to generate passive yield using our verified mining power.</p>
+ <p class="text-muted" style="margin-bottom: 2rem;">Lock your funds to earn interest based on our mining yield.</p>
+
+ <!-- Instructions -->
+ <div class="instruction-panel">
+ <h3>Staking Guide</h3>
+ <p style="color: var(--text-main); margin-bottom: 1rem;">Staking is the process of locking your USDT to support the network and earn rewards.</p>
+ <ol>
+ <li><strong>Select a Plan:</strong> Choose between Starter, Challenger, Commander, or Legend based on your risk tolerance.</li>
+ <li><strong>Calculate ROI:</strong> Use the calculator to see exactly how much profit you will make.</li>
+ <li><strong>Enter Amount:</strong> Input the USDT you wish to stake.</li>
+ <li><strong>Initialize:</strong> Click the button to lock your funds.</li>
+ </ol>
+ </div>
 
  <div class="form-row">
  <div class="stat-card">
@@ -445,10 +436,22 @@
  </div>
  </section>
 
- <!-- 4. WITHDRAW SECTION (PACKAGE LOGIC) -->
+ <!-- 4. WITHDRAW SECTION -->
  <section id="withdraw" class="section fade-in">
  <h1>Withdraw Funds</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Select a package to withdraw. Amounts range from $10 to $2000.</p>
+ <p class="text-muted" style="margin-bottom: 2rem;">Move your profits to your external wallet.</p>
+
+ <!-- Instructions -->
+ <div class="instruction-panel">
+ <h3>Withdrawal Guide</h3>
+ <p style="color: var(--text-main); margin-bottom: 1rem;">To withdraw funds, you must select a package and enter your wallet address.</p>
+ <ol>
+ <li><strong>Select Package:</strong> Choose a tier ($10 to $2,000). This determines the fee and speed.</li>
+ <li><strong>Enter Address:</strong> Paste your external wallet address (BSC, ETH, or SOL).</li>
+ <li><strong>Review Summary:</strong> Check the fee and total amount.</li>
+ <li><strong>Activate:</strong> Click the button to process the withdrawal.</li>
+ </ol>
+ </div>
 
  <div class="stat-card">
  <h2>Select Withdrawal Package</h2>
@@ -513,6 +516,17 @@
  <section id="wallet" class="section fade-in">
  <h1>Wallets & Stores</h1>
  <p class="text-muted" style="margin-bottom: 2rem;">Manage your multi-chain assets and visit our partner stores.</p>
+
+ <!-- Instructions -->
+ <div class="instruction-panel">
+ <h3>Wallet Guide</h3>
+ <p style="color: var(--text-main); margin-bottom: 1rem;">Each wallet corresponds to a specific blockchain network.</p>
+ <ol>
+ <li><strong>Copy Address:</strong> Click the "Copy Address" button to copy the address to your clipboard.</li>
+ <li><strong>Visit Store:</strong> Click the "Visit Store" button to open a modal with specific network details.</li>
+ <li><strong>Deposits:</strong> To add funds, use the copy address in your external wallet.</li>
+ </ol>
+ </div>
 
  <div class="wallet-grid">
  <!-- BSC Store -->
@@ -587,20 +601,25 @@
  init: function() {
  this.loadState();
  this.updateUI();
- this.showToast('Welcome to Apollo 13 v4.0 Ultimate Mining Protocol', 'success');
- this.startLiveStats();
+ this.showToast('Welcome to Apollo 13 v5.0', 'success');
  },
 
+ // --- NAVIGATION SYSTEM (FIXED) ---
  navigate: function(id) {
+ // 1. Hide all sections
  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+ // 2. Hide all nav items
  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+ // 3. Show target section
  document.getElementById(id).classList.add('active');
+ // 4. Highlight target nav item
  const nav = document.querySelector(`.nav-item[onclick="app.navigate('${id}')"]`);
  if(nav) nav.classList.add('active');
+ // 5. Scroll to top
  window.scrollTo(0,0);
  },
 
- // --- STAKING ---
+ // --- STAKING SYSTEM ---
  calculateROI: function() {
  const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
  const plan = this.config.plans['starter']; // Default
@@ -616,7 +635,7 @@
  const plan = this.config.plans[planKey];
 
  if (!amount || amount <= 0) return this.showToast('Please enter a valid investment amount', 'error');
- if (amount > this.state.balance) return this.showToast('Insufficient balance!', 'error');
+ if (amount > this.state.balance) return this.showToast('Insufficient balance! Please deposit funds first.', 'error');
 
  const endTime = Date.now() + (plan.duration * 24 * 60 * 60 * 1000);
 
@@ -634,47 +653,49 @@
  
  this.saveState();
  this.updateUI();
- this.showToast('Stake initialized successfully!', 'success');
+ this.showToast(`Stake ${plan.label} initialized!`, 'success');
  document.getElementById('stakeInput').value = '';
  this.logActivity('Stake Created', `Initialized ${plan.label} with $${amount}`);
  },
 
- // --- WITHDRAW (PACKAGE LOGIC) ---
- selectedPackage: null,
- selectedPackageAmount: 0;
+ // --- WITHDRAWAL SYSTEM ---
+ selectedPackage: null;
  
  selectPackage: function(name, amount, cardEl) {
+ // Visual selection
  document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
  cardEl.classList.add('selected');
  this.selectedPackage = name;
  this.selectedPackageAmount = amount;
 
- document.getElementById('summarySummary').style.display = 'block';
+ // Show summary
+ document.getElementById('withdrawSummary').style.display = 'block';
  document.getElementById('summaryPackage').innerText = name.charAt(0).toUpperCase() + name.slice(1) + ' Tier ($' + amount + ')';
  document.getElementById('summaryTotal').innerText = '$' + amount.toFixed(2);
- document.getElementById('summaryFee').innerText = '$0.50'; // Fake fee
+ document.getElementById('summaryFee').innerText = '$0.50'; 
  },
 
  processWithdrawal: function() {
  if (!this.selectedPackage) return this.showToast('Please select a package first.', 'error');
+ if (!document.getElementById('withdrawWallet').value) return this.showToast('Please enter your wallet address.', 'error');
  if (this.state.balance < this.selectedPackageAmount) return this.showToast('Insufficient balance!', 'error');
 
+ // Execute
  this.state.balance -= this.selectedPackageAmount;
  this.state.pendingWithdrawals += this.selectedPackageAmount;
  this.state.pendingWithdrawalsCount++;
 
- // Generate Fake Hash
  const txHash = '0x' + Math.random().toString(16).substr(2, 64);
 
  this.saveState();
  this.updateUI();
  this.showToast(`Withdrawal of $${this.selectedPackageAmount} activated! Hash: ${txHash}`, 'success');
  
- // Reset form
+ // Reset
  document.getElementById('withdrawWallet').value = '';
  document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
  this.selectedPackage = null;
- document.getElementById('summarySummary').style.display = 'none';
+ document.getElementById('withdrawSummary').style.display = 'none';
  },
 
  // --- STORES ---
@@ -709,19 +730,6 @@
  this.showToast(`Stake completed. Profit: $${profit.toFixed(2)}`, 'success');
  },
 
- // --- LIVE STATS ---
- startLiveStats: function() {
- setInterval(() => {
- const currentUsers = parseInt(document.getElementById('liveUsers').innerText.replace(/,/g, ''));
- const newUsers = Math.floor(Math.random() * 5) + 1;
- document.getElementById('liveUsers').innerText = (currentUsers + newUsers).toLocaleString();
- }, 3000);
- },
-
- logActivity: function(source, message) {
- // Placeholder for activity log
- },
-
  // --- UI UPDATES ---
  updateUI: function() {
  document.getElementById('dashTotalBalance').innerText = '$' + this.state.balance.toFixed(2);
@@ -729,11 +737,11 @@
  document.getElementById('balSOL').innerText = '$' + this.state.balance.toFixed(2);
  document.getElementById('balETH').innerText = '$' + this.state.balance.toFixed(2);
  
- document.getElementById('dashActiveRigs').innerText = this.state.stakes.length;
+ document.getElementById('dashActiveStakes').innerText = this.state.stakes.length;
  document.getElementById('dashPendingWithdrawals').innerText = '$' + this.state.pendingWithdrawals.toFixed(2);
  document.getElementById('dashPendingWithdrawalsCount').innerText = this.state.pendingWithdrawalsCount;
 
- // Stakes Table
+ // Clear and refill stakes table
  const tbody = document.getElementById('stakingTable');
  if(tbody) {
  tbody.innerHTML = '';
@@ -770,11 +778,11 @@
  },
 
  saveState: function() {
- localStorage.setItem('apollo13_v4', JSON.stringify(this.state));
+ localStorage.setItem('apollo13_v5', JSON.stringify(this.state));
  },
 
  loadState: function() {
- const saved = localStorage.getItem('apollo13_v4');
+ const saved = localStorage.getItem('apollo13_v5');
  if (saved) this.state = JSON.parse(saved);
  }
  };
