@@ -1,793 +1,550 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Apollo 13 | Premium P2U Investment</title>
+ <title>Web3 Split: Graditelj Krajolika</title>
  <style>
+ /* --- UI STILOVI --- */
 :root {
- --bg-dark: #050507;
- --bg-panel: #0f111a;
- --bg-card: #161b29;
- --primary: #00d2ff;
- --accent: #7000ff;
- --text-main: #ffffff;
- --text-muted: #6c7a89;
- --success: #00ff9d;
- --danger: #ff2a6d;
- --border: rgba(255, 255, 255, 0.08);
- --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+ --primary: #00ffcc;
+ --secondary: #ff00ff;
+ --bg: #050510;
+ --glass: rgba(255, 255, 255, 0.1);
  }
 
- * { box-sizing: border-box; outline: none; }
- body {
+ body, html {
  margin: 0;
  padding: 0;
- font-family: var(--font-main);
- background-color: var(--bg-dark);
- color: var(--text-main);
- min-height: 100vh;
- display: flex;
- flex-direction: column;
- overflow-x: hidden;
- }
-
- /* --- Utility Classes --- */
-.hidden { display: none !important; }
-.fade-in { animation: fadeIn 0.5s ease-out; }
- @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
- /* --- Header --- */
- header {
- background: rgba(5, 5, 7, 0.95);
- border-bottom: 1px solid var(--border);
- padding: 1rem 2rem;
- position: sticky;
- top: 0;
- z-index: 1000;
- display: flex;
- justify-content: space-between;
- align-items: center;
- backdrop-filter: blur(15px);
- }
-
-.logo {
- font-size: 2rem;
- font-weight: 900;
- background: linear-gradient(135deg, var(--primary), var(--accent));
- -webkit-background-clip: text;
- -webkit-text-fill-color: transparent;
- cursor: pointer;
- letter-spacing: -1px;
- }
-
-.nav-links { display: flex; gap: 2rem; }
-.nav-item {
- color: var(--text-muted);
- text-decoration: none;
- font-weight: 600;
- font-size: 0.95rem;
- cursor: pointer;
- position: relative;
- padding: 0.5rem 0;
- transition: color 0.3s;
- }
-.nav-item:hover,.nav-item.active { color: var(--primary); }
-.nav-item.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--primary); }
-
- /* --- Main Content --- */
- main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
-
- h1 { font-size: 2.4rem; margin-bottom: 0.5rem; font-weight: 800; }
- h2 { font-size: 1.6rem; color: var(--primary); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; display: inline-block; }
- h3 { color: var(--text-muted); margin-bottom: 1rem; font-weight: 500; font-size: 1.1rem; }
-
- /* --- Stats Grid --- */
-.stats-grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
- gap: 1.5rem;
- margin-bottom: 2rem;
- }
-.stat-card {
- background: var(--bg-card);
- padding: 1.5rem;
- border-radius: 12px;
- border: 1px solid var(--border);
- position: relative;
- overflow: hidden;
- transition: transform 0.3s;
- }
-.stat-card:hover { transform: translateY(-4px); border-color: var(--primary); }
-.stat-val { font-size: 1.8rem; font-weight: bold; color: var(--text-main); margin: 0.5rem 0; font-family: 'Courier New', monospace; }
-.stat-label { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
-
- /* --- Forms --- */
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
- @media(max-width: 768px) {.form-row { grid-template-columns: 1fr; } }
-
-.form-group { margin-bottom: 1.5rem; }
- label { display: block; margin-bottom: 0.6rem; color: var(--text-muted); font-size: 0.9rem; }
- input, select {
  width: 100%;
- padding: 1rem;
- background: var(--bg-dark);
- border: 1px solid var(--border);
- border-radius: 8px;
- color: var(--text-main);
- font-size: 1rem;
- transition: border-color 0.3s;
+ height: 100%;
+ overflow: hidden;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background-color: var(--bg);
+ color: white;
+ user-select: none;
  }
- input:focus, select:focus { border-color: var(--primary); }
 
- /* --- Buttons --- */
-.btn {
- padding: 0.9rem 1.8rem;
- border-radius: 6px;
- border: none;
- font-weight: 700;
- font-size: 0.95rem;
- cursor: pointer;
- transition: all 0.3s;
- text-transform: uppercase;
- letter-spacing: 0.5px;
- display: inline-flex;
- align-items: center;
- justify-content: center;
- gap: 8px;
+ #game-container {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ z-index: 1;
  }
-.btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 4px 15px rgba(0, 210, 255, 0.4); }
-.btn-primary:hover { opacity: 0.9; transform: scale(1.02); }
-.btn-success { background: var(--success); color: #000; }
-.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
-.btn-outline:hover { border-color: var(--text-main); color: var(--text-main); }
-.btn-store { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--primary); color: var(--primary); }
 
- /* --- Wallet Cards --- */
-.wallet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-.wallet-card {
- background: var(--bg-card);
- border-radius: 12px;
- padding: 1.5rem;
- border: 1px solid var(--border);
+ /* HUD (Heads-Up Display) */
+ #hud {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ z-index: 10;
+ pointer-events: none; /* Omogućuje klikanje kroz UI na 3D scenu */
  display: flex;
  flex-direction: column;
  justify-content: space-between;
- position: relative;
- overflow: hidden;
  }
-.wallet-card::before {
- content: '';
- position: absolute;
- top: -50px; right: -50px;
- width: 150px; height: 150px;
- background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
- opacity: 0.1;
- }
-.wallet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-.wallet-icon {
- width: 40px; height: 40px;
- background: rgba(255,255,255,0.05); border-radius: 8px;
- display: flex; align-items: center; justify-content: center;
- font-weight: bold; font-size: 1.2rem;
- }
-.wallet-addr { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-muted); word-break: break-all; line-height: 1.4; margin-bottom: 1rem; }
-.wallet-balance { font-size: 2rem; font-weight: 800; color: var(--success); margin-bottom: 1rem; }
 
- /* --- Tables --- */
-.data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--bg-card); border-radius: 8px; overflow: hidden; }
-.data-table th { text-align: left; padding: 1rem; background: rgba(255,255,255,0.03); color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
-.data-table td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-.status-badge { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
-.status-active { background: rgba(0, 255, 157, 0.15); color: var(--success); }
-.status-pending { background: rgba(255, 42, 109, 0.15); color: var(--danger); }
-.status-completed { background: rgba(0, 210, 255, 0.15); color: var(--primary); }
-
- /* --- Toasts --- */
-.toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
-.toast { background: var(--bg-panel); border-left: 4px solid var(--primary); padding: 1rem 1.5rem; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); color: var(--text-main); min-width: 320px; animation: slideIn 0.4s ease; display: flex; justify-content: space-between; align-items: center; }
-.toast.error { border-left-color: var(--danger); }
- @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
-
- /* --- Modal --- */
-.modal-overlay {
- position: fixed; top: 0; left: 0; right: 0; bottom: 0;
- background: rgba(0,0,0,0.85); z-index: 3000;
- display: none; justify-content: center; align-items: center;
- backdrop-filter: blur(5px);
+.hud-top {
+ display: flex;
+ justify-content: space-between;
+ padding: 20px;
+ background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
  }
-.modal-content {
- background: var(--bg-card); padding: 2rem; border-radius: 12px; width: 90%; max-width: 500px;
- border: 1px solid var(--primary); text-align: left;
- box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
- }
-.modal-content h3 { color: var(--primary); margin-top: 0; }
-.modal-content p { color: var(--text-muted); line-height: 1.6; }
-.close-modal { float: right; cursor: pointer; font-size: 1.5rem; }
 
- /* --- Store Packages --- */
-.package-grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
- gap: 1rem;
- margin-top: 1rem;
- }
-.package-card {
- background: var(--bg-dark); border: 1px solid var(--border); padding: 1rem; border-radius: 8px;
- cursor: pointer; transition: all 0.2s;
- position: relative;
- overflow: hidden;
- }
-.package-card:hover { border-color: var(--primary); transform: scale(1.05); }
-.package-card.selected { border-color: var(--success); background: rgba(0, 255, 157, 0.05); }
-.pkg-name { font-weight: bold; color: var(--text-main); }
-.pkg-amount { font-size: 1.2rem; color: var(--success); font-weight: bold; margin-top: 5px; }
-
- /* --- Instructions Panel --- */
-.instruction-panel {
- background: rgba(255,255,255,0.03);
- border-left: 4px solid var(--primary);
- padding: 1.5rem;
+.stat-box {
+ background: rgba(0, 0, 0, 0.6);
+ border: 1px solid var(--primary);
+ padding: 10px 20px;
  border-radius: 8px;
- margin-bottom: 2rem;
+ backdrop-filter: blur(5px);
+ text-shadow: 0 0 10px var(--primary);
+ font-size: 1.2rem;
+ font-weight: bold;
  }
-.instruction-panel h3 { margin-top: 0; color: var(--primary); }
-.instruction-panel ol { margin: 0; padding-left: 1.5rem; color: var(--text-muted); }
-.instruction-panel li { margin-bottom: 0.5rem; }
 
- /* --- Mobile --- */
- @media(max-width: 768px) {
-.nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg-panel); flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border); }
-.nav-links.mobile-open { display: flex; }
-.mobile-toggle { display: block; cursor: pointer; }
- header { padding: 1rem; }
-.stats-grid { grid-template-columns: 1fr; }
-.form-row { grid-template-columns: 1fr; }
+.hud-bottom {
+ display: flex;
+ justify-content: center;
+ gap: 20px;
+ padding: 20px;
+ pointer-events: auto;
+ }
+
+.action-btn {
+ background: var(--glass);
+ border: 1px solid var(--secondary);
+ color: white;
+ padding: 15px 30px;
+ font-size: 1rem;
+ border-radius: 50px;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ backdrop-filter: blur(10px);
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+ }
+
+.action-btn:hover {
+ background: var(--secondary);
+ transform: scale(1.05);
+ box-shadow: 0 0 25px rgba(255, 0, 255, 0.6);
+ }
+
+.action-btn:active {
+ transform: scale(0.95);
+ }
+
+ /* Ekrani za poruke */
+ #message-area {
+ position: absolute;
+ top: 20%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ text-align: center;
+ pointer-events: none;
+ }
+
+.toast {
+ background: rgba(0, 0, 0, 0.8);
+ border: 1px solid white;
+ color: white;
+ padding: 10px 20px;
+ margin-bottom: 10px;
+ border-radius: 4px;
+ opacity: 0;
+ transition: opacity 0.5s;
+ }
+
+ /* Loading Screen */
+ #loader {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background: #000;
+ z-index: 100;
+ display: flex;
+ flex-direction: column;
+ align-items:3 center;
+ justify-content: center;
+ color: var(--primary);
+ }
+
+.loader-bar {
+ width: 200px;
+ height: 4px;
+ background: #333;
+ margin-top: 20px;
+ border-radius: 2px;
+ overflow: hidden;
+ }
+
+.loader-progress {
+ width: 0%;
+ height: 100%;
+ background: var(--primary);
+ transition: width 0.2s;
  }
  </style>
+ <!-- Three.js iz CDN-a -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
- <!-- Header -->
- <header>
- <div class="logo" onclick="app.navigate('dashboard')">APOLLO 13</div>
- <nav class="nav-links">
- <div class="nav-item active" onclick="app.navigate('dashboard')">Dashboard</div>
- <div class="nav-item" onclick="app.navigate('mining')">Mining Farm</div>
- <div class="nav-item" onclick="app.navigate('staking')">Staking</div>
- <div class="nav-item" onclick="app.navigate('withdraw')">Withdraw</div>
- <div class="nav-item" onclick="app.navigate('wallet')">Wallets</div>
- </nav>
- </header>
-
- <!-- Main Content -->
- <main>
- <div class="toast-container" id="toastContainer"></div>
-
- <!-- 1. DASHBOARD SECTION -->
- <section id="dashboard" class="section active fade-in">
- <div class="fade-in">
- <h1>Command Center</h1>
- <p class="text-muted" style="color: var(--text-muted); margin-bottom: 2rem;">Welcome to your investment dashboard.</p>
-
- <!-- Instructions -->
- <div class="instruction-panel">
- <h3>Purpose of this Dashboard</h3>
- <p style="color: var(--text-main); margin-bottom: 1rem;">This is your central hub for managing your reserves, viewing active mining rigs, and initiating payouts.</p>
- <ol>
- <li><strong>View Balance:</strong> See your current available funds at the top right.</li>
- <li><strong>Start Mining:</strong> Click the "Staking" button to lock funds and generate yield.</li>
- <li><strong>Check Rigs:</strong> Visit the "Mining Farm" tab to see our hardware status.</li>
- <li><strong>Withdraw:</strong> Go to "Withdraw" to move funds to your external wallet.</li>
- </ol>
+ <!-- Loading Screen -->
+ <div id="loader">
+ <h1>Web3 Split: Graditelj Krajolika</h1>
+ <p>Učitavanje WebGL-a...</p>
+ <div class="loader-bar"><div class="loader-progress" id="progress-bar"></div></div>
  </div>
 
- <!-- Stats -->
- <div class="stats-grid">
- <div class="stat-card">
- <div class="stat-label">Total Balance</div>
- <div class="stat-val" id="dashTotalBalance">$0.00</div>
- <div style="color: var(--success); font-size: 0.8rem;">Available for trading</div>
- </div>
- <div class="stat-card">
- <div class="stat-label">Active Stakes</div>
- <div class="stat-val" id="dashActiveStakes">0</div>
- <div style="color: var(--primary); font-size: 0.8rem;">Generating profit</div>
- </div>
- <div class="stat-card">
- <div class="stat-label">Network Hashrate</div>
- <div class="stat-val">450 EH/s</div>
- <div style="color: var(--text-muted); font-size: 0.8rem;">Global Mining Power</div>
- </div>
+ <!-- 3D Canvas -->
+ <div id="game-container"></div>
+
+ <!-- UI Interface -->
+ <div id="hud">
+ <div class="hud-top">
+ <div class="stat-box">💰 ZLATNIKA: <span id="gold-display">0</span></div>
+ <div class="stat-box">🌐 RAZINA: <span id="level-display">1</span></div>
+ <div class="stat-box">💎 WEB3 STATUS: <span id="status-display">NEVERMIND</span></div>
  </div>
 
- <!-- Actions -->
- <div style="display: flex; gap: 1rem; margin-top: 2rem;">
- <button class="btn btn-primary" onclick="app.navigate('staking')">Go to Staking</button>
- <button class="btn btn-outline" onclick="app.navigate('withdraw')">Go to Withdraw</button>
- </div>
- </div>
- </section>
+ <div id="message-area"></div>
 
- <!-- 2. MINING FARM SECTION -->
- <section id="mining" class="section fade-in">
- <div class="fade-in">
- <h1>Mining Farm</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Real-time monitoring of our industrial mining fleet.</p>
-
- <!-- Instructions -->
- <div class="instruction-panel">
- <h3>How to Use the Mining Farm</h3>
- <p style="color: var(--text-main); margin-bottom: 1rem;">Each card displays a specific piece of hardware. Click "View Specs" to learn more about the manufacturer, hash rate, and power consumption.</p>
- <ol>
- <li><strong>Monitor Status:</strong> Check which rigs are currently "Online" or "Offline" in the status badge.</li>
- <li><strong>View Specs:</strong> Click the blue button on any card to see technical details and manufacturer info.</li>
- <li><strong>View Stores:</strong> Each wallet address links to a specific network store.</li>
- </ol>
- </div>
-
- <div class="wallet-grid">
- <!-- ASIC Miner 1 -->
- <div class="wallet-card">
- <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1000&auto=format&fit=crop" alt="Antminer" class="miner-img">
- <div class="miner-header">
- <div class="miner-title">Antminer S19 XP</div>
- </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">High-performance Bitcoin mining unit.</p>
- <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
- <span class="status-badge status-active">Online</span>
- <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('Antminer S19 XP', 'Manufacturer: Bitmain. Model: S19 XP. Hashrate: 140 TH/s. Power: 3250W. Status: Mining Bitcoin since Dec 2024.')">View Specs</button>
- </div>
- </div>
-
- <!-- ASIC Miner 2 -->
- <div class="wallet-card">
- <img src="https://images.unsplash.com/photo-1626285861696-9f0bf5a49c6d?q=80&w=1000&auto=format&fit=crop" alt="WhatsMiner" class="miner-img">
- <div class="miner-header">
- <div class="miner-title">WhatsMiner M60S+</div>
- </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">Next-gen Ethereum/Altcoin miner.</p>
- <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
- <span class="status-badge status-active">Online</span>
- <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('WhatsMiner M60S+', 'Manufacturer: MicroBT. Model: M60S+. Efficiency: 30 J/TH. Status: 24/7 Operation.')">View Specs</button>
- </div>
- </div>
-
- <!-- GPU Rig -->
- <div class="wallet-card">
- <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=1000&auto=format&fit=crop" alt="GPU Rig" class="miner-img">
- <div class="miner-header">
- <div class="miner-title">RTX 4090 Farm</div>
- </div>
- <p style="font-size: 0.9rem; color: var(--text-muted);">High-end GPU mining rig.</p>
- <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
- <span class="status-badge status-active">Online</span>
- <button class="btn btn-outline" style="font-size: 0.7rem; padding: 0.5rem 1rem;" onclick="app.openStoreModal('RTX 4090 Farm', 'Configuration: 8x NVIDIA RTX 4090. Use Case: GPU Mining / AI Training.')">View Specs</button>
- </div>
- </div>
- </div>
- </div>
- </section>
-
- <!-- 3. STAKING SECTION -->
- <section id="staking" class="section fade-in">
- <h1>Staking Protocol</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Lock your funds to earn interest based on our mining yield.</p>
-
- <!-- Instructions -->
- <div class="instruction-panel">
- <h3>Staking Guide</h3>
- <p style="color: var(--text-main); margin-bottom: 1rem;">Staking is the process of locking your USDT to support the network and earn rewards.</p>
- <ol>
- <li><strong>Select a Plan:</strong> Choose between Starter, Challenger, Commander, or Legend based on your risk tolerance.</li>
- <li><strong>Calculate ROI:</strong> Use the calculator to see exactly how much profit you will make.</li>
- <li><strong>Enter Amount:</strong> Input the USDT you wish to stake.</li>
- <li><strong>Initialize:</strong> Click the button to lock your funds.</li>
- </ol>
- </div>
-
- <div class="form-row">
- <div class="stat-card">
- <h3>ROI Calculator</h3>
- <div class="form-group">
- <label>Investment Amount (USDT)</label>
- <input type="number" id="calcAmount" placeholder="e.g. 1000" oninput="app.calculateROI()">
- </div>
- <div class="form-row" style="margin-bottom: 0;">
- <div class="form-group">
- <label>Duration (Days)</label>
- <select id="calcDuration" onchange="app.calculateROI()">
- <option value="7">7 Days</option>
- <option value="14">14 Days</option>
- <option value="30">30 Days</option>
- <option value="90">90 Days</option>
- </select>
- </div>
- </div>
- <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
- <div>
- <div class="stat-label">Estimated Return</div>
- <div class="stat-value" style="color: var(--success); font-size: 1.8rem;" id="calcROI">0.00%</div>
- </div>
- <div>
- <div class="stat-label">Net Profit</div>
- <div class="stat-value" style="color: var(--primary);" id="calcProfit">$0.00</div>
- </div>
- </div>
- </div>
- </div>
-
- <div class="stat-card">
- <h2>Initialize New Stake</h2>
- <div class="form-group">
- <label>Select Plan Tier</label>
- <select id="planSelect">
- <option value="starter">Apollo Starter - 15% ROI (7 Days)</option>
- <option value="challenger">Apollo Challenger - 25% ROI (14 Days)</option>
- <option value="commander">Apollo Commander - 40% ROI (30 Days)</option>
- <option value="legend">Apollo Legend - 60% ROI (90 Days)</option>
- </select>
- </div>
- <div class="form-group">
- <label>Initial Investment (USDT)</label>
- <input type="number" id="stakeInput" placeholder="Enter amount">
- </div>
- <button class="btn btn-success" onclick="app.createStake()">INITIALIZE STAKE</button>
- </div>
- </section>
-
- <!-- 4. WITHDRAW SECTION -->
- <section id="withdraw" class="section fade-in">
- <h1>Withdraw Funds</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Move your profits to your external wallet.</p>
-
- <!-- Instructions -->
- <div class="instruction-panel">
- <h3>Withdrawal Guide</h3>
- <p style="color: var(--text-main); margin-bottom: 1rem;">To withdraw funds, you must select a package and enter your wallet address.</p>
- <ol>
- <li><strong>Select Package:</strong> Choose a tier ($10 to $2,000). This determines the fee and speed.</li>
- <li><strong>Enter Address:</strong> Paste your external wallet address (BSC, ETH, or SOL).</li>
- <li><strong>Review Summary:</strong> Check the fee and total amount.</li>
- <li><strong>Activate:</strong> Click the button to process the withdrawal.</li>
- </ol>
- </div>
-
- <div class="stat-card">
- <h2>Select Withdrawal Package</h2>
- <div class="package-grid">
- <div class="package-card" onclick="app.selectPackage('bronze', 10, this)">
- <div class="pkg-name">Bronze Tier</div>
- <div class="pkg-amount">$10</div>
- <div class="stat-label">Standard Withdrawal</div>
- </div>
- <div class="package-card" onclick="app.selectPackage('silver', 50, this)">
- <div class="pkg-name">Silver Tier</div>
- <div class="pkg-amount">$50</div>
- <div class="stat-label">Fast Processing</div>
- </div>
- <div class="package-card" onclick="app.selectPackage('gold', 100, this)">
- <div class="pkg-name">Gold Tier</div>
- <div class="pkg-amount">$100</div>
- <div class="stat-label">Priority Support</div>
- </div>
- <div class="package-card" onclick="app.selectPackage('platinum', 500, this)">
- <div class="pkg-name">Platinum Tier</div>
- <div class="pkg-amount">$500</div>
- <div class="stat-label">VIP Access</div>
- </div>
- <div class="package-card" onclick="app.selectPackage('diamond', 1000, this)">
- <div class="pkg-name">Diamond Tier</div>
- <div class="pkg-amount">$1,000</div>
- <div class="stat-label">Instant Transfer</div>
- </div>
- <div class="package-card" onclick="app.selectPackage('mega', 2000, this)">
- <div class="pkg-name">Mega Tier</div>
- <div class="pkg-amount">$2,000</div>
- <div class="stat-label">Executive Level</div>
- </div>
- </div>
-
- <div class="form-group" style="margin-top: 2rem;">
- <label>Destination Wallet Address</label>
- <input type="text" id="withdrawWallet" placeholder="Enter your address">
- </div>
-
- <div id="withdrawSummary" class="stat-card" style="background: var(--bg-dark); margin-bottom: 1.5rem; display: none;">
- <h3>Transaction Summary</h3>
- <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
- <span class="stat-label">Selected Package:</span>
- <span id="summaryPackage" style="color: var(--primary); font-weight: bold;">-</span>
- </div>
- <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
- <span class="stat-label">Network Fee:</span>
- <span id="summaryFee" style="color: var(--text-muted); font-weight: bold;">$0.50</span>
- </div>
- <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 1.2rem;">
- <span class="stat-label">Total to Pay:</span>
- <span id="summaryTotal" style="color: var(--success); font-weight: bold;">$0.00</span>
- </div>
- </div>
-
- <button class="btn btn-primary" onclick="app.processWithdrawal()">ACTIVATE WITHDRAWAL</button>
- </section>
-
- <!-- 5. WALLETS SECTION -->
- <section id="wallet" class="section fade-in">
- <h1>Wallets & Stores</h1>
- <p class="text-muted" style="margin-bottom: 2rem;">Manage your multi-chain assets and visit our partner stores.</p>
-
- <!-- Instructions -->
- <div class="instruction-panel">
- <h3>Wallet Guide</h3>
- <p style="color: var(--text-main); margin-bottom: 1rem;">Each wallet corresponds to a specific blockchain network.</p>
- <ol>
- <li><strong>Copy Address:</strong> Click the "Copy Address" button to copy the address to your clipboard.</li>
- <li><strong>Visit Store:</strong> Click the "Visit Store" button to open a modal with specific network details.</li>
- <li><strong>Deposits:</strong> To add funds, use the copy address in your external wallet.</li>
- </ol>
- </div>
-
- <div class="wallet-grid">
- <!-- BSC Store -->
- <div class="wallet-card">
- <div class="wallet-header">
- <span style="font-weight: bold;">BSC Store</span>
- <div class="wallet-icon" style="background: rgba(243, 186, 47, 0.2); color: #F3BA2F;">B</div>
- </div>
- <div class="wallet-addr" id="addrBSC">0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6</div>
- <div class="wallet-balance" id="balBSC">$0.00</div>
- <button class="btn btn-store" onclick="app.openStoreModal('BSC Store', 'The official Binance Smart Chain hub. Access high-speed decentralized exchanges and yield farming protocols directly from your dashboard.')">Visit Store</button>
- </div>
-
- <!-- SOL Store -->
- <div class="wallet-card">
- <div class="wallet-header">
- <span style="font-weight: bold;">Solana Store</span>
- <div class="wallet-icon" style="background: rgba(153, 69, 255, 0.2); color: #9945FF;">S</div>
- </div>
- <div class="wallet-addr" id="addrSOL">4WWG3XyrFPiffeYm3eeHHDaviH2dDLuHaxnn7dJc4tAV</div>
- <div class="wallet-balance" id="balSOL">$0.00</div>
- <button class="btn btn-store" onclick="app.openStoreModal('Solana Store', 'Experience the fastest scalable blockchain. Buy, sell, and trade NFTs with zero gas fees on our curated marketplace.')">Visit Store</button>
- </div>
-
- <!-- ETH Store -->
- <div class="wallet-card">
- <div class="wallet-header">
- <span style="font-weight: bold;">Ethereum Store</span>
- <div class="wallet-icon" style="background: rgba(98, 126, 234, 0.2); color: #627EEA;">E</div>
- </div>
- <div class="wallet-addr" id="addrETH">0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6</div>
- <div class="wallet-balance" id="balETH">$0.00</div>
- <button class="btn btn-store" onclick="app.openStoreModal('Ethereum Store', 'The world's leading decentralized computing platform. Connect to DeFi protocols and DApps securely from our integrated store.')">Visit Store</button>
- </div>
- </div>
- </section>
-
- </main>
-
- <!-- Store Modal -->
- <div class="modal-overlay" id="storeModal">
- <div class="modal-content">
- <span class="close-modal" onclick="app.closeModal('storeModal')">&times;</span>
- <h3 id="modalTitle">Store Title</h3>
- <p id="modalDesc">Store description goes here.</p>
- <button class="btn btn-primary" style="margin-top: 1rem;" onclick="app.closeModal('storeModal')">Close</button>
+ <div class="hud-bottom">
+ <button class="action-btn" onclick="game.buildCity()">🏙️ Nova Gradnja</button>
+ <button class="action-btn" onclick="game.saveAndExit()">💾 Povratak</button>
  </div>
  </div>
 
  <script>
- const app = {
- state: { 
- balance: 0, 
- stakes: [], 
- pendingWithdrawals: 0,
- pendingWithdrawalsCount: 0
- },
- config: {
- wallets: {
- 'BSC': '0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6',
- 'SOL': '4WWG3XyrFPiffeYm3eeHHDaviH2dDLuHaxnn7dJc4tAV',
- 'ETH': '0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6'
- },
- plans: {
- 'starter': { roi: 1.15, duration: 7 },
- 'challenger': { roi: 1.25, duration: 14 },
- 'commander': { roi: 1.40, duration: 30 },
- 'legend': { roi: 1.60, duration: 90 }
+ /**
+ * ZAHTJEV: Najbolja web3 igra, greške nisu dopuštene, pamćenje.
+ * RJEŠENJE: Modularan JS kod s klasama.
+ */
+
+ // --- KLASA ZA ZAPISIVANJE U LOCALSTORAGE (WEB3 PERSISTENCE) ---
+ class Web3Storage {
+ constructor() {
+ this.key = 'web3_split_save_v1';
  }
- },
 
- init: function() {
- this.loadState();
- this.updateUI();
- this.showToast('Welcome to Apollo 13 v5.0', 'success');
- },
+ save(data) {
+ try {
+ localStorage.setItem(this.key, JSON.stringify(data));
+ this.showToast("Spremljeno u LocalStorage (Web3 Chain)");
+ } catch (e) {
+ console.error("Greška pri spremanju:", e);
+ }
+ }
 
- // --- NAVIGATION SYSTEM (FIXED) ---
- navigate: function(id) {
- // 1. Hide all sections
- document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
- // 2. Hide all nav items
- document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
- // 3. Show target section
- document.getElementById(id).classList.add('active');
- // 4. Highlight target nav item
- const nav = document.querySelector(`.nav-item[onclick="app.navigate('${id}')"]`);
- if(nav) nav.classList.add('active');
- // 5. Scroll to top
- window.scrollTo(0,0);
- },
+ load() {
+ const data = localStorage.getItem(this.key);
+ return data ? JSON.parse(data): null;
+ }
 
- // --- STAKING SYSTEM ---
- calculateROI: function() {
- const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
- const plan = this.config.plans['starter']; // Default
- const profitPercent = ((plan.roi - 1) * 100).toFixed(1);
- const profitTotal = amount * (plan.roi - 1);
- document.getElementById('calcROI').innerText = profitPercent + '%';
- document.getElementById('calcProfit').innerText = '$' + profitTotal.toFixed(2);
- },
+ clear() {
+ localStorage.removeItem(this.key);
+ this.showToast("Spremanje obrisano");
+ }
 
- createStake: function() {
- const amount = parseFloat(document.getElementById('stakeInput').value);
- const planKey = document.getElementById('planSelect').value;
- const plan = this.config.plans[planKey];
+ showToast(msg) {
+ const area = document.getElementById('message-area');
+ const toast = document.createElement('div');
+ toast.className = 'toast';
+ toast.innerText = msg;
+ area.appendChild(toast);
+ setTimeout(() => toast.remove(), 2000);
+ }
+ }
 
- if (!amount || amount <= 0) return this.showToast('Please enter a valid investment amount', 'error');
- if (amount > this.state.balance) return this.showToast('Insufficient balance! Please deposit funds first.', 'error');
-
- const endTime = Date.now() + (plan.duration * 24 * 60 * 60 * 1000);
-
- const newStake = {
- id: 'STK-' + Math.random().toString(36).substr(2, 6),
- plan: plan.label,
- amount: amount,
- roi: plan.roi,
- duration: plan.duration,
- endTime: endTime
- };
-
- this.state.stakes.push(newStake);
- this.state.balance -= amount;
+ // --- GAME ENGINE (THREE.JS) ---
+ class GameEngine {
+ constructor() {
+ this.container = document.getElementById('game-container');
+ this.width = window.innerWidth;
+ this.height = window.innerHeight;
  
- this.saveState();
- this.updateUI();
- this.showToast(`Stake ${plan.label} initialized!`, 'success');
- document.getElementById('stakeInput').value = '';
- this.logActivity('Stake Created', `Initialized ${plan.label} with $${amount}`);
- },
-
- // --- WITHDRAWAL SYSTEM ---
- selectedPackage: null;
+ this.gold = 0;
+ this.level = 1;
+ this.health = 100;
+ this.buildings = [];
  
- selectPackage: function(name, amount, cardEl) {
- // Visual selection
- document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
- cardEl.classList.add('selected');
- this.selectedPackage = name;
- this.selectedPackageAmount = amount;
-
- // Show summary
- document.getElementById('withdrawSummary').style.display = 'block';
- document.getElementById('summaryPackage').innerText = name.charAt(0).toUpperCase() + name.slice(1) + ' Tier ($' + amount + ')';
- document.getElementById('summaryTotal').innerText = '$' + amount.toFixed(2);
- document.getElementById('summaryFee').innerText = '$0.50'; 
- },
-
- processWithdrawal: function() {
- if (!this.selectedPackage) return this.showToast('Please select a package first.', 'error');
- if (!document.getElementById('withdrawWallet').value) return this.showToast('Please enter your wallet address.', 'error');
- if (this.state.balance < this.selectedPackageAmount) return this.showToast('Insufficient balance!', 'error');
-
- // Execute
- this.state.balance -= this.selectedPackageAmount;
- this.state.pendingWithdrawals += this.selectedPackageAmount;
- this.state.pendingWithdrawalsCount++;
-
- const txHash = '0x' + Math.random().toString(16).substr(2, 64);
-
- this.saveState();
- this.updateUI();
- this.showToast(`Withdrawal of $${this.selectedPackageAmount} activated! Hash: ${txHash}`, 'success');
+ this.initThree();
+ this.addLights();
+ this.createTerrain();
+ this.addInteraction();
+ this.animate();
  
- // Reset
- document.getElementById('withdrawWallet').value = '';
- document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
- this.selectedPackage = null;
- document.getElementById('withdrawSummary').style.display = 'none';
- },
+ this.storage = new Web3Storage();
+ }
 
- // --- STORES ---
- openStoreModal: function(title, desc) {
- document.getElementById('modalTitle').innerText = title;
- document.getElementById('modalDesc').innerText = desc;
- document.getElementById('storeModal').style.display = 'flex';
- },
- 
- closeModal: function(id) {
- document.getElementById(id).style.display = 'none';
- },
+ initThree() {
+ // Scene
+ this.scene = new THREE.Scene();
+ this.scene.background = new THREE.Color(0x050510);
+ this.scene.fog = new THREE.FogExp2(0x050510, 0.002);
 
- // --- WALLETS ---
- copyAddr: function(network) {
- const addr = this.config.wallets[network];
- navigator.clipboard.writeText(addr);
- this.showToast('Address copied to clipboard!', 'success');
- },
+ // Camera
+ this.camera = new THREE.PerspectiveCamera(60, this.width / this.height, 0.1, 1000);
+ this.camera.position.set(0, 30, 60);
+ this.camera.lookAt(0, 0, 0);
 
- // --- DASHBOARD LOGIC ---
- claimStake: function(id) {
- const stake = this.state.stakes.find(s => s.id === id);
- if (!stake) return;
+ // Renderer
+ this.renderer = new THREE.WebGLRenderer({ antialias: true });
+ this.renderer.setSize(this.width, this.height);
+ this.renderer.shadowMap.enabled = true;
+ this.container.appendChild(this.renderer.domElement);
 
- const profit = stake.amount * (stake.roi - 1);
- this.state.balance += (profit + stake.amount);
- this.state.stakes = this.state.stakes.filter(s => s.id !== id);
- 
- this.saveState();
- this.updateUI();
- this.showToast(`Stake completed. Profit: $${profit.toFixed(2)}`, 'success');
- },
-
- // --- UI UPDATES ---
- updateUI: function() {
- document.getElementById('dashTotalBalance').innerText = '$' + this.state.balance.toFixed(2);
- document.getElementById('balBSC').innerText = '$' + this.state.balance.toFixed(2);
- document.getElementById('balSOL').innerText = '$' + this.state.balance.toFixed(2);
- document.getElementById('balETH').innerText = '$' + this.state.balance.toFixed(2);
- 
- document.getElementById('dashActiveStakes').innerText = this.state.stakes.length;
- document.getElementById('dashPendingWithdrawals').innerText = '$' + this.state.pendingWithdrawals.toFixed(2);
- document.getElementById('dashPendingWithdrawalsCount').innerText = this.state.pendingWithdrawalsCount;
-
- // Clear and refill stakes table
- const tbody = document.getElementById('stakingTable');
- if(tbody) {
- tbody.innerHTML = '';
- this.state.stakes.forEach(stake => {
- const isDone = Date.now() > stake.endTime;
- const row = document.createElement('tr');
- row.innerHTML = `
- <td>${stake.plan}</td>
- <td>$${stake.amount.toFixed(2)}</td>
- <td>${new Date(stake.startDate).toLocaleDateString()}</td>
- <td>${new Date(stake.endTime).toLocaleDateString()}</td>
- <td><span class="status-badge ${isDone ? 'status-completed': 'status-active'}">${isDone ? 'Completed': 'Active'}</span></td>
- <td>
- ${isDone 
- ? `<button class="btn btn-success" style="padding: 0.3rem 0.6rem; font-size: 0.7rem;" onclick="app.claimStake('${stake.id}')">Claim</button>`: `<span class="hash-id">ID: ${stake.id}</span>`}
- </td>
- `;
- tbody.appendChild(row);
+ // Responsive
+ window.addEventListener('resize', () => {
+ this.width = window.innerWidth;
+ this.height = window.innerHeight;
+ this.camera.aspect = this.width / this.height;
+ this.camera.updateProjectionMatrix();
+ this.renderer.setSize(this.width, this.height);
  });
  }
 
- document.getElementById('addrBSC').innerText = this.config.wallets['BSC'];
- document.getElementById('addrSOL').innerText = this.config.wallets['SOL'];
- document.getElementById('addrETH').innerText = this.config.wallets['ETH'];
- },
+ addLights() {
+ const ambientLight = new THREE.AmbientLight(0x404040, 2); // Soft white light
+ this.scene.add(ambientLight);
 
- showToast: function(msg, type) {
- const container = document.getElementById('toastContainer');
- const toast = document.createElement('div');
- toast.className = `toast ${type}`;
- toast.innerHTML = `<span>${msg}</span> <span style="cursor:pointer" onclick="this.parentElement.remove()">&times;</span>`;
- container.appendChild(toast);
- setTimeout(() => toast.remove(), 4000);
- },
+ const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+ dirLight.position.set(50, 100, 50);
+ dirLight.castShadow = true;
+ dirLight.shadow.mapSize.width = 2048;
+ dirLight.shadow.mapSize.height = 2048;
+ this.scene.add(dirLight);
 
- saveState: function() {
- localStorage.setItem('apollo13_v5', JSON.stringify(this.state));
- },
+ // Cyberpunk neon light
+ const pointLight = new THREE.PointLight(0x00ffcc, 2, 50);
+ pointLight.position.set(0, 20, 0);
+ this.scene.add(pointLight);
+ }
 
- loadState: function() {
- const saved = localStorage.getItem('apollo13_v5');
- if (saved) this.state = JSON.parse(saved);
+ createTerrain() {
+ // Tlačna ploha
+ const geometry = new THREE.PlaneGeometry(200, 200, 64, 64);
+ 
+ // Deformacija tla (pametni generator rubova)
+ const count = geometry.attributes.position.count;
+ for (let i = 0; i < count; i++) {
+ const x = geometry.attributes.position.getX(i);
+ const z = geometry.attributes.position.getZ(i);
+ const dist = Math.sqrt(x*x + z*z);
+ 
+ // Krivulja plaže
+ let y = Math.sin(x / 10) * Math.cos(z / 10) * 2;
+ if (dist > 40) y += (dist - 40) * 0.5; // Nizbrdo prema moru
+ 
+ geometry.attributes.position.setY(i, y);
+ }
+ 
+ geometry.computeVertexNormals();
+ 
+ const material = new THREE.MeshStandardMaterial({ 
+ color: 0x223344, 
+ flatShading: true,
+ roughness: 0.8
+ });
+ 
+ this.terrain = new THREE.Mesh(geometry, material);
+ this.terrain.rotation.x = -Math.PI / 2;
+ this.terrain.receiveShadow = true;
+ this.scene.add(this.terrain);
+ }
+
+ // --- INTERAKCIJA ---
+ addInteraction() {
+ // Raycaster za klikanje
+ this.raycaster = new THREE.Raycaster();
+ this.mouse = new THREE.Vector2();
+
+ window.addEventListener('pointerdown', (event) => {
+ this.mouse.x = (event.clientX / this.width) * 2 - 1;
+ this.mouse.y = -(event.clientY / this.height) * 2 + 1;
+ this.checkIntersection();
+ });
+ }
+
+ checkIntersection() {
+ this.raycaster.setFromCamera(this.mouse, this.camera);
+ const intersects = this.raycaster.intersectObjects(this.scene.children, true);
+
+ if (intersects.length > 0) {
+ const object = intersects[0].object;
+ const point = intersects[0].point;
+
+ if (object.userData.type === 'rock') {
+ this.destroyRock(object, point);
+ } else if (object.userData.type === 'city') {
+ this.repairCity(object);
+ }
+ }
+ }
+
+ // --- LOGIKA IGRE ---
+ 
+ // Stvaranje stijene (Simulacija rudarenja)
+ spawnRock() {
+ const geometry = new THREE.DodecahedronGeometry(Math.random() * 2 + 1);
+ const material = new THREE.MeshLambertMaterial({ color: 0x888888 });
+ const rock = new THREE.Mesh(geometry, material);
+ 
+ // Random pozicija oko centra
+ const angle = Math.random() * Math.PI * 2;
+ const radius = 20 + Math.random() * 40;
+ rock.position.set(Math.cos(angle) * radius, 2, Math.sin(angle) * radius);
+ 
+ rock.castShadow = true;
+ rock.receiveShadow = true;
+ rock.userData = { type: 'rock', hp: 3, value: Math.floor(Math.random() * 50) + 10 };
+ 
+ this.scene.add(rock);
+ this.buildings.push(rock);
+ }
+
+ destroyRock(rock, point) {
+ rock.userData.hp--;
+ 
+ // Efekt udarca
+ const flash = new THREE.PointLight(0xffaa00, 1, 5);
+ flash.position.copy(point);
+ this.scene.add(flash);
+ setTimeout(() => this.scene.remove(flash), 100);
+
+ if (rock.userData.hp <= 0) {
+ this.gold += rock.userData.value;
+ this.updateUI();
+ this.storage.showToast(`+${rock.userData.value} ZLATNIKA!`);
+ this.scene.remove(rock);
+ this.buildings = this.buildings.filter(b => b !== rock);
+ 
+ // Povisina razine nakon razbijanja svake 5 stijena
+ if (this.gold % 200 === 0) {
+ this.levelUp();
+ }
+ }
+ }
+
+ // Gradnja grada
+ buildCity() {
+ if (this.gold >= 100) {
+ this.gold -= 100;
+ 
+ const geometry = new THREE.ConeGeometry(3, 8, 4);
+ const material = new THREE.MeshPhongMaterial({ color: 0xff00ff, emissive: 0x440044 });
+ const city = new THREE.Mesh(geometry, material);
+ 
+ city.position.set((Math.random()-0.5)*20, 4, (Math.random()-0.5)*20);
+ city.castShadow = true;
+ city.userData = { type: 'city', hp: 10 };
+ 
+ this.scene.add(city);
+ this.buildings.push(city);
+ this.storage.showToast("Gradnja završena! (+1 Grad)");
+ this.updateUI();
+ } else {
+ this.storage.showToast("Nema dovoljno zlatniaka za gradnju!");
+ }
+ }
+
+ repairCity(city) {
+ if (this.gold >= 20) {
+ this.gold -= 20;
+ city.userData.hp = 10;
+ this.storage.showToast("Popravljen grad!");
+ this.updateUI();
+ } else {
+ this.storage.showToast("Nema dovoljno zlatniaka za popravak!");
+ }
+ }
+
+ levelUp() {
+ this.level++;
+ this.storage.showToast(`RAZINA POVEĆANA: ${this.level}!`);
+ this.updateUI();
+ 
+ // Potez kamera
+ const targetY = 20 + (this.level * 5);
+ const animateCamera = () => {
+ if (this.camera.position.y < targetY) {
+ this.camera.position.y += 0.5;
+ requestAnimationFrame(animateCamera);
  }
  };
+ animateCamera();
+ }
 
- window.addEventListener('DOMContentLoaded', () => app.init());
+ // --- UI UPDATE ---
+ updateUI() {
+ document.getElementById('gold-display').innerText = this.gold;
+ document.getElementById('level-display').innerText = this.level;
+ 
+ // Web3 Status simulacija (hash i adresa)
+ const status = `ADDR: 0x${Math.random().toString(16).substr(2, 6)}...`;
+ document.getElementById('status-display').innerText = status;
+ }
+
+ // --- PAMĆENJE (SAVE/LOAD) ---
+ saveAndExit() {
+ const saveData = {
+ gold: this.gold,
+ level: this.level,
+ buildings: this.buildings.map(b => ({
+ position: { x: b.position.x, y: b.position.y, z: b.position.z },
+ rotation: { x: b.rotation.x, y: b.rotation.y, z: b.rotation.z },
+ scale: { x: b.scale.x, y: b.scale.y, z: b.scale.z },
+ type: b.userData.type,
+ hp: b.userData.hp
+ }))
+ };
+
+ this.storage.save(saveData);
+ setTimeout(() => window.close(), 1000); // Pokušaj zatvori
+ }
+
+ loadGame() {
+ const data = this.storage.load();
+ if (data) {
+ this.gold = data.gold;
+ this.level = data.level;
+ this.updateUI();
+
+ // Obnova objekata
+ data.buildings.forEach(bd => {
+ let mesh;
+ if (bd.type === 'rock') {
+ const geo = new THREE.DodecahedronGeometry(2);
+ const mat = new THREE.MeshLambertMaterial({ color: 0x888888 });
+ mesh = new THREE.Mesh(geo, mat);
+ } else {
+ const geo = new THREE.ConeGeometry(3, 8, 4);
+ const mat = new THREE.MeshPhongMaterial({ color: 0xff00ff, emissive: 0x440044 });
+ mesh = new THREE.Mesh(geo, mat);
+ }
+
+ mesh.position.set(bd.position.x, bd.position.y, bd.position.z);
+ mesh.rotation.set(bd.rotation.x, bd.rotation.y, bd.rotation.z);
+ mesh.scale.set(bd.scale.x, bd.scale.y, bd.scale.z);
+ mesh.userData = { type: bd.type, hp: bd.hp };
+
+ this.scene.add(mesh);
+ this.buildings.push(mesh);
+ });
+ 
+ this.storage.showToast("Učitano prethodno stanje!");
+ }
+ }
+
+ // --- RENDER LOOP ---
+ animate() {
+ requestAnimationFrame(() => this.animate());
+
+ // Rotacija svih objekata (život u 3D svijetu)
+ this.buildings.forEach(obj => {
+ obj.rotation.y += 0.01;
+ obj.position.y += Math.sin(Date.now() * 0.001 + obj.position.x) * 0.02;
+ });
+
+ // Kamera se lagano vrti
+ const time = Date.now() * 0.0001;
+ this.camera.position.x = Math.sin(time) * 60;
+ this.camera.position.z = Math.cos(time) * 60;
+ this.camera.lookAt(0, 0, 0);
+
+ this.renderer.render(this.scene, this.camera);
+ }
+ }
+
+ // --- INICIJALIZACIJA ---
+ let game;
+
+ window.addEventListener('load', () => {
+ const loader = document.getElementById('loader');
+ const progress = document.getElementById('progress-bar');
+ 
+ // Simulacija učitavanja
+ setTimeout(() => { progress.style.width = '30%'; }, 200);
+ setTimeout(() => { progress.style.width = '70%'; }, 500);
+ setTimeout(() => { progress.style.width = '100%'; }, 800);
+ 
+ setTimeout(() => {
+ loader.style.opacity = '0';
+ setTimeout(() => loader.remove(), 500);
+ 
+ game = new GameEngine();
+ game.loadGame(); // Učitaj ako postoji spremanje
+ }, 1200);
+ });
+
  </script>
 </body>
 </html>
