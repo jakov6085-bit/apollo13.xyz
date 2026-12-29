@@ -1,1349 +1,3319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="Apollo 13 original Python cybersecurity tools with complete Termux installation guides and downloadable source code.">
-<meta name="theme-color" content="#020705">
-<title>Apollo 13 — Private Cyber Arsenal</title>
-<style>
-:root{
---bg:#020705;--panel:#07110c;--panel2:#0a1811;--green:#38ff88;
---yellow:#ffd166;--red:#ff5573;--text:#ddffeb;--muted:#82a891;
---line:#19432d;--shadow:0 0 28px rgba(56,255,136,.12)
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--text);font-family:Consolas,"Courier New",monospace;line-height:1.65;overflow-x:hidden}
-body.locked{overflow:hidden}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-::selection{background:var(--green);color:#020705}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-track{background:#020705}
-::-webkit-scrollbar-thumb{background:var(--green)}
-.grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(56,255,136,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(56,255,136,.025) 1px,transparent 1px);background-size:42px 42px}
-.scan{position:fixed;inset:0;z-index:90;pointer-events:none;background:repeating-linear-gradient(transparent 0,transparent 4px,rgba(0,0,0,.06) 5px)}
-.container{width:min(1200px,calc(100% - 30px));margin:auto}
-.header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(2,7,5,.96);backdrop-filter:blur(14px)}
-.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-.brand-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);transform:rotate(45deg)}
-.brand-icon span{transform:rotate(-45deg)}
-.brand b{color:var(--green)}
-.nav{display:flex;gap:24px;color:var(--muted);font-size:12px}
-.nav a:hover{color:var(--green)}
-.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:10px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.menu-button{display:none;background:transparent;border:1px solid var(--line);color:var(--green);padding:7px 11px}
-.mobile-nav{display:none;padding-bottom:16px}
-.mobile-nav a{display:block;padding:11px;border-top:1px solid var(--line);color:var(--muted)}
-.mobile-nav.open{display:block}
-.hero{min-height:650px;display:grid;place-items:center;padding:70px 0;text-align:center}
-.mask{width:170px;height:170px;margin:0 auto 28px;position:relative;display:grid;place-items:center;animation:float 5s ease-in-out infinite}
-.mask:before,.mask:after{content:"";position:absolute;inset:0;border:1px solid rgba(56,255,136,.45);border-radius:50%;animation:ring 9s linear infinite}
-.mask:after{inset:14px;border-color:rgba(56,255,136,.2);animation-direction:reverse}
-.mask svg{width:100px;filter:drop-shadow(0 0 18px rgba(56,255,136,.35))}
-@keyframes float{50%{transform:translateY(-13px)}}
-@keyframes ring{to{transform:rotate(360deg) rotateX(55deg)}}
-.eyebrow{display:inline-block;padding:6px 12px;margin-bottom:18px;border:1px solid var(--line);color:var(--green);font-size:10px;letter-spacing:3px}
-h1{font-size:clamp(48px,9vw,100px);line-height:1;letter-spacing:-4px}
-h1 span{color:var(--green);text-shadow:0 0 35px rgba(56,255,136,.25)}
-.hero p{max-width:850px;margin:26px auto;color:var(--muted);font-size:14px}
-.buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.buttons.left{justify-content:flex-start}
-.btn{min-height:43px;display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border:1px solid var(--green);border-radius:3px;background:var(--green);color:#021008;font-weight:bold;transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn.secondary{background:transparent;color:var(--green)}
-.btn.yellow{border-color:var(--yellow);background:var(--yellow);color:#171004}
-.btn.yellow.secondary{background:transparent;color:var(--yellow)}
-.btn.small{min-height:36px;padding:7px 11px;font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--line);gap:1px}
-.stat{padding:20px;background:rgba(2,7,5,.97);text-align:center}
-.stat strong{display:block;color:var(--green);font-size:24px}
-.stat span{color:var(--muted);font-size:9px;letter-spacing:1px}
-.section{padding:75px 0}
-.heading{margin-bottom:28px}
-.heading.center{text-align:center}
-.heading h2{color:var(--green);font-size:clamp(27px,4vw,42px);text-transform:uppercase;margin-bottom:8px}
-.heading p{max-width:900px;color:var(--muted);font-size:12px}
-.heading.center p{margin:auto}
-.setup{padding:24px;border:1px solid var(--green);background:var(--panel);margin-bottom:30px}
-.setup h3{color:var(--green);margin-bottom:8px}
-.setup p,.setup li{color:var(--muted);font-size:11px}
-.setup ol{padding-left:22px;margin:12px 0}
-.command-line{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;margin-top:10px;border:1px solid var(--line);background:#010503}
-.command-line code{color:var(--green);font-size:11px;overflow-wrap:anywhere}
-.filters{display:grid;grid-template-columns:1fr 260px;gap:12px;margin-bottom:24px}
-input,select{width:100%;min-height:45px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;outline:none;background:#010503;color:var(--text)}
-input:focus,select:focus{border-color:var(--green)}
-.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.card{display:flex;flex-direction:column;padding:21px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(145deg,rgba(10,24,17,.97),rgba(5,12,9,.97));transition:.2s}
-.card:hover{border-color:rgba(56,255,136,.6);transform:translateY(-3px)}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
-.card h3{font-size:17px;line-height:1.4}
-.card p{color:var(--muted);font-size:11px;margin-bottom:16px}
-.tag{flex-shrink:0;padding:3px 7px;border:1px solid var(--line);color:var(--green);font-size:8px;letter-spacing:1px;text-transform:uppercase}
-.tag.gold{color:var(--yellow);border-color:rgba(255,209,102,.4)}
-.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.card-actions.wide{grid-column:1/-1}
-.card-actions.btn{width:100%}
-.empty{display:none;padding:35px;border:1px dashed var(--line);color:var(--muted);text-align:center}
-.notice{padding:14px;margin:16px 0;border-left:2px solid var(--yellow);background:rgba(255,209,102,.04);color:var(--muted);font-size:10px}
-.notice a{color:var(--yellow);text-decoration:underline}
-.premium-card{border-color:rgba(255,209,102,.25)}
-.premium-card h3{color:var(--yellow)}
-.price{color:var(--yellow);font-size:27px;margin-bottom:12px}
-.faq{display:grid;gap:12px}
-details.faq-item{border:1px solid var(--line);background:var(--panel)}
-summary{padding:16px;cursor:pointer}
-details.faq-item p{padding:0 16px 16px;color:var(--muted);font-size:11px}
-.footer{padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:10px}
-.footer b{color:var(--green)}
-.footer a:hover{color:var(--green)}
-.toast{position:fixed;right:20px;bottom:20px;z-index:200;max-width:min(420px,calc(100% - 40px));padding:13px 17px;border:1px solid var(--green);background:#06130c;color:var(--green);font-size:11px;transform:translateY(150px);opacity:0;transition:.25s}
-.toast.show{transform:none;opacity:1}
-.toast.error{border-color:var(--red);color:var(--red)}
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.92);backdrop-filter:blur(6px)}
-.modal.active{display:flex}
-.modal-box{width:min(900px,100%);max-height:92vh;overflow:auto;padding:25px;border:1px solid var(--green);background:#07110c}
-.modal-box.gold{border-color:var(--yellow)}
-.modal-box h3{color:var(--green);font-size:23px;margin-bottom:12px;overflow-wrap:anywhere}
-.modal-box.gold h3{color:var(--yellow)}
-.modal-box p{color:var(--muted);font-size:11px;margin-bottom:14px}
-.modal-box h4{color:var(--text);font-size:12px;margin:20px 0 8px}
-.code-block{padding:14px;border:1px solid var(--line);background:#010503;color:var(--green);font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}
-.source-code{max-height:480px;overflow:auto;padding:16px;border:1px solid var(--line);background:#010503;color:#b9ffd4;font-size:11px;white-space:pre;tab-size:4}
-.wallet{margin:16px 0;padding:14px;border:1px solid var(--line);background:#020503;color:var(--yellow);font-size:11px;overflow-wrap:anywhere}
-.step-list{padding-left:20px;color:var(--muted);font-size:11px}
-.step-list li{margin:8px 0}
-@media(max-width:980px){
-.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.nav,.status{display:none}.menu-button{display:block}
-}
-@media(max-width:650px){
-.container{width:calc(100% - 22px)}
-.hero{min-height:610px}.section{padding:55px 0}
-.tools-grid,.stats,.filters{grid-template-columns:1fr}
-.card,.modal-box,.setup{padding:18px}
-.command-line{align-items:stretch;flex-direction:column}
-h1{letter-spacing:-2px}.mask{width:140px;height:140px}.mask svg{width:82px}
-}
-@media(prefers-reduced-motion:reduce){
-*{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
-</style>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#07090f">
+ <meta name="description" content="Apollo 13 — next-generation USDT orbital yield protocol.">
+ <title>Apollo 13 — Orbital Yield Protocol</title>
+ <style>
+:root {
+ --bg: #07090f;
+ --panel: #0e131d;
+ --panel-2: #131a26;
+ --text: #f4f7fb;
+ --muted: #8c97a9;
+ --line: rgba(255, 255, 255, 0.09);
+ --orange: #ff6038;
+ --gold: #ffad52;
+ --cyan: #5ce7e7;
+ --green: #50e89a;
+ --red: #ff647c;
+ --shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+ --radius: 22px;
+ }
+
+ * {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+
+ html {
+ scroll-behavior: smooth;
+ scroll-padding-top: 85px;
+ }
+
+ body {
+ background: var(--bg);
+ color: var(--text);
+ font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+ line-height: 1.5;
+ overflow-x: hidden;
+ }
+
+ body.lock {
+ overflow: hidden;
+ }
+
+ button,
+ input,
+ select,
+ textarea {
+ font: inherit;
+ }
+
+ button,
+ a {
+ -webkit-tap-highlight-color: transparent;
+ }
+
+ button {
+ border: 0;
+ background: none;
+ color: inherit;
+ cursor: pointer;
+ }
+
+ a {
+ color: inherit;
+ text-decoration: none;
+ }
+
+ button:focus-visible,
+ a:focus-visible,
+ input:focus-visible,
+ select:focus-visible,
+ textarea:focus-visible {
+ outline: 2px solid var(--cyan);
+ outline-offset: 3px;
+ }
+
+::selection {
+ background: var(--orange);
+ }
+
+::-webkit-scrollbar {
+ width: 8px;
+ height: 8px;
+ }
+
+::-webkit-scrollbar-track {
+ background: #080a0e;
+ }
+
+::-webkit-scrollbar-thumb {
+ background: #303846;
+ border-radius: 10px;
+ }
+
+ #space {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ z-index: -3;
+ }
+
+.glow {
+ position: fixed;
+ width: 600px;
+ height: 600px;
+ border-radius: 50%;
+ filter: blur(150px);
+ opacity: 0.08;
+ pointer-events: none;
+ z-index: -2;
+ }
+
+.glow.a {
+ background: var(--orange);
+ top: -250px;
+ right: -150px;
+ }
+
+.glow.b {
+ background: var(--cyan);
+ bottom: -300px;
+ left: -250px;
+ }
+
+.container {
+ width: min(1200px, calc(100% - 40px));
+ margin: auto;
+ }
+
+.section {
+ padding: 100px 0;
+ position: relative;
+ }
+
+.section-head {
+ display: flex;
+ justify-content: space-between;
+ align-items: end;
+ gap: 30px;
+ margin-bottom: 35px;
+ }
+
+.section-head > div {
+ max-width: 690px;
+ }
+
+.eyebrow {
+ display: inline-flex;
+ align-items: center;
+ gap: 9px;
+ color: var(--gold);
+ font-size: 11px;
+ font-weight: 800;
+ letter-spacing: 0.18em;
+ text-transform: uppercase;
+ margin-bottom: 15px;
+ }
+
+.eyebrow::before {
+ content: "";
+ width: 22px;
+ height: 1px;
+ background: currentColor;
+ }
+
+ h1,
+ h2,
+ h3 {
+ line-height: 1.05;
+ letter-spacing: -0.045em;
+ }
+
+ h1 {
+ font-size: clamp(48px, 7vw, 92px);
+ max-width: 850px;
+ }
+
+ h2 {
+ font-size: clamp(34px, 4.5vw, 56px);
+ }
+
+ h3 {
+ font-size: 20px;
+ }
+
+ p {
+ color: var(--muted);
+ }
+
+.gradient {
+ background: linear-gradient(110deg, #fff 20%, #ffb07e 55%, var(--orange));
+ -webkit-background-clip: text;
+ background-clip: text;
+ color: transparent;
+ }
+
+.btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 9px;
+ min-height: 48px;
+ padding: 0 21px;
+ border-radius: 12px;
+ font-size: 13px;
+ font-weight: 800;
+ transition: 0.25s;
+ white-space: nowrap;
+ border: 1px solid transparent;
+ }
+
+.btn:hover {
+ transform: translateY(-2px);
+ }
+
+.btn:active {
+ transform: scale(0.98);
+ }
+
+.primary {
+ background: linear-gradient(135deg, var(--orange), #ff853c);
+ box-shadow: 0 10px 35px rgba(255, 96, 56, 0.22);
+ }
+
+.primary:hover {
+ box-shadow: 0 14px 45px rgba(255, 96, 56, 0.35);
+ }
+
+.secondary {
+ background: rgba(255, 255, 255, 0.045);
+ border-color: var(--line);
+ }
+
+.secondary:hover {
+ background: rgba(255, 255, 255, 0.09);
+ }
+
+.ghost {
+ color: var(--muted);
+ }
+
+.ghost:hover {
+ color: #fff;
+ background: rgba(255, 255, 255, 0.05);
+ }
+
+.small {
+ min-height: 38px;
+ padding: 0 14px;
+ font-size: 12px;
+ border-radius: 10px;
+ }
+
+.full {
+ width: 100%;
+ }
+
+.btn:disabled {
+ opacity: 0.45;
+ cursor: not-allowed;
+ transform: none;
+ }
+
+.icon {
+ width: 18px;
+ height: 18px;
+ display: inline-block;
+ fill: none;
+ stroke: currentColor;
+ stroke-width: 1.8;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ }
+
+.dot {
+ width: 7px;
+ height: 7px;
+ background: var(--green);
+ border-radius: 50%;
+ box-shadow: 0 0 12px var(--green);
+ display: inline-block;
+ animation: pulse 2s infinite;
+ }
+
+ @keyframes pulse {
+ 50% {
+ opacity: 0.4;
+ }
+ }
+
+ header {
+ position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ z-index: 50;
+ transition: 0.3s;
+ border-bottom: 1px solid transparent;
+ }
+
+ header.scrolled {
+ background: rgba(7, 9, 15, 0.86);
+ backdrop-filter: blur(20px);
+ border-color: var(--line);
+ }
+
+.nav {
+ height: 78px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 25px;
+ }
+
+.logo {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ font-weight: 900;
+ letter-spacing: -0.04em;
+ font-size: 20px;
+ }
+
+.logo-mark {
+ width: 37px;
+ height: 37px;
+ border: 1px solid rgba(255, 96, 56, 0.5);
+ border-radius: 50%;
+ position: relative;
+ display: grid;
+ place-items: center;
+ background: rgba(255, 96, 56, 0.07);
+ }
+
+.logo-mark::before {
+ content: "";
+ width: 15px;
+ height: 15px;
+ background: var(--orange);
+ border-radius: 50%;
+ box-shadow: 0 0 18px rgba(255, 96, 56, 0.5);
+ }
+
+.logo-mark::after {
+ content: "";
+ position: absolute;
+ width: 45px;
+ height: 13px;
+ border: 1px solid var(--orange);
+ border-radius: 50%;
+ transform: rotate(-35deg);
+ }
+
+.logo b {
+ color: var(--orange);
+ }
+
+.nav-links {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ }
+
+.nav-links a,
+.nav-links button {
+ padding: 10px 13px;
+ color: #a7b0bf;
+ font-size: 13px;
+ font-weight: 650;
+ border-radius: 9px;
+ }
+
+.nav-links a:hover,
+.nav-links button:hover {
+ color: #fff;
+ background: rgba(255, 255, 255, 0.05);
+ }
+
+.nav-actions {
+ display: flex;
+ align-items: center;
+ gap: 9px;
+ }
+
+.network {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ font-size: 11px;
+ color: var(--muted);
+ margin-right: 8px;
+ }
+
+.menu-btn {
+ display: none;
+ width: 42px;
+ height: 42px;
+ border: 1px solid var(--line);
+ border-radius: 11px;
+ place-items: center;
+ }
+
+.mobile-menu {
+ display: none;
+ position: absolute;
+ top: 78px;
+ left: 20px;
+ right: 20px;
+ background: #10151e;
+ border: 1px solid var(--line);
+ padding: 12px;
+ border-radius: 16px;
+ box-shadow: var(--shadow);
+ }
+
+.mobile-menu.open {
+ display: grid;
+ }
+
+.mobile-menu a,
+.mobile-menu button {
+ text-align: left;
+ padding: 14px;
+ border-radius: 9px;
+ color: #c5ccd7;
+ }
+
+.hero {
+ min-height: 850px;
+ padding: 165px 0 80px;
+ display: flex;
+ align-items: center;
+ }
+
+.hero-grid {
+ display: grid;
+ grid-template-columns: 1.25fr 0.75fr;
+ align-items: center;
+ gap: 40px;
+ }
+
+.hero-copy {
+ position: relative;
+ z-index: 2;
+ }
+
+.hero-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ border: 1px solid var(--line);
+ background: rgba(255, 255, 255, 0.025);
+ padding: 8px 13px;
+ border-radius: 99px;
+ font-size: 11px;
+ color: #b9c2cf;
+ margin-bottom: 25px;
+ }
+
+.hero-copy > p {
+ font-size: 17px;
+ max-width: 570px;
+ margin: 25px 0 30px;
+ line-height: 1.75;
+ }
+
+.hero-buttons {
+ display: flex;
+ gap: 12px;
+ flex-wrap: wrap;
+ }
+
+.hero-proof {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ margin-top: 32px;
+ color: var(--muted);
+ font-size: 12px;
+ }
+
+.avatars {
+ display: flex;
+ }
+
+.avatar {
+ width: 30px;
+ height: 30px;
+ border-radius: 50%;
+ border: 2px solid var(--bg);
+ display: grid;
+ place-items: center;
+ font-size: 9px;
+ font-weight: 900;
+ margin-left: -7px;
+ background: linear-gradient(135deg, #354056, #171d28);
+ flex-shrink: 0;
+ }
+
+.avatar:first-child {
+ margin-left: 0;
+ }
+
+.avatar:nth-child(2) {
+ background: linear-gradient(135deg, #75452f, #251b18);
+ }
+
+.avatar:nth-child(3) {
+ background: linear-gradient(135deg, #246c69, #142523);
+ }
+
+.avatar:nth-child(4) {
+ background: linear-gradient(135deg, #655084, #211a2b);
+ }
+
+.orbit-wrap {
+ height: 520px;
+ position: relative;
+ display: grid;
+ place-items: center;
+ }
+
+.planet {
+ width: 245px;
+ height: 245px;
+ border-radius: 50%;
+ position: relative;
+ background: radial-gradient(circle at 30% 25%, #ffaf75 0, #d74a27 18%, #6f2017 45%, #170c0d 75%);
+ box-shadow: inset -35px -25px 60px #050609, 0 0 80px rgba(255, 96, 56, 0.18);
+ animation: float 6s ease-in-out infinite;
+ z-index: 2;
+ }
+
+.planet::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: 50%;
+ opacity: 0.25;
+ background: repeating-linear-gradient(12deg, transparent 0 16px, #000 18px 20px);
+ }
+
+.planet::after {
+ content: "13";
+ position: absolute;
+ inset: 0;
+ display: grid;
+ place-items: center;
+ font-size: 75px;
+ font-weight: 950;
+ color: rgba(255, 255, 255, 0.08);
+ }
+
+.orbit {
+ position: absolute;
+ width: 430px;
+ height: 180px;
+ border: 1px solid rgba(255, 128, 78, 0.3);
+ border-radius: 50%;
+ transform: rotate(-25deg);
+ }
+
+.orbit.two {
+ width: 510px;
+ height: 240px;
+ transform: rotate(40deg);
+ border-color: rgba(92, 231, 231, 0.14);
+ }
+
+.satellite {
+ position: absolute;
+ width: 48px;
+ height: 48px;
+ border: 1px solid var(--line);
+ border-radius: 14px;
+ background: rgba(13, 17, 24, 0.85);
+ display: grid;
+ place-items: center;
+ color: var(--cyan);
+ top: 70px;
+ right: 25px;
+ }
+
+.float-card {
+ position: absolute;
+ bottom: 65px;
+ left: -10px;
+ width: 210px;
+ padding: 16px;
+ background: rgba(15, 20, 29, 0.85);
+ border: 1px solid var(--line);
+ border-radius: 16px;
+ backdrop-filter: blur(15px);
+ box-shadow: var(--shadow);
+ z-index: 3;
+ }
+
+.float-card small {
+ color: var(--muted);
+ font-size: 10px;
+ text-transform: uppercase;
+ letter-spacing: 0.12em;
+ }
+
+.float-card strong {
+ display: block;
+ font-size: 24px;
+ margin: 5px 0;
+ color: var(--green);
+ }
+
+.float-card span {
+ font-size: 11px;
+ color: #b4bdc9;
+ }
+
+ @keyframes float {
+ 50% {
+ transform: translateY(-15px);
+ }
+ }
+
+.ticker-wrap {
+ border-block: 1px solid var(--line);
+ background: rgba(255, 255, 255, 0.015);
+ overflow: hidden;
+ padding: 14px 0;
+ }
+
+.ticker {
+ display: flex;
+ width: max-content;
+ animation: ticker 30s linear infinite;
+ gap: 45px;
+ }
+
+.ticker-item {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ color: #8d97a7;
+ font-size: 11px;
+ white-space: nowrap;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ }
+
+.ticker-item b {
+ color: #e2e7ee;
+ }
+
+ @keyframes ticker {
+ to {
+ transform: translateX(-50%);
+ }
+ }
+
+.stats {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ border: 1px solid var(--line);
+ border-radius: var(--radius);
+ overflow: hidden;
+ background: rgba(255, 255, 255, 0.018);
+ }
+
+.stat {
+ padding: 28px;
+ border-right: 1px solid var(--line);
+ }
+
+.stat:last-child {
+ border: 0;
+ }
+
+.stat small {
+ color: var(--muted);
+ font-size: 11px;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ }
+
+.stat strong {
+ display: block;
+ font-size: 30px;
+ letter-spacing: -0.04em;
+ margin: 8px 0 4px;
+ }
+
+.stat span {
+ font-size: 11px;
+ color: var(--green);
+ }
+
+.glass {
+ background: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+ border: 1px solid var(--line);
+ border-radius: var(--radius);
+ }
+
+.plans {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 15px;
+ }
+
+.plan {
+ padding: 25px;
+ position: relative;
+ overflow: hidden;
+ transition: 0.3s;
+ display: flex;
+ flex-direction: column;
+ min-height: 340px;
+ }
+
+.plan:hover {
+ transform: translateY(-7px);
+ border-color: rgba(255, 96, 56, 0.4);
+ box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+ }
+
+.plan.featured {
+ border-color: rgba(255, 96, 56, 0.45);
+ background: linear-gradient(145deg, rgba(255, 96, 56, 0.11), rgba(255, 255, 255, 0.015));
+ }
+
+.plan-tag {
+ position: absolute;
+ right: 15px;
+ top: 15px;
+ font-size: 9px;
+ font-weight: 900;
+ color: var(--gold);
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ }
+
+.plan-icon {
+ width: 42px;
+ height: 42px;
+ border-radius: 12px;
+ background: rgba(255, 255, 255, 0.05);
+ display: grid;
+ place-items: center;
+ color: var(--orange);
+ margin-bottom: 25px;
+ }
+
+.plan h3 {
+ font-size: 16px;
+ }
+
+.plan.amount {
+ font-size: 37px;
+ font-weight: 850;
+ letter-spacing: -0.06em;
+ margin: 10px 0 20px;
+ }
+
+.plan-roi {
+ display: flex;
+ justify-content: space-between;
+ border-top: 1px solid var(--line);
+ padding-top: 16px;
+ margin-bottom: 18px;
+ }
+
+.plan-roi small {
+ display: block;
+ color: var(--muted);
+ font-size: 10px;
+ }
+
+.plan-roi strong {
+ font-size: 15px;
+ color: var(--green);
+ }
+
+.plan-features {
+ list-style: none;
+ margin-bottom: 22px;
+ display: grid;
+ gap: 9px;
+ font-size: 11px;
+ color: #9ca6b5;
+ }
+
+.plan-features li::before {
+ content: "✓";
+ color: var(--cyan);
+ margin-right: 8px;
+ }
+
+.plan.btn {
+ margin-top: auto;
+ }
+
+.calculator {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ margin-top: 25px;
+ overflow: hidden;
+ }
+
+.calc-form {
+ padding: 35px;
+ border-right: 1px solid var(--line);
+ }
+
+.calc-result {
+ padding: 35px;
+ background: radial-gradient(circle at 80% 20%, rgba(255, 96, 56, 0.12), transparent 55%);
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ }
+
+.field {
+ display: grid;
+ gap: 9px;
+ margin-bottom: 18px;
+ }
+
+.field label {
+ font-size: 11px;
+ color: #aab3c0;
+ font-weight: 700;
+ }
+
+.input,
+ select,
+ textarea {
+ width: 100%;
+ background: #090d13;
+ border: 1px solid var(--line);
+ border-radius: 11px;
+ color: #fff;
+ padding: 13px 14px;
+ }
+
+.input:focus,
+ select:focus,
+ textarea:focus {
+ border-color: rgba(92, 231, 231, 0.5);
+ outline: none;
+ }
+
+.calc-lines {
+ display: grid;
+ gap: 15px;
+ }
+
+.calc-line {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding-bottom: 14px;
+ border-bottom: 1px solid var(--line);
+ font-size: 12px;
+ color: var(--muted);
+ }
+
+.calc-line strong {
+ font-size: 17px;
+ color: #fff;
+ }
+
+.calc-line.total {
+ border: 0;
+ padding: 0;
+ }
+
+.calc-line.total strong {
+ font-size: 30px;
+ color: var(--green);
+ }
+
+.calc-note {
+ font-size: 10px;
+ color: #697485;
+ margin-top: 20px;
+ }
+
+.steps {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 18px;
+ }
+
+.step {
+ padding: 30px;
+ position: relative;
+ }
+
+.step-num {
+ font-size: 11px;
+ color: var(--orange);
+ font-weight: 900;
+ letter-spacing: 0.15em;
+ margin-bottom: 35px;
+ display: block;
+ }
+
+.step h3 {
+ margin-bottom: 12px;
+ }
+
+.step p {
+ font-size: 13px;
+ line-height: 1.7;
+ }
+
+.activity-layout {
+ display: grid;
+ grid-template-columns: 1fr 320px;
+ gap: 20px;
+ }
+
+.activity-panel {
+ overflow: hidden;
+ }
+
+.panel-top {
+ padding: 20px 23px;
+ border-bottom: 1px solid var(--line);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+.panel-top h3 {
+ font-size: 15px;
+ }
+
+.live-label {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ color: var(--green);
+ font-size: 10px;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ }
+
+.activity-list {
+ max-height: 410px;
+ overflow: hidden;
+ }
+
+.activity-row {
+ display: grid;
+ grid-template-columns: 1fr auto auto;
+ align-items: center;
+ gap: 20px;
+ width: 100%;
+ text-align: left;
+ padding: 16px 23px;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+ animation: rowIn 0.4s;
+ }
+
+.activity-row:hover {
+ background: rgba(255, 255, 255, 0.025);
+ }
+
+.activity-user {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ min-width: 0;
+ }
+
+.activity-user.avatar {
+ margin: 0;
+ }
+
+.activity-user strong {
+ font-size: 12px;
+ display: block;
+ }
+
+.activity-user small {
+ font-size: 10px;
+ color: var(--muted);
+ }
+
+.activity-amount {
+ font-size: 13px;
+ font-weight: 800;
+ color: var(--green);
+ }
+
+.activity-time {
+ font-size: 10px;
+ color: #657080;
+ width: 55px;
+ text-align: right;
+ }
+
+ @keyframes rowIn {
+ from {
+ opacity: 0;
+ transform: translateY(-8px);
+ }
+ }
+
+.side-stack {
+ display: grid;
+ gap: 18px;
+ }
+
+.side-card {
+ padding: 25px;
+ }
+
+.side-card h3 {
+ font-size: 16px;
+ margin-bottom: 8px;
+ }
+
+.side-card p {
+ font-size: 12px;
+ line-height: 1.7;
+ margin-bottom: 20px;
+ }
+
+.online-big {
+ font-size: 38px;
+ font-weight: 850;
+ letter-spacing: -0.05em;
+ margin: 10px 0;
+ }
+
+.online-big span {
+ font-size: 12px;
+ color: var(--green);
+ }
+
+.badges {
+ display: flex;
+ gap: 8px;
+ flex-wrap: wrap;
+ margin-top: 20px;
+ }
+
+.badges span {
+ font-size: 9px;
+ padding: 6px 9px;
+ border: 1px solid var(--line);
+ border-radius: 7px;
+ color: #929caa;
+ }
+
+.faq-list {
+ max-width: 850px;
+ margin: auto;
+ display: grid;
+ gap: 10px;
+ }
+
+ details {
+ border: 1px solid var(--line);
+ border-radius: 14px;
+ background: rgba(255, 255, 255, 0.018);
+ overflow: hidden;
+ }
+
+ summary {
+ cursor: pointer;
+ padding: 20px 22px;
+ font-size: 14px;
+ font-weight: 700;
+ list-style: none;
+ display: flex;
+ justify-content: space-between;
+ gap: 20px;
+ }
+
+ summary::-webkit-details-marker {
+ display: none;
+ }
+
+ summary::after {
+ content: "+";
+ color: var(--orange);
+ font-size: 20px;
+ }
+
+ details[open] summary::after {
+ transform: rotate(45deg);
+ }
+
+ details p {
+ padding: 0 22px 22px;
+ font-size: 13px;
+ line-height: 1.8;
+ }
+
+.cta {
+ padding: 50px;
+ position: relative;
+ overflow: hidden;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 30px;
+ background: linear-gradient(110deg, rgba(255, 96, 56, 0.15), rgba(255, 255, 255, 0.02));
+ }
+
+.cta h2 {
+ font-size: 38px;
+ margin-bottom: 10px;
+ }
+
+.cta p {
+ font-size: 13px;
+ }
+
+ footer {
+ border-top: 1px solid var(--line);
+ padding: 55px 0 25px;
+ background: rgba(0, 0, 0, 0.15);
+ }
+
+.footer-grid {
+ display: grid;
+ grid-template-columns: 1.5fr repeat(3, 1fr);
+ gap: 40px;
+ }
+
+.footer-about p {
+ font-size: 12px;
+ line-height: 1.8;
+ max-width: 310px;
+ margin: 18px 0;
+ }
+
+.footer-col h4 {
+ font-size: 11px;
+ text-transform: uppercase;
+ letter-spacing: 0.12em;
+ margin-bottom: 18px;
+ }
+
+.footer-col {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ gap: 11px;
+ }
+
+.footer-col a,
+.footer-col button {
+ font-size: 12px;
+ color: var(--muted);
+ text-align: left;
+ padding: 0;
+ }
+
+.footer-col a:hover,
+.footer-col button:hover {
+ color: var(--gold);
+ }
+
+.footer-bottom {
+ border-top: 1px solid var(--line);
+ margin-top: 40px;
+ padding-top: 22px;
+ display: flex;
+ justify-content: space-between;
+ gap: 20px;
+ color: #606b7a;
+ font-size: 10px;
+ }
+
+.floating {
+ position: fixed;
+ right: 22px;
+ bottom: 22px;
+ z-index: 45;
+ display: flex;
+ flex-direction: column;
+ align-items: end;
+ gap: 10px;
+ }
+
+.chat-toggle {
+ width: 58px;
+ height: 58px;
+ border-radius: 18px;
+ background: linear-gradient(135deg, var(--orange), #ff7f45);
+ display: grid;
+ place-items: center;
+ box-shadow: 0 12px 35px rgba(255, 96, 56, 0.3);
+ position: relative;
+ }
+
+.chat-toggle.notification {
+ position: absolute;
+ top: -4px;
+ right: -4px;
+ width: 17px;
+ height: 17px;
+ background: var(--green);
+ border: 3px solid var(--bg);
+ border-radius: 50%;
+ }
+
+.chat-box {
+ width: min(370px, calc(100vw - 32px));
+ height: 490px;
+ background: #0e141e;
+ border: 1px solid var(--line);
+ border-radius: 20px;
+ box-shadow: var(--shadow);
+ display: none;
+ flex-direction: column;
+ overflow: hidden;
+ }
+
+.chat-box.open {
+ display: flex;
+ }
+
+.chat-head {
+ padding: 17px;
+ border-bottom: 1px solid var(--line);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+.chat-agent {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ }
+
+.agent-icon {
+ width: 36px;
+ height: 36px;
+ border-radius: 11px;
+ background: rgba(255, 96, 56, 0.13);
+ display: grid;
+ place-items: center;
+ color: var(--orange);
+ }
+
+.chat-agent strong {
+ font-size: 13px;
+ display: block;
+ }
+
+.chat-agent small {
+ font-size: 10px;
+ color: var(--green);
+ }
+
+.chat-messages {
+ flex: 1;
+ overflow: auto;
+ padding: 17px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ }
+
+.message {
+ max-width: 85%;
+ padding: 11px 13px;
+ border-radius: 13px;
+ font-size: 12px;
+ line-height: 1.6;
+ }
+
+.message.bot {
+ background: #19212e;
+ border-bottom-left-radius: 4px;
+ }
+
+.message.user {
+ background: var(--orange);
+ align-self: flex-end;
+ border-bottom-right-radius: 4px;
+ }
+
+.quick-replies {
+ display: flex;
+ gap: 6px;
+ overflow: auto;
+ padding: 0 15px 12px;
+ }
+
+.quick-replies button {
+ font-size: 10px;
+ white-space: nowrap;
+ padding: 7px 9px;
+ border: 1px solid var(--line);
+ border-radius: 8px;
+ color: #b7c0cd;
+ }
+
+.chat-input {
+ display: flex;
+ gap: 8px;
+ padding: 12px;
+ border-top: 1px solid var(--line);
+ }
+
+.chat-input input {
+ min-width: 0;
+ flex: 1;
+ background: #080c12;
+ border: 1px solid var(--line);
+ border-radius: 10px;
+ padding: 10px;
+ color: #fff;
+ font-size: 12px;
+ }
+
+.chat-input button {
+ width: 40px;
+ border-radius: 10px;
+ background: var(--orange);
+ display: grid;
+ place-items: center;
+ }
+
+.overlay {
+ position: fixed;
+ inset: 0;
+ background: rgba(0, 0, 0, 0.75);
+ backdrop-filter: blur(9px);
+ z-index: 100;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+ overflow: auto;
+ }
+
+.overlay.open {
+ display: flex;
+ }
+
+.modal {
+ width: min(560px, 100%);
+ max-height: 90vh;
+ overflow: auto;
+ background: #101620;
+ border: 1px solid rgba(255, 255, 255, 0.12);
+ border-radius: 24px;
+ box-shadow: var(--shadow);
+ animation: modalIn 0.25s;
+ }
+
+.modal.wide {
+ width: min(760px, 100%);
+ }
+
+ @keyframes modalIn {
+ from {
+ opacity: 0;
+ transform: translateY(20px) scale(0.97);
+ }
+ }
+
+.modal-head {
+ padding: 22px 25px;
+ border-bottom: 1px solid var(--line);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ position: sticky;
+ top: 0;
+ background: #101620;
+ z-index: 2;
+ }
+
+.modal-head h3 {
+ font-size: 18px;
+ }
+
+.close {
+ width: 34px;
+ height: 34px;
+ border-radius: 9px;
+ background: rgba(255, 255, 255, 0.05);
+ display: grid;
+ place-items: center;
+ color: var(--muted);
+ }
+
+.close:hover {
+ color: #fff;
+ background: rgba(255, 255, 255, 0.1);
+ }
+
+.modal-body {
+ padding: 25px;
+ }
+
+.modal-body > p {
+ font-size: 13px;
+ line-height: 1.7;
+ margin-bottom: 20px;
+ }
+
+.modal-footer {
+ padding: 18px 25px;
+ border-top: 1px solid var(--line);
+ display: flex;
+ justify-content: flex-end;
+ gap: 10px;
+ }
+
+.purchase-summary {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 18px;
+ background: rgba(255, 96, 56, 0.08);
+ border: 1px solid rgba(255, 96, 56, 0.2);
+ border-radius: 14px;
+ margin-bottom: 20px;
+ }
+
+.purchase-summary strong {
+ font-size: 25px;
+ }
+
+.purchase-summary span {
+ color: var(--green);
+ font-weight: 800;
+ }
+
+.networks {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 9px;
+ margin-bottom: 18px;
+ }
+
+.network-option {
+ padding: 13px 8px;
+ border: 1px solid var(--line);
+ border-radius: 11px;
+ background: #090d14;
+ font-size: 11px;
+ font-weight: 750;
+ }
+
+.network-option.active {
+ border-color: var(--orange);
+ background: rgba(255, 96, 56, 0.1);
+ color: var(--gold);
+ }
+
+.wallet-box {
+ padding: 16px;
+ background: #080c12;
+ border: 1px solid var(--line);
+ border-radius: 13px;
+ margin-bottom: 18px;
+ }
+
+.wallet-label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 10px;
+ color: var(--muted);
+ margin-bottom: 9px;
+ }
+
+.wallet-address {
+ font-family: monospace;
+ font-size: 11px;
+ word-break: break-all;
+ line-height: 1.7;
+ color: #dce2ea;
+ }
+
+.copy-btn {
+ margin-top: 12px;
+ width: 100%;
+ }
+
+.notice {
+ padding: 13px 15px;
+ border-radius: 11px;
+ background: rgba(92, 231, 231, 0.06);
+ border: 1px solid rgba(92, 231, 231, 0.15);
+ font-size: 11px;
+ color: #aabac3;
+ line-height: 1.7;
+ margin-bottom: 18px;
+ }
+
+.notice.warn {
+ background: rgba(255, 173, 82, 0.06);
+ border-color: rgba(255, 173, 82, 0.18);
+ }
+
+.tx-link {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ color: var(--cyan);
+ font-size: 12px;
+ margin-top: 15px;
+ }
+
+.success {
+ text-align: center;
+ padding: 10px 0;
+ }
+
+.success-icon {
+ width: 72px;
+ height: 72px;
+ border-radius: 50%;
+ background: rgba(80, 232, 154, 0.1);
+ color: var(--green);
+ display: grid;
+ place-items: center;
+ margin: 0 auto 20px;
+ }
+
+.success-icon.icon {
+ width: 35px;
+ height: 35px;
+ }
+
+.success h3 {
+ font-size: 25px;
+ margin-bottom: 12px;
+ }
+
+.success p {
+ font-size: 13px;
+ line-height: 1.7;
+ }
+
+.reference {
+ font-family: monospace;
+ color: var(--gold);
+ background: #080c12;
+ padding: 12px;
+ border-radius: 10px;
+ margin: 18px 0;
+ font-size: 12px;
+ }
+
+.toast-stack {
+ position: fixed;
+ top: 90px;
+ right: 20px;
+ z-index: 200;
+ display: grid;
+ gap: 10px;
+ width: min(360px, calc(100% - 40px));
+ }
+
+.toast {
+ padding: 14px 16px;
+ background: #151d28;
+ border: 1px solid var(--line);
+ border-left: 3px solid var(--green);
+ border-radius: 12px;
+ box-shadow: var(--shadow);
+ font-size: 12px;
+ animation: toastIn 0.3s;
+ }
+
+.toast.error {
+ border-left-color: var(--red);
+ }
+
+ @keyframes toastIn {
+ from {
+ opacity: 0;
+ transform: translateX(20px);
+ }
+ }
+
+.legal h4 {
+ margin: 20px 0 8px;
+ }
+
+.legal p {
+ font-size: 12px;
+ line-height: 1.8;
+ margin-bottom: 10px;
+ }
+
+.dashboard-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 10px;
+ margin-bottom: 20px;
+ }
+
+.dash-stat {
+ padding: 16px;
+ background: #090d14;
+ border: 1px solid var(--line);
+ border-radius: 12px;
+ }
+
+.dash-stat small {
+ display: block;
+ color: var(--muted);
+ font-size: 10px;
+ }
+
+.dash-stat strong {
+ font-size: 20px;
+ }
+
+.empty {
+ text-align: center;
+ padding: 25px;
+ color: var(--muted);
+ font-size: 12px;
+ }
+
+.history-item {
+ display: flex;
+ justify-content: space-between;
+ gap: 15px;
+ padding: 13px 0;
+ border-bottom: 1px solid var(--line);
+ font-size: 12px;
+ }
+
+.status {
+ color: var(--gold);
+ font-size: 10px;
+ }
+
+.visit {
+ font-size: 10px;
+ color: #687383;
+ margin-top: 12px;
+ }
+
+ @media (max-width: 1050px) {
+.nav-links,
+.network {
+ display: none;
+ }
+
+.menu-btn {
+ display: grid;
+ }
+
+.plans {
+ grid-template-columns: repeat(2, 1fr);
+ }
+
+.hero-grid {
+ grid-template-columns: 1fr 0.65fr;
+ }
+
+.orbit-wrap {
+ transform: scale(0.8);
+ }
+
+.activity-layout {
+ grid-template-columns: 1fr;
+ }
+
+.side-stack {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ }
+
+ @media (max-width: 760px) {
+.container {
+ width: min(100% - 28px, 1200px);
+ }
+
+.section {
+ padding: 75px 0;
+ }
+
+.hero {
+ padding-top: 125px;
+ min-height: auto;
+ }
+
+.hero-grid {
+ grid-template-columns: 1fr;
+ }
+
+.orbit-wrap {
+ display: none;
+ }
+
+.hero-copy > p {
+ font-size: 15px;
+ }
+
+.stats {
+ grid-template-columns: repeat(2, 1fr);
+ }
+
+.stat:nth-child(2) {
+ border-right: 0;
+ }
+
+.stat:nth-child(-n+2) {
+ border-bottom: 1px solid var(--line);
+ }
+
+.stat {
+ padding: 20px;
+ }
+
+.stat strong {
+ font-size: 24px;
+ }
+
+.plans {
+ grid-template-columns: 1fr;
+ }
+
+.plan {
+ min-height: 320px;
+ }
+
+.calculator {
+ grid-template-columns: 1fr;
+ }
+
+.calc-form {
+ border-right: 0;
+ border-bottom: 1px solid var(--line);
+ padding: 25px;
+ }
+
+.calc-result {
+ padding: 25px;
+ }
+
+.steps {
+ grid-template-columns: 1fr;
+ }
+
+.side-stack {
+ grid-template-columns: 1fr;
+ }
+
+.cta {
+ padding: 30px;
+ flex-direction: column;
+ align-items: flex-start;
+ }
+
+.footer-grid {
+ grid-template-columns: 1fr 1fr;
+ }
+
+.footer-about {
+ grid-column: 1 / -1;
+ }
+
+.footer-bottom {
+ flex-direction: column;
+ }
+
+.nav-actions >.secondary {
+ display: none;
+ }
+
+.floating {
+ right: 16px;
+ bottom: 16px;
+ }
+
+.section-head {
+ align-items: start;
+ flex-direction: column;
+ }
+
+.activity-row {
+ gap: 10px;
+ padding: 14px;
+ }
+
+.activity-time {
+ display: none;
+ }
+
+.networks {
+ grid-template-columns: repeat(2, 1fr);
+ }
+
+.dashboard-grid {
+ grid-template-columns: 1fr;
+ }
+
+.modal-body {
+ padding: 20px;
+ }
+
+.chat-box {
+ height: min(490px, calc(100vh - 110px));
+ }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+ * {
+ scroll-behavior: auto !important;
+ animation: none !important;
+ transition: none !important;
+ }
+ }
+ </style>
 </head>
 <body>
-<div class="grid"></div>
-<div class="scan"></div>
+ <canvas id="space" aria-hidden="true"></canvas>
+ <div class="glow a"></div>
+ <div class="glow b"></div>
 
-<header class="header">
-<div class="container header-inner">
-<a class="brand" href="#top" aria-label="Apollo 13 home">
-<span class="brand-icon"><span>A</span></span>APOLLO <b>13</b>
-</a>
-<nav class="nav" aria-label="Main navigation">
-<a href="#tools">Original Tools</a>
-<a href="#setup">Termux Setup</a>
-<a href="#premium">Premium</a>
-<a href="#faq">FAQ</a>
-</nav>
-<div class="status"><span class="dot"></span>PRIVATE ARSENAL ONLINE</div>
-<button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mobileNav">MENU</button>
-</div>
-<nav class="mobile-nav container" id="mobileNav" aria-label="Mobile navigation">
-<a href="#tools">Original Tools</a>
-<a href="#setup">Termux Setup</a>
-<a href="#premium">Premium</a>
-<a href="#faq">FAQ</a>
-</nav>
-</header>
+ <svg style="display:none">
+ <symbol id="i-arrow" viewBox="0 0 24 24">
+ <path d="M5 12h14M13 6l6 6-6 6"/>
+ </symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24">
+ <rect x="8" y="8" width="12" height="12" rx="2"/>
+ <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+ </symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24">
+ <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+ </symbol>
+ <symbol id="i-x" viewBox="0 0 24 24">
+ <path d="m6 6 12 12M18 6 6 18"/>
+ </symbol>
+ <symbol id="i-check" viewBox="0 0 24 24">
+ <path d="m5 12 4 4L19 6"/>
+ </symbol>
+ <symbol id="i-send" viewBox="0 0 24 24">
+ <path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/>
+ </symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24">
+ <path d="M4 6h16M4 12h16M4 18h16"/>
+ </symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24">
+ <path d="M20 7V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v12H5a3 3 0 0 1-3-3V6"/>
+ <path d="M16 13h4"/>
+ </symbol>
+ <symbol id="i-user" viewBox="0 0 24 24">
+ <circle cx="12" cy="8" r="4"/>
+ <path d="M4 21a8 8 0 0 1 16 0"/>
+ </symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24">
+ <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+ <path d="m9 12 2 2 4-4"/>
+ </symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24">
+ <path d="M3 3v18h18M7 16l4-5 4 3 5-7"/>
+ </symbol>
+ </svg>
 
-<main id="top">
-<section class="hero">
-<div class="container">
-<div class="mask" aria-hidden="true">
-<svg viewBox="0 0 120 120" fill="none">
-<path d="M23 101C20 72 25 30 60 15C95 30 100 72 97 101L78 84H42L23 101Z" stroke="#38ff88" stroke-width="3"/>
-<path d="M39 53C43 39 77 39 81 53L76 79L60 91L44 79L39 53Z" fill="#07110d" stroke="#38ff88" stroke-width="2"/>
-<path d="M45 59L55 63M75 59L65 63M52 76H68" stroke="#38ff88" stroke-width="3"/>
-</svg>
-</div>
-<div class="eyebrow">ORIGINAL PYTHON CYBERSECURITY ARSENAL</div>
-<h1>APOLLO <span>13</span></h1>
-<p>Fifteen original Apollo scripts with complete source code. Download them, inspect them and execute them locally in Termux. No fake browser attacks, no hidden API and no third-party tool wrappers.</p>
-<div class="buttons">
-<a class="btn" href="#tools">Open Private Arsenal</a>
-<a class="btn secondary" href="#setup">Connect Termux</a>
-</div>
-</div>
-</section>
+ <header id="header">
+ <div class="container nav">
+ <a href="#top" class="logo" aria-label="Apollo 13 home">
+ <span class="logo-mark"></span>
+ <span>APOLLO <b>13</b></span>
+ </a>
+ <nav class="nav-links" aria-label="Main navigation">
+ <a href="#packages">Packages</a>
+ <a href="#calculator">Calculator</a>
+ <a href="#how">How it works</a>
+ <a href="#activity">Live activity</a>
+ <a href="#faq">FAQ</a>
+ </nav>
+ <div class="nav-actions">
+ <div class="network">
+ <i class="dot"></i>
+ All systems operational
+ </div>
+ <button class="btn secondary small" data-action="dashboard">
+ <svg class="icon"><use href="#i-user"/></svg>
+ Dashboard
+ </button>
+ <button class="btn primary small" data-scroll="#packages">
+ Launch app
+ <svg class="icon"><use href="#i-arrow"/></svg>
+ </button>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+ <svg class="icon"><use href="#i-menu"/></svg>
+ </button>
+ </div>
+ </div>
+ <div class="mobile-menu" id="mobileMenu">
+ <a href="#packages">Packages</a>
+ <a href="#calculator">Yield calculator</a>
+ <a href="#how">How it works</a>
+ <a href="#activity">Live activity</a>
+ <a href="#faq">FAQ</a>
+ <button data-action="dashboard">My dashboard</button>
+ </div>
+ </header>
 
-<div class="container stats">
-<div class="stat"><strong>15</strong><span>ORIGINAL PYTHON TOOLS</span></div>
-<div class="stat"><strong>100%</strong><span>VISIBLE SOURCE CODE</span></div>
-<div class="stat"><strong>0</strong><span>EXTERNAL LIBRARIES</span></div>
-<div class="stat"><strong>24/7</strong><span>TELEGRAM CONTACT</span></div>
-</div>
+ <main id="top">
+ <section class="hero">
+ <div class="container hero-grid">
+ <div class="hero-copy">
+ <div class="hero-badge">
+ <i class="dot"></i>
+ ORBITAL YIELD PROTOCOL · V13 ONLINE
+ </div>
+ <h1>
+ Your assets.<br>
+ <span class="gradient">Beyond gravity.</span>
+ </h1>
+ <p>
+ Enter a new orbit of digital asset growth. Apollo 13 combines automated
+ strategies with transparent USDT packages designed for every level of explorer.
+ </p>
+ <div class="hero-buttons">
+ <button class="btn primary" data-scroll="#packages">
+ Explore packages
+ <svg class="icon"><use href="#i-arrow"/></svg>
+ </button>
+ <button class="btn secondary" data-scroll="#calculator">
+ Calculate returns
+ <svg class="icon"><use href="#i-chart"/></svg>
+ </button>
+ </div>
+ <div class="hero-proof">
+ <div class="avatars">
+ <span class="avatar">MK</span>
+ <span class="avatar">JL</span>
+ <span class="avatar">SA</span>
+ <span class="avatar">+9K</span>
+ </div>
+ <span>Trusted by a global network of digital explorers</span>
+ </div>
+ <div class="visit" id="lastVisit">Establishing secure session…</div>
+ </div>
+ <div class="orbit-wrap" aria-hidden="true">
+ <div class="orbit"></div>
+ <div class="orbit two"></div>
+ <div class="planet"></div>
+ <div class="satellite">
+ <svg class="icon"><use href="#i-shield"/></svg>
+ </div>
+ <div class="float-card">
+ <small>Today's orbital yield</small>
+ <strong>+<span id="heroYield">8.42</span>%</strong>
+ <span>Protocol performance · Live</span>
+ </div>
+ </div>
+ </div>
+ </section>
 
-<section class="section" id="setup">
-<div class="container">
-<div class="heading">
-<h2>Connect Every Script To Termux</h2>
-<p>These instructions apply to every Apollo tool. Each guide also contains its own exact execution example.</p>
-</div>
-<div class="setup">
-<h3>Step 1 — Install Or Update Python</h3>
-<p>Open the official Termux application. Paste this command and press Enter. It updates packages and installs Python.</p>
-<div class="command-line">
-<code>pkg update &amp;&amp; pkg upgrade -y &amp;&amp; pkg install python -y</code>
-<button class="btn small" data-copy="pkg update &amp;&amp; pkg upgrade -y &amp;&amp; pkg install python -y">Copy Command</button>
-</div>
-<h3 style="margin-top:20px">Step 2 — Allow Downloads Access</h3>
-<p>Android will request storage permission. Accept it so Termux can access scripts downloaded by your browser.</p>
-<div class="command-line">
-<code>termux-setup-storage</code>
-<button class="btn small" data-copy="termux-setup-storage">Copy Command</button>
-</div>
-<h3 style="margin-top:20px">Step 3 — Enter The Downloads Folder</h3>
-<p>Press Download Source on any tool. Then enter the shared Downloads directory in Termux.</p>
-<div class="command-line">
-<code>cd ~/storage/downloads</code>
-<button class="btn small" data-copy="cd ~/storage/downloads">Copy Command</button>
-</div>
-<h3 style="margin-top:20px">Step 4 — Run The Selected Tool</h3>
-<ol>
-<li>Open the tool's full guide.</li>
-<li>Copy its exact usage example.</li>
-<li>Replace example.com, IP addresses, ports or filenames with your own target.</li>
-<li>Paste the command into Termux and press Enter.</li>
-<li>If you are unsure about an option, run the script with --help.</li>
-</ol>
-<div class="notice">Example: python apollo_port_recon.py --target scanme.nmap.org --ports 22,80,443. Scripts run entirely on your device. This website never receives your targets, passwords, files or results.</div>
-</div>
-</div>
-</section>
+ <div class="ticker-wrap">
+ <div class="ticker" id="ticker"></div>
+ </div>
 
-<section class="section" id="tools">
-<div class="container">
-<div class="heading">
-<h2>Original Apollo Scripts</h2>
-<p>Every card provides the complete Python source, direct download, source copy and a detailed Termux guide. Only test systems you own or have permission to test.</p>
-</div>
-<div class="filters">
-<input id="searchInput" type="search" placeholder="Search port, TLS, password, logs, JWT..." aria-label="Search tools">
-<select id="categoryFilter" aria-label="Filter tools by category">
-<option value="all">All Categories</option>
-<option value="recon">Reconnaissance</option>
-<option value="web">Web Security</option>
-<option value="crypto">Crypto &amp; Encoding</option>
-<option value="local">Local Security</option>
-<option value="network">Network Analysis</option>
-</select>
-</div>
-<div class="tools-grid" id="toolsGrid"></div>
-<div class="empty" id="emptyResults">No Apollo tools match your search.</div>
-</div>
-</section>
+ <section class="section" style="padding-top:55px;padding-bottom:0">
+ <div class="container stats">
+ <div class="stat">
+ <small>Total assets launched</small>
+ <strong>$<span>18,472,950</span></strong>
+ <span>↑ Growing globally</span>
+ </div>
+ <div class="stat">
+ <small>Active explorers</small>
+ <strong><span>24,781</span></strong>
+ <span>Across 86 regions</span>
+ </div>
+ <div class="stat">
+ <small>Rewards distributed</small>
+ <strong>$<span>6,284,193</span></strong>
+ <span>Automated settlement</span>
+ </div>
+ <div class="stat">
+ <small>Current online</small>
+ <strong id="onlineCount">1,284</strong>
+ <span>Live network activity</span>
+ </div>
+ </div>
+ </section>
 
-<section class="section" id="premium">
-<div class="container">
-<div class="heading center">
-<h2>Premium Private Builds</h2>
-<p>Premium packages are delivered manually after Bitcoin payment verification. Contact Telegram before paying if you need a custom configuration.</p>
-</div>
-<div class="tools-grid">
-<article class="card premium-card">
-<div class="card-top"><h3>Private Recon Bundle</h3><span class="tag gold">PREMIUM</span></div>
-<div class="price">$100</div>
-<p>Custom reconnaissance automation, private output templates, target workflow configuration and Telegram setup assistance.</p>
-<button class="btn yellow secondary" data-plan="Private Recon Bundle" data-price="100">Order For $100</button>
-</article>
-<article class="card premium-card">
-<div class="card-top"><h3>Custom Security Build</h3><span class="tag gold">PREMIUM</span></div>
-<div class="price">$200</div>
-<p>Individually developed security automation, private branding, agreed features and configuration for your workflow.</p>
-<button class="btn yellow secondary" data-plan="Custom Security Build" data-price="200">Order For $200</button>
-</article>
-<article class="card premium-card">
-<div class="card-top"><h3>Lifetime Omega</h3><span class="tag gold">PREMIUM</span></div>
-<div class="price">$300</div>
-<p>Available premium builds, priority Telegram support and an individual agreement regarding future private releases.</p>
-<button class="btn yellow secondary" data-plan="Lifetime Omega" data-price="300">Order For $300</button>
-</article>
-</div>
-<div class="notice">Payments are verified manually. Send the selected package and transaction ID to <a href="https://t.me/Maranatha1337" target="_blank" rel="noopener noreferrer">@Maranatha1337</a>. Never share seed phrases or private keys.</div>
-</div>
-</section>
+ <section class="section" id="packages">
+ <div class="container">
+ <div class="section-head">
+ <div>
+ <div class="eyebrow">Choose your trajectory</div>
+ <h2>One mission. <span class="gradient">Multiple orbits.</span></h2>
+ </div>
+ <p>
+ Start with $10 and scale your mission up to $1,000.
+ Every package includes automated daily yield tracking.
+ </p>
+ </div>
+ <div class="plans" id="plans"></div>
 
-<section class="section" id="faq">
-<div class="container">
-<div class="heading center"><h2>Frequently Asked Questions</h2></div>
-<div class="faq">
-<details class="faq-item">
-<summary>Are these ordinary tools copied from somewhere?</summary>
-<p>No. Each download contains a standalone Apollo Python script included directly in this page. The complete source is visible before downloading.</p>
-</details>
-<details class="faq-item">
-<summary>Do the scripts need pip packages?</summary>
-<p>No. They use Python's standard library. Install Python in Termux, download the selected script and run the documented command.</p>
-</details>
-<details class="faq-item">
-<summary>Does the website execute scans?</summary>
-<p>No. A static website should not pretend to run local Python tools. Your downloaded script executes in Termux and displays results there.</p>
-</details>
-<details class="faq-item">
-<summary>Where does my downloaded script go?</summary>
-<p>Usually Android's Downloads folder. Run termux-setup-storage, then cd ~/storage/downloads. If your browser uses another folder, move the file into Downloads.</p>
-</details>
-<details class="faq-item">
-<summary>What if Python reports an unknown argument?</summary>
-<p>Run the script with --help and compare your command with the guide. Remove smart quotes, use normal spaces and supply all required values.</p>
-</details>
-<details class="faq-item">
-<summary>Can I scan any target?</summary>
-<p>Only test systems you own or have explicit permission to test. Network scanning and web requests can be logged by remote systems.</p>
-</details>
-</div>
-</div>
-</section>
-</main>
+ <div class="calculator glass" id="calculator">
+ <div class="calc-form">
+ <div class="eyebrow">Mission simulator</div>
+ <h3 style="margin-bottom:24px">Calculate your potential returns</h3>
+ <div class="field">
+ <label for="calcPlan">Select orbital package</label>
+ <select id="calcPlan"></select>
+ </div>
+ <div class="field">
+ <label for="calcDays">Mission duration</label>
+ <select id="calcDays">
+ <option value="30">30 days</option>
+ <option value="60">60 days</option>
+ <option value="90" selected>90 days</option>
+ <option value="180">180 days</option>
+ <option value="365">365 days</option>
+ </select>
+ </div>
+ <button class="btn primary full" id="calcActivate">
+ Activate this package
+ <svg class="icon"><use href="#i-arrow"/></svg>
+ </button>
+ </div>
+ <div class="calc-result">
+ <div class="calc-lines">
+ <div class="calc-line">
+ <span>Initial deposit</span>
+ <strong id="calcDeposit">$100</strong>
+ </div>
+ <div class="calc-line">
+ <span>Daily orbital rate</span>
+ <strong id="calcRate">2.1%</strong>
+ </div>
+ <div class="calc-line">
+ <span>Projected yield</span>
+ <strong id="calcProfit">$189.00</strong>
+ </div>
+ <div class="calc-line total">
+ <span>Total projected value</span>
+ <strong id="calcTotal">$289.00</strong>
+ </div>
+ </div>
+ <p class="calc-note">
+ Projection uses the selected package's fixed daily rate.
+ Activate a package to begin your mission.
+ </p>
+ </div>
+ </div>
+ </div>
+ </section>
 
-<footer class="footer">
-<div class="container"><b>APOLLO 13</b> © 2026 — <a href="https://t.me/Maranatha1337" target="_blank" rel="noopener noreferrer">Telegram Support</a></div>
-</footer>
+ <section class="section" id="how" style="padding-top:20px">
+ <div class="container">
+ <div class="section-head">
+ <div>
+ <div class="eyebrow">Simple by design</div>
+ <h2>From launch to orbit<br>in three steps.</h2>
+ </div>
+ </div>
+ <div class="steps">
+ <article class="step glass">
+ <span class="step-num">01 / SELECT</span>
+ <h3>Choose your package</h3>
+ <p>
+ Select an orbital package that matches your goals.
+ Use the simulator to preview your potential mission returns.
+ </p>
+ </article>
+ <article class="step glass">
+ <span class="step-num">02 / DEPOSIT</span>
+ <h3>Fund your mission</h3>
+ <p>
+ Send the exact package amount to your preferred network wallet.
+ BNB, Ethereum, Solana, Bitcoin, Bitcoin Cash and Aave are supported.
+ </p>
+ </article>
+ <article class="step glass">
+ <span class="step-num">03 / VERIFY</span>
+ <h3>Submit your TX hash</h3>
+ <p>
+ Send your transaction hash to our Telegram verification team.
+ Your package will be reviewed and activated within 12 hours.
+ </p>
+ </article>
+ </div>
+ </div>
+ </section>
 
-<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-<div class="modal-box">
-<h3 id="guideTitle">Tool Guide</h3>
-<div id="guideContent"></div>
-<div class="buttons left" style="margin-top:20px">
-<button class="btn secondary" data-close="guideModal">Close Guide</button>
-</div>
-</div>
-</div>
+ <section class="section" id="activity">
+ <div class="container">
+ <div class="section-head">
+ <div>
+ <div class="eyebrow">Live mission control</div>
+ <h2>The network never sleeps.</h2>
+ </div>
+ <button class="btn secondary small" data-action="refresh">
+ Refresh activity ↻
+ </button>
+ </div>
+ <div class="activity-layout">
+ <div class="activity-panel glass">
+ <div class="panel-top">
+ <h3>Latest orbital transactions</h3>
+ <span class="live-label">
+ <i class="dot"></i>
+ Live feed
+ </span>
+ </div>
+ <div class="activity-list" id="activityList"></div>
+ </div>
+ <div class="side-stack">
+ <div class="side-card glass">
+ <div class="live-label">
+ <i class="dot"></i>
+ Network status
+ </div>
+ <div class="online-big">
+ <span id="onlineSide">1,284</span>
+ <span>online</span>
+ </div>
+ <p>
+ Explorers are currently connected to Apollo 13 mission control.
+ </p>
+ <button class="btn secondary full" data-action="chat">
+ Contact mission support
+ </button>
+ <div class="badges">
+ <span>SSL SECURED</span>
+ <span>24/7 SUPPORT</span>
+ <span>MULTICHAIN</span>
+ </div>
+ </div>
+ <div class="side-card glass">
+ <h3>Need a launch code?</h3>
+ <p>
+ Generate your personal explorer ID and keep track of package
+ requests from your dashboard.
+ </p>
+ <button class="btn secondary full" data-action="dashboard">
+ Open explorer dashboard
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
 
-<div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
-<div class="modal-box gold">
-<h3 id="paymentTitle">Bitcoin Premium Payment</h3>
-<p id="selectedPlan"></p>
-<div class="wallet">bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7</div>
-<div class="buttons left">
-<button class="btn yellow small" id="copyWallet">Copy BTC Address</button>
-<a class="btn yellow secondary small" href="bitcoin:bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7">Open BTC Wallet</a>
-</div>
-<div class="notice">Send the USD equivalent in BTC. Save your transaction ID and send it with the selected package name on Telegram.</div>
-<div class="buttons left">
-<button class="btn yellow" id="telegramPayment">Copy Message &amp; Open Telegram</button>
-<button class="btn secondary" data-close="paymentModal">Close</button>
-</div>
-</div>
-</div>
+ <section class="section" id="faq">
+ <div class="container">
+ <div class="section-head" style="justify-content:center;text-align:center">
+ <div>
+ <div class="eyebrow">Mission intelligence</div>
+ <h2>Frequently asked questions.</h2>
+ </div>
+ </div>
+ <div class="faq-list">
+ <details>
+ <summary>How do I activate a package?</summary>
+ <p>
+ Select your preferred package, choose a payment network and copy
+ the displayed wallet address. After sending the exact amount,
+ submit your transaction hash to @Maranatha1337 on Telegram.
+ Verification is completed within 12 hours.
+ </p>
+ </details>
+ <details>
+ <summary>Which payment networks are supported?</summary>
+ <p>
+ You can activate using BNB, Ethereum, Solana, Bitcoin,
+ Bitcoin Cash or Aave. Always verify the selected network
+ and destination address before sending your payment.
+ </p>
+ </details>
+ <details>
+ <summary>When does my package become active?</summary>
+ <p>
+ Your package enters the verification queue after you submit
+ its transaction hash. The mission support team reviews each
+ request and activates eligible packages within 12 hours.
+ </p>
+ </details>
+ <details>
+ <summary>How are returns calculated?</summary>
+ <p>
+ Each package has a fixed daily orbital rate. The mission
+ simulator multiplies your package amount by its daily rate
+ and selected duration to show the projected return.
+ </p>
+ </details>
+ <details>
+ <summary>Can I track my activation requests?</summary>
+ <p>
+ Yes. Open the explorer dashboard on the same browser to view
+ your locally saved package requests, references and status.
+ </p>
+ </details>
+ <details>
+ <summary>Where can I get help?</summary>
+ <p>
+ Mission support is available through the live chat on every page.
+ For payment verification, contact @Maranatha1337 directly on
+ Telegram and include your transaction hash.
+ </p>
+ </details>
+ </div>
+ </div>
+ </section>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+ <section class="section" style="padding-top:20px">
+ <div class="container cta glass">
+ <div>
+ <h2>Ready for liftoff?</h2>
+ <p>Your next financial frontier is one package away.</p>
+ </div>
+ <button class="btn primary" data-scroll="#packages">
+ Choose your orbit
+ <svg class="icon"><use href="#i-arrow"/></svg>
+ </button>
+ </div>
+ </section>
+ </main>
 
-<script>
-"use strict";
+ <footer>
+ <div class="container">
+ <div class="footer-grid">
+ <div class="footer-about">
+ <a href="#top" class="logo">
+ <span class="logo-mark"></span>
+ <span>APOLLO <b>13</b></span>
+ </a>
+ <p>
+ A next-generation digital asset experience built for explorers
+ who want their capital to move beyond boundaries.
+ </p>
+ <div class="live-label">
+ <i class="dot"></i>
+ All systems operational
+ </div>
+ </div>
+ <div class="footer-col">
+ <h4>Protocol</h4>
+ <a href="#packages">Orbital packages</a>
+ <a href="#calculator">Yield simulator</a>
+ <a href="#activity">Live activity</a>
+ <button data-action="dashboard">Explorer dashboard</button>
+ </div>
+ <div class="footer-col">
+ <h4>Resources</h4>
+ <a href="#how">How it works</a>
+ <a href="#faq">Help center</a>
+ <button data-action="legal" data-doc="terms">Terms of use</button>
+ <button data-action="legal" data-doc="privacy">Privacy protocol</button>
+ </div>
+ <div class="footer-col">
+ <h4>Mission support</h4>
+ <button data-action="chat">Live chat</button>
+ <a href="https://t.me/Maranatha1337" target="_blank" rel="noopener noreferrer">
+ Telegram verification ↗
+ </a>
+ <button data-action="legal" data-doc="networks">Supported networks</button>
+ <button data-action="legal" data-doc="security">Security</button>
+ </div>
+ </div>
+ <div class="footer-bottom">
+ <span>© 2026 Apollo 13. All rights reserved.</span>
+ <span>DESIGNED FOR THE NEXT FRONTIER · V13.0</span>
+ </div>
+ </div>
+ </footer>
 
-const BTC_ADDRESS="bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7";
-const TELEGRAM_URL="https://t.me/Maranatha1337";
-const PYTHON_SETUP="pkg update && pkg upgrade -y && pkg install python -y";
-const toolsGrid=document.getElementById("toolsGrid");
-const searchInput=document.getElementById("searchInput");
-const categoryFilter=document.getElementById("categoryFilter");
-const emptyResults=document.getElementById("emptyResults");
-const toast=document.getElementById("toast");
-let toastTimer;
-let selectedPackage={name:"Lifetime Omega",price:300};
-let lastFocusedElement=null;
+ <div class="floating">
+ <div class="chat-box" id="chatBox" role="dialog" aria-label="Apollo mission support">
+ <div class="chat-head">
+ <div class="chat-agent">
+ <div class="agent-icon">
+ <svg class="icon"><use href="#i-shield"/></svg>
+ </div>
+ <div>
+ <strong>Apollo Mission Support</strong>
+ <small>● Online · Typically replies instantly</small>
+ </div>
+ </div>
+ <button class="close" id="closeChat" aria-label="Close chat">
+ <svg class="icon"><use href="#i-x"/></svg>
+ </button>
+ </div>
+ <div class="chat-messages" id="chatMessages"></div>
+ <div class="quick-replies">
+ <button data-quick="How do I activate?">Activation</button>
+ <button data-quick="Show packages">Packages</button>
+ <button data-quick="Payment help">Payment help</button>
+ </div>
+ <form class="chat-input" id="chatForm">
+ <input
+ id="chatInput"
+ maxlength="300"
+ autocomplete="off"
+ placeholder="Write your message…"
+ aria-label="Chat message"
+ >
+ <button aria-label="Send message">
+ <svg class="icon"><use href="#i-send"/></svg>
+ </button>
+ </form>
+ </div>
+ <button class="chat-toggle" id="chatToggle" aria-label="Open live support">
+ <svg class="icon" style="width:24px;height:24px">
+ <use href="#i-chat"/>
+ </svg>
+ <span class="notification"></span>
+ </button>
+ </div>
 
-const tools=[
-{
-id:"apollo_port_recon",
-name:"Apollo Port Recon",
-category:"recon",
-description:"Concurrent TCP port scanner with custom ports, ranges, timeouts and clean open-port reporting.",
-usage:"python apollo_port_recon.py --target scanme.nmap.org --ports 22,80,443",
-note:"Use an IP address or hostname you control. Ranges such as 1-1024 and lists such as 22,80,443 are supported.",
-source:`#!/usr/bin/env python3
-import argparse
-import concurrent.futures
-import socket
+ <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal" id="modal">
+ <div class="modal-head">
+ <h3 id="modalTitle">Apollo 13</h3>
+ <button class="close" id="closeModal" aria-label="Close dialog">
+ <svg class="icon"><use href="#i-x"/></svg>
+ </button>
+ </div>
+ <div id="modalContent"></div>
+ </div>
+ </div>
 
-COMMON_PORTS = [21,22,23,25,53,80,110,143,443,445,587,993,995,3306,3389,8080,8443]
+ <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
-def parse_ports(value):
- ports = set()
- for part in value.split(","):
- part = part.strip()
- if not part:
- continue
- if "-" in part:
- start_text, end_text = part.split("-", 1)
- start, end = int(start_text), int(end_text)
- if start > end:
- start, end = end, start
- ports.update(range(start, end + 1))
- else:
- ports.add(int(part))
- invalid = [port for port in ports if port < 1 or port > 65535]
- if invalid or not ports:
- raise argparse.ArgumentTypeError("Ports must be between 1 and 65535.")
- return sorted(ports)
+ <script>
+ (() => {
+ "use strict";
 
-def scan_port(host, port, timeout):
- try:
- with socket.create_connection((host, port), timeout=timeout):
- return port
- except (OSError, socket.timeout):
- return None
+ const $ = (selector, root = document) => root.querySelector(selector);
+ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo concurrent TCP port reconnaissance")
- parser.add_argument("--target", required=True, help="Hostname or IP address")
- parser.add_argument("--ports", default=",".join(map(str, COMMON_PORTS)), help="Ports or ranges")
- parser.add_argument("--threads", type=int, default=80, help="Concurrent workers")
- parser.add_argument("--timeout", type=float, default=1.5, help="Connection timeout")
- args = parser.parse_args()
- try:
- address = socket.gethostbyname(args.target)
- ports = parse_ports(args.ports)
- except (socket.gerror, ValueError, argparse.ArgumentTypeError) as error:
- parser.error(str(error))
- print("[Apollo] Target: {} ({})".format(args.target, address))
- print("[Apollo] Checking {} TCP ports".format(len(ports)))
- workers = max(1, min(args.threads, 300))
- opened = []
- with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
- futures = [executor.submit(scan_port, address, port, args.timeout) for port in ports]
- for future in concurrent.futures.as_completed(futures):
- result = future.result()
- if result is not None:
- opened.append(result)
- print("[OPEN] {}".format(result))
- print("[Apollo] Scan complete. Open ports: {}".format(len(opened)))
+ const icon = (name) => {
+ return `<svg class="icon"><use href="#i-${name}"/></svg>`;
+ };
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_web_recon",
-name:"Apollo Web Recon",
-category:"web",
-description:"Inspect HTTP status, redirects, response headers and common browser security protections.",
-usage:"python apollo_web_recon.py --url https://example.com",
-note:"The script makes one HTTP request. It does not brute-force directories or modify the target.",
-source:`#!/usr/bin/env python3
-import argparse
-import urllib.error
-import urllib.request
+ const money = (number) => {
+ return "$" + Number(number).toLocaleString("en-US", {
+ minimumFractionDigits: 2,
+ maximumFractionDigits: 2
+ });
+ };
 
-SECURITY_HEADERS = [
- "content-security-policy",
- "strict-transport-security",
- "x-content-type-options",
- "x-frame-options",
- "referrer-policy",
- "permissions-policy"
-]
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo HTTP security header reconnaissance")
- parser.add_argument("--url", required=True, help="Complete HTTP or HTTPS URL")
- parser.add_argument("--timeout", type=float, default=12, help="Request timeout")
- args = parser.parse_args()
- url = args.url.strip()
- if not url.startswith(("http://", "https://")):
- url = "https://" + url
- request = urllib.request.Request(url, headers={"User-Agent": "Apollo13-WebRecon/1.0"})
- try:
- response = urllib.request.urlopen(request, timeout=args.timeout)
- except urllib.error.HTTPError as error:
- response = error
- except (urllib.error.URLError, ValueError) as error:
- print("[ERROR] {}".format(error))
- return
- print("[Apollo] Final URL: {}".format(response.geturl()))
- print("[Apollo] HTTP status: {}".format(response.status))
- print("\\n[Response headers]")
- for name, value in response.headers.items():
- print("{}: {}".format(name, value))
- print("\\n[Security header audit]")
- lowered = {name.lower() for name in response.headers.keys()}
- for header in SECURITY_HEADERS:
- state = "PRESENT" if header in lowered else "MISSING"
- print("{:<30} {}".format(header, state))
- response.close()
-
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_subdomain_hunter",
-name:"Apollo Subdomain Hunter",
-category:"recon",
-description:"Discover resolving subdomains using concurrent DNS checks and an optional custom wordlist.",
-usage:"python apollo_subdomain_hunter.py --domain example.com",
-note:"The built-in list checks common service names. Use --wordlist with your own text file containing one subdomain per line.",
-source:`#!/usr/bin/env python3
-import argparse
-import concurrent.futures
-import socket
-
-DEFAULT_NAMES = [
- "www","mail","api","dev","test","staging","admin","blog","shop","app",
- "cdn","vpn","remote","portal","secure","login","dashboard","beta","docs",
- "status","support","webmail","mx","ns1","ns2","git","cloud","files"
-]
-
-def resolve(domain, name):
- hostname = "{}.{}".format(name, domain)
- try:
- addresses = sorted({item[4][0] for item in socket.getaddrinfo(hostname, None)})
- return hostname, addresses
- except socket.gaierror:
- return hostname, []
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo concurrent subdomain discovery")
- parser.add_argument("--domain", required=True, help="Base domain")
- parser.add_argument("--wordlist", help="Optional subdomain wordlist")
- parser.add_argument("--threads", type=int, default=40, help="DNS workers")
- args = parser.parse_args()
- domain = args.domain.strip().strip(".")
- names = set(DEFAULT_NAMES)
- if args.wordlist:
- try:
- with open(args.wordlist, "r", encoding="utf-8", errors="ignore") as handle:
- names.update(line.strip() for line in handle if line.strip())
- except OSError as error:
- parser.error(str(error))
- print("[Apollo] Testing {} names under {}".format(len(names), domain))
- found = 0
- with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.threads, 200))) as executor:
- futures = [executor.submit(resolve, domain, name) for name in sorted(names)]
- for future in concurrent.futures.as_completed(futures):
- hostname, addresses = future.result()
- if addresses:
- found += 1
- print("[FOUND] {} -> {}".format(hostname, ", ".join(addresses)))
- print("[Apollo] Complete. Resolving hosts: {}".format(found))
-
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_tls_inspector",
-name:"Apollo TLS Inspector",
-category:"web",
-description:"Inspect a server's TLS version, cipher, certificate dates, issuer and subject alternative names.",
-usage:"python apollo_tls_inspector.py --host example.com",
-note:"Useful for checking certificate expiration and TLS configuration on your own HTTPS service.",
-source:`#!/usr/bin/env python3
-import argparse
-import json
-import socket
-import ssl
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo TLS certificate inspector")
- parser.add_argument("--host", required=True, help="TLS server hostname")
- parser.add_argument("--port", type=int, default=443, help="TLS port")
- parser.add_argument("--timeout", type=float, default=10, help="Connection timeout")
- args = parser.parse_args()
- context = ssl.create_default_context()
- try:
- with socket.create_connection((args.host, args.port), timeout=args.timeout) as raw:
- with context.wrap_socket(raw, server_hostname=args.host) as connection:
- certificate = connection.getpeercert()
- report = {
- "host": args.host,
- "port": args.port,
- "tls_version": connection.version(),
- "cipher": connection.cipher(),
- "subject": certificate.get("subject"),
- "issuer": certificate.get("issuer"),
- "not_before": certificate.get("notBefore"),
- "not_after": certificate.get("notAfter"),
- "subject_alt_names": certificate.get("subjectAltName")
+ const plans = [
+ {
+ id: "spark",
+ name: "Spark",
+ amount: 10,
+ rate: 1.5,
+ tag: "Starter"
+ },
+ {
+ id: "nova",
+ name: "Nova",
+ amount: 25,
+ rate: 1.7,
+ tag: "Launch"
+ },
+ {
+ id: "pulsar",
+ name: "Pulsar",
+ amount: 50,
+ rate: 1.9,
+ tag: "Orbit"
+ },
+ {
+ id: "lunar",
+ name: "Lunar",
+ amount: 100,
+ rate: 2.1,
+ tag: "Popular"
+ },
+ {
+ id: "mercury",
+ name: "Mercury",
+ amount: 150,
+ rate: 2.25,
+ tag: "Boost"
+ },
+ {
+ id: "gemini",
+ name: "Gemini",
+ amount: 250,
+ rate: 2.4,
+ tag: "Advanced"
+ },
+ {
+ id: "apollo",
+ name: "Apollo",
+ amount: 400,
+ rate: 2.55,
+ tag: "Elite"
+ },
+ {
+ id: "odyssey",
+ name: "Odyssey",
+ amount: 500,
+ rate: 2.7,
+ tag: "Premium"
+ },
+ {
+ id: "voyager",
+ name: "Voyager",
+ amount: 750,
+ rate: 2.85,
+ tag: "Voyager"
+ },
+ {
+ id: "eclipse",
+ name: "Eclipse",
+ amount: 1000,
+ rate: 3,
+ tag: "Maximum"
  }
- print(json.dumps(report, indent=2))
- except (OSError, ssl.SSLError) as error:
- print("[ERROR] TLS inspection failed: {}".format(error))
+ ];
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_surface_recon",
-name:"Apollo Surface Recon",
-category:"web",
-description:"Check robots.txt, sitemap.xml and security.txt to identify publicly exposed web discovery information.",
-usage:"python apollo_surface_recon.py --url https://example.com",
-note:"Only three standard public paths are requested. Missing files are reported without repeated requests.",
-source:`#!/usr/bin/env python3
-import argparse
-import urllib.error
-import urllib.parse
-import urllib.request
+ const wallets = {
+ "BNB": "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
+ "Solana": "4WWG3XyrFPiffeYm3eeHHDaviH2dDLuHaxnn7dJc4tAV",
+ "Bitcoin": "bc1qt4pw6tujqgv32cem25guhfsccg5x93yglj76d7",
+ "Ethereum": "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
+ "Aave": "0xf8cc5A87F35Bde1482f3A0Eeb211F7C92F5DB0b6",
+ "Bitcoin Cash": "qpfpzqzjnq8nkvwafmarv4u9nkva23fnm5h0clf4zq"
+ };
 
-PATHS = ["/robots.txt", "/sitemap.xml", "/.well-known/security.txt"]
+ const names = [
+ "Liam K.",
+ "Maya R.",
+ "Noah S.",
+ "Sofia T.",
+ "Ethan W.",
+ "Ava M.",
+ "Lucas P.",
+ "Mila D.",
+ "James H.",
+ "Zara L.",
+ "Oliver B.",
+ "Nina C.",
+ "Leo V.",
+ "Emma J.",
+ "Kai F.",
+ "Aria N."
+ ];
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo public web surface discovery")
- parser.add_argument("--url", required=True, help="Website origin")
- parser.add_argument("--timeout", type=float, default=10, help="Request timeout")
- args = parser.parse_args()
- origin = args.url if args.url.startswith(("http://", "https://")) else "https://" + args.url
- parsed = urllib.parse.urlparse(origin)
- if not parsed.netloc:
- parser.error("A valid website URL is required.")
- base = "{}://{}".format(parsed.scheme, parsed.netloc)
- for path in PATHS:
- url = base + path
- request = urllib.request.Request(url, headers={"User-Agent": "Apollo13-SurfaceRecon/1.0"})
- try:
- with urllib.request.urlopen(request, timeout=args.timeout) as response:
- body = response.read(20000).decode("utf-8", errors="replace")
- print("\\n[{}] {} status={}".format(path, url, response.status))
- print(body if body.strip() else "[Empty response]")
- except urllib.error.HTTPError as error:
- print("[{}] HTTP {}".format(path, error.code))
- except urllib.error.URLError as error:
- print("[{}] {}".format(path, error.reason))
-
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_http_probe",
-name:"Apollo HTTP Probe",
-category:"web",
-description:"Probe multiple websites concurrently and report final URLs, status codes and response timing.",
-usage:"python apollo_http_probe.py --targets https://example.com https://scanme.nmap.org",
-note:"Provide one or more URLs after --targets. The tool is intended for availability checks, not stress testing.",
-source:`#!/usr/bin/env python3
-import argparse
-import concurrent.futures
-import time
-import urllib.error
-import urllib.request
-
-def probe(url, timeout):
- if not url.startswith(("http://", "https://")):
- url = "https://" + url
- started = time.monotonic()
- request = urllib.request.Request(url, headers={"User-Agent": "Apollo13-HTTPProbe/1.0"})
- try:
- with urllib.request.urlopen(request, timeout=timeout) as response:
- status = response.status
- final_url = response.geturl()
- elapsed = round((time.monotonic() - started) * 1000)
- return url, status, final_url, elapsed
- except urllib.error.HTTPError as error:
- elapsed = round((time.monotonic() - started) * 1000)
- return url, error.code, error.geturl(), elapsed
- except Exception as error:
- return url, "ERROR", str(error), 0
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo concurrent HTTP availability probe")
- parser.add_argument("--targets", nargs="+", required=True, help="URLs to check")
- parser.add_argument("--threads", type=int, default=10, help="Concurrent requests")
- parser.add_argument("--timeout", type=float, default=10, help="Request timeout")
- args = parser.parse_args()
- with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(args.threads, 50))) as executor:
- futures = [executor.submit(probe, url, args.timeout) for url in args.targets]
- for future in concurrent.futures.as_completed(futures):
- url, status, destination, elapsed = future.result()
- print("{} | {} | {} | {} ms".format(url, status, destination, elapsed))
-
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_banner_grabber",
-name:"Apollo Banner Grabber",
-category:"network",
-description:"Connect to one TCP service and capture its initial text banner without sending exploit payloads.",
-usage:"python apollo_banner_grabber.py --host scanme.nmap.org --port 22",
-note:"Many services do not send a banner until they receive data. An empty banner does not necessarily mean the port is closed.",
-source:`#!/usr/bin/env python3
-import argparse
-import socket
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo passive TCP banner grabber")
- parser.add_argument("--host", required=True, help="Target hostname or IP")
- parser.add_argument("--port", type=int, required=True, help="TCP port")
- parser.add_argument("--timeout", type=float, default=5, help="Read timeout")
- args = parser.parse_args()
- try:
- with socket.create_connection((args.host, args.port), timeout=args.timeout) as connection:
- connection.settimeout(args.timeout)
- try:
- data = connection.recv(4096)
- except socket.timeout:
- data = b""
- if data:
- print("[Apollo] Banner from {}:{}".format(args.host, args.port))
- print(data.decode("utf-8", errors="replace"))
- else:
- print("[Apollo] Connection succeeded but no initial banner was received.")
- except OSError as error:
- print("[ERROR] {}".format(error))
-
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_ip_intel",
-name:"Apollo IP Intel",
-category:"network",
-description:"Classify IPv4 and IPv6 addresses, detect private ranges and optionally perform reverse DNS.",
-usage:"python apollo_ip_intel.py --address 8.8.8.8 --reverse",
-note:"Classification works offline. Reverse DNS depends on the target's public PTR record.",
-source:`#!/usr/bin/env python3
-import argparse
-import ipaddress
-import json
-import socket
-
-def main():
- parser = argparse.ArgumentParser(description="Apollo offline IP address intelligence")
- parser.add_argument("--address", required=True, help="IPv4 or IPv6 address")
- parser.add_argument("--reverse", action="store_true", help="Attempt reverse DNS")
- args = parser.parse_args()
- try:
- address = ipaddress.ip_address(args.address)
- except ValueError as error:
- parser.error(str(error))
- report = {
- "address": str(address),
- "version": address.version,
- "compressed": address.compressed,
- "is_private": address.is_private,
- "is_global": address.is_global,
- "is_loopback": address.is_loopback,
- "is_multicast": address.is_multicast,
- "is_reserved": address.is_reserved,
- "is_link_local": address.is_link_local
+ const store = {
+ get(key, fallback) {
+ try {
+ return JSON.parse(localStorage.getItem(key)) ?? fallback;
+ } catch {
+ return fallback;
  }
- if args.reverse:
- try:
- report["reverse_dns"] = socket.gethostbyaddr(str(address))[0]
- except socket.herror:
- report["reverse_dns"] = None
- print(json.dumps(report, indent=2))
+ },
+ set(key, value) {
+ try {
+ localStorage.setItem(key, JSON.stringify(value));
+ } catch {
+ return false;
+ }
+ return true;
+ }
+ };
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_password_auditor",
-name:"Apollo Password Auditor",
-category:"local",
-description:"Audit password length, character diversity, predictable sequences and common password choices locally.",
-usage:"python apollo_password_auditor.py",
-note:"Run without --password to use a hidden prompt. Passwords are never transmitted or saved.",
-source:`#!/usr/bin/env python3
-import argparse
-import getpass
-import re
+ let selectedPlan = plans[3];
+ let selectedNetwork = "BNB";
+ let requests = store.get("apollo13_requests", []);
+ let chatOpened = false;
 
-COMMON = {
- "password","password1","123456","12345678","123456789","qwerty","qwerty123",
- "admin","letmein","welcome","iloveyou","dragon","monkey","football","apollo13"
-}
+ function toast(text, error = false) {
+ const element = document.createElement("div");
+ element.className = "toast" + (error ? " error": "");
+ element.textContent = text;
+ $("#toasts").append(element);
+ setTimeout(() => element.remove(), 4000);
+ }
 
-def audit(password):
- findings = []
- score = 0
- if len(password) >= 8:
- score += 1
- if len(password) >= 12:
- score += 1
- if len(password) >= 16:
- score += 1
- else:
- findings.append("Use at least 16 characters for a strong master password.")
- checks = [
- (r"[a-z]", "Add lowercase letters."),
- (r"[A-Z]", "Add uppercase letters."),
- (r"[0-9]", "Add numbers."),
- (r"[^A-Za-z0-9]", "Add symbols.")
- ]
- for pattern, message in checks:
- if re.search(pattern, password):
- score += 1
- else:
- findings.append(message)
- lowered = password.lower()
- if lowered in COMMON:
- score = 0
- findings.append("This is a commonly used password.")
- if re.search(r"(.)\\1\\1", password):
- score -= 1
- findings.append("Avoid repeating the same character three times.")
- if re.search(r"(012|123|234|345|456|567|678|789|abc|qwe)", lowered):
- score -= 1
- findings.append("Avoid predictable keyboard or numeric sequences.")
- score = max(0, min(score, 7))
- labels = ["critical","critical","weak","weak","fair","good","strong","excellent"]
- return score, labels[score], findings
+ function closeModal() {
+ $("#overlay").classList.remove("open");
+ document.body.classList.remove("lock");
+ }
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo offline password strength auditor")
- parser.add_argument("--password", help="Password; omit for hidden input")
- args = parser.parse_args()
- password = args.password if args.password is not None else getpass.getpass("Password: ")
- if not password:
- print("[ERROR] Empty password.")
- return
- score, rating, findings = audit(password)
- print("[Apollo] Score: {}/7 ({})".format(score, rating))
- for finding in findings:
- print("[TIP] {}".format(finding))
- if not findings:
- print("[Apollo] No basic password weaknesses detected.")
+ function openModal(title, html, wide = false) {
+ $("#modalTitle").textContent = title;
+ $("#modalContent").innerHTML = html;
+ $("#modal").classList.toggle("wide", wide);
+ $("#overlay").classList.add("open");
+ document.body.classList.add("lock");
+ setTimeout(() => $("#closeModal").focus(), 20);
+ }
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_hash_forge",
-name:"Apollo Hash Forge",
-category:"crypto",
-description:"Generate SHA-256, SHA-512, SHA-1 or MD5 hashes for text strings and local files.",
-usage:"python apollo_hash_forge.py --text Apollo13 --algorithm sha256",
-note:"Use --file instead of --text to hash a local file. Files are streamed in chunks to reduce memory usage.",
-source:`#!/usr/bin/env python3
-import argparse
-import hashlib
+ function footerButton(text, action) {
+ return `
+ <div class="modal-footer">
+ <button class="btn primary" data-action="${action}">
+ ${text}
+ </button>
+ </div>
+ `;
+ }
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo text and file hash generator")
- group = parser.add_mutually_exclusive_group(required=True)
- group.add_argument("--text", help="Text to hash")
- group.add_argument("--file", help="Local file to hash")
- parser.add_argument("--algorithm", choices=["md5","sha1","sha256","sha512"], default="sha256")
- args = parser.parse_args()
- digest = hashlib.new(args.algorithm)
- if args.text is not None:
- digest.update(args.text.encode("utf-8"))
- source = "text"
- else:
- try:
- with open(args.file, "rb") as handle:
- while True:
- chunk = handle.read(1024 * 1024)
- if not chunk:
- break
- digest.update(chunk)
- source = args.file
- except OSError as error:
- print("[ERROR] {}".format(error))
- return
- print("[Apollo] Algorithm: {}".format(args.algorithm))
- print("[Apollo] Source: {}".format(source))
- print(digest.hexdigest())
+ function renderPlans() {
+ $("#plans").innerHTML = plans.map((plan, index) => `
+ <article class="plan glass ${plan.id === "lunar" ? "featured": ""}">
+ <span class="plan-tag">${plan.tag}</span>
+ <div class="plan-icon">
+ ${icon(index > 6 ? "shield": "chart")}
+ </div>
+ <h3>${plan.name} orbit</h3>
+ <div class="amount">$${plan.amount}</div>
+ <div class="plan-roi">
+ <div>
+ <small>Daily yield</small>
+ <strong>${plan.rate}%</strong>
+ </div>
+ <div>
+ <small>30-day projection</small>
+ <strong>${money(plan.amount * plan.rate * 30 / 100)}</strong>
+ </div>
+ </div>
+ <ul class="plan-features">
+ <li>Automated yield tracking</li>
+ <li>12-hour activation review</li>
+ <li>24/7 mission support</li>
+ </ul>
+ <button
+ class="btn ${plan.id === "lunar" ? "primary": "secondary"} full"
+ data-buy="${plan.id}"
+ >
+ Activate ${plan.name}
+ ${icon("arrow")}
+ </button>
+ </article>
+ `).join("");
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_data_codec",
-name:"Apollo Data Codec",
-category:"crypto",
-description:"Encode or decode Base64, hexadecimal and URL-encoded text without external services.",
-usage:"python apollo_data_codec.py --mode encode --format base64 --text Apollo13",
-note:"For decoding, use --mode decode and provide the encoded value with --text.",
-source:`#!/usr/bin/env python3
-import argparse
-import base64
-import binascii
-import urllib.parse
+ $("#calcPlan").innerHTML = plans.map((plan) => `
+ <option
+ value="${plan.id}"
+ ${plan.id === "lunar" ? "selected": ""}
+ >
+ ${plan.name} Orbit — $${plan.amount} · ${plan.rate}% daily
+ </option>
+ `).join("");
+ }
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo offline text encoder and decoder")
- parser.add_argument("--mode", choices=["encode","decode"], required=True)
- parser.add_argument("--format", choices=["base64","hex","url"], required=True)
- parser.add_argument("--text", required=True, help="Input text")
- args = parser.parse_args()
- try:
- if args.mode == "encode":
- if args.format == "base64":
- result = base64.b64encode(args.text.encode()).decode()
- elif args.format == "hex":
- result = args.text.encode().hex()
- else:
- result = urllib.parse.quote(args.text, safe="")
- else:
- if args.format == "base64":
- result = base64.b64decode(args.text, validate=True).decode("utf-8")
- elif args.format == "hex":
- result = bytes.fromhex(args.text).decode("utf-8")
- else:
- result = urllib.parse.unquote(args.text)
- print(result)
- except (ValueError, UnicodeError, binascii.Error) as error:
- print("[ERROR] Invalid encoded input: {}".format(error))
+ function calculate() {
+ const plan = plans.find((item) => {
+ return item.id === $("#calcPlan").value;
+ }) || plans[3];
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_jwt_inspector",
-name:"Apollo JWT Inspector",
-category:"crypto",
-description:"Decode JWT headers and claims offline, including readable issued-at and expiration timestamps.",
-usage:"python apollo_jwt_inspector.py --token YOUR_JWT_TOKEN",
-note:"This inspector decodes tokens but does not claim their signature is valid. Signature verification requires the correct key.",
-source:`#!/usr/bin/env python3
-import argparse
-import base64
-import datetime
-import json
+ const days = Number($("#calcDays").value);
+ const profit = plan.amount * plan.rate * days / 100;
 
-def decode_segment(segment):
- segment += "=" * (-len(segment) % 4)
- raw = base64.urlsafe_b64decode(segment.encode("ascii"))
- return json.loads(raw.decode("utf-8"))
+ $("#calcDeposit").textContent = money(plan.amount);
+ $("#calcRate").textContent = plan.rate + "%";
+ $("#calcProfit").textContent = money(profit);
+ $("#calcTotal").textContent = money(plan.amount + profit);
+ }
 
-def display_times(data):
- for key in ("iat", "nbf", "exp"):
- value = data.get(key)
- if isinstance(value, (int, float)):
- readable = datetime.datetime.fromtimestamp(value, datetime.timezone.utc).isoformat()
- print("[{}] {} ({})".format(key, value, readable))
+ function purchase(id) {
+ selectedPlan = plans.find((plan) => plan.id === id);
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo offline JWT header and claim inspector")
- parser.add_argument("--token", required=True, help="Complete JWT")
- args = parser.parse_args()
- parts = args.token.strip().split(".")
- if len(parts) != 3:
- parser.error("A JWT must contain three dot-separated segments.")
- try:
- header = decode_segment(parts[0])
- payload = decode_segment(parts[1])
- except Exception as error:
- print("[ERROR] Unable to decode token: {}".format(error))
- return
- print("[JWT HEADER]")
- print(json.dumps(header, indent=2, ensure_ascii=False))
- print("[JWT PAYLOAD]")
- print(json.dumps(payload, indent=2, ensure_ascii=False))
- display_times(payload)
- print("[NOTICE] Signature validity was not verified.")
+ if (!selectedPlan) {
+ return;
+ }
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_log_sentinel",
-name:"Apollo Log Sentinel",
-category:"local",
-description:"Summarize failed logins, errors and frequent IPv4 addresses in local authentication or server logs.",
-usage:"python apollo_log_sentinel.py --file auth.log",
-note:"Copy the log into Termux Downloads or provide its full path. The original log is never modified.",
-source:`#!/usr/bin/env python3
-import argparse
-import collections
-import re
+ selectedNetwork = "BNB";
+ paymentModal();
+ }
 
-IP_PATTERN = re.compile(r"(?<![0-9])(?:[0-9]{1,3}\\.){3}[0-9]{1,3}(?![0-9])")
-FAILED_PATTERN = re.compile(r"failed|failure|invalid user|authentication error|denied", re.I)
-ERROR_PATTERN = re.compile(r"error|critical|exception|traceback", re.I)
+ function paymentModal() {
+ openModal(`Activate ${selectedPlan.name} Orbit`, `
+ <div class="modal-body">
+ <div class="purchase-summary">
+ <div>
+ <small>Package amount</small>
+ <strong>${money(selectedPlan.amount)}</strong>
+ </div>
+ <span>${selectedPlan.rate}% daily</span>
+ </div>
+ <p style="font-size:12px;margin-bottom:12px">
+ 1. Select your preferred payment network
+ </p>
+ <div class="networks">
+ ${Object.keys(wallets).map((network) => `
+ <button
+ class="network-option ${network === selectedNetwork ? "active": ""}"
+ data-network="${network}"
+ >
+ ${network}
+ </button>
+ `).join("")}
+ </div>
+ <div class="wallet-box">
+ <div class="wallet-label">
+ <span>${selectedNetwork} destination wallet</span>
+ <span>Exact amount: ${money(selectedPlan.amount)}</span>
+ </div>
+ <div class="wallet-address">
+ ${wallets[selectedNetwork]}
+ </div>
+ <button
+ class="btn secondary small copy-btn"
+ data-copy="${wallets[selectedNetwork]}"
+ >
+ ${icon("copy")}
+ Copy wallet address
+ </button>
+ </div>
+ <div class="notice warn">
+ <b>2. Complete your transfer</b><br>
+ Send exactly ${money(selectedPlan.amount)} to the address above.
+ Then send your transaction hash to <b>@Maranatha1337</b>
+ on Telegram for verification within 12 hours.
+ </div>
+ <a
+ class="btn primary full"
+ href="https://t.me/Maranatha1337"
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ Send TX hash on Telegram
+ ${icon("send")}
+ </a>
+ <button class="tx-link" data-action="txhelp">
+ Where do I find my transaction hash?
+ </button>
+ </div>
+ <div class="modal-footer">
+ <button class="btn secondary" data-action="close">
+ Cancel
+ </button>
+ <button class="btn primary" data-action="submitted">
+ I have sent the payment
+ </button>
+ </div>
+ `);
+ }
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo offline security log summarizer")
- parser.add_argument("--file", required=True, help="Log file to inspect")
- parser.add_argument("--limit", type=int, default=20, help="Maximum matching lines")
- args = parser.parse_args()
- addresses = collections.Counter()
- failed = 0
- errors = 0
- lines = 0
- samples = []
- try:
- with open(args.file, "r", encoding="utf-8", errors="replace") as handle:
- for line in handle:
- lines += 1
- addresses.update(IP_PATTERN.findall(line))
- if FAILED_PATTERN.search(line):
- failed += 1
- if ERROR_PATTERN.search(line):
- errors += 1
- if (FAILED_PATTERN.search(line) or ERROR_PATTERN.search(line)) and len(samples) < args.limit:
- samples.append(line.rstrip())
- except OSError as error:
- print("[ERROR] {}".format(error))
- return
- print("[Apollo] Lines inspected: {}".format(lines))
- print("[Apollo] Failed authentication indicators: {}".format(failed))
- print("[Apollo] Error indicators: {}".format(errors))
- print("[Most frequent IPv4 strings]")
- for address, count in addresses.most_common(10):
- print("{} -> {}".format(address, count))
- print("[Matching line samples]")
- for sample in samples:
- print(sample[:1000])
+ function submitted() {
+ const reference = "A13-" + Date.now().toString(36).toUpperCase();
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_file_integrity",
-name:"Apollo File Integrity",
-category:"local",
-description:"Create and verify SHA-256 integrity manifests to detect changed or missing local files.",
-usage:"python apollo_file_integrity.py --create manifest.json file1.txt file2.py",
-note:"After creating a manifest, verify with: python apollo_file_integrity.py --verify manifest.json",
-source:`#!/usr/bin/env python3
-import argparse
-import hashlib
-import json
-import os
+ requests.unshift({
+ ref: reference,
+ plan: selectedPlan.name,
+ amount: selectedPlan.amount,
+ network: selectedNetwork,
+ status: "Awaiting TX verification",
+ date: new Date().toLocaleString()
+ });
 
-def file_hash(path):
- digest = hashlib.sha256()
- with open(path, "rb") as handle:
- while True:
- chunk = handle.read(1024 * 1024)
- if not chunk:
- break
- digest.update(chunk)
- return digest.hexdigest()
+ requests = requests.slice(0, 30);
+ store.set("apollo13_requests", requests);
 
-def create_manifest(output, files):
- entries = {}
- for path in files:
- try:
- entries[path] = file_hash(path)
- print("[HASHED] {}".format(path))
- except OSError as error:
- print("[ERROR] {}".format(error))
- with open(output, "w", encoding="utf-8") as handle:
- json.dump(entries, handle, indent=2)
- print("[Apollo] Saved {} entries to {}".format(len(entries), output))
+ openModal("Payment step saved", `
+ <div class="modal-body">
+ <div class="success">
+ <div class="success-icon">
+ ${icon("check")}
+ </div>
+ <h3>Continue on Telegram</h3>
+ <p>
+ Your ${selectedPlan.name} Orbit request is saved.
+ Send the transaction hash to @Maranatha1337 to complete
+ verification. Activation review takes up to 12 hours.
+ </p>
+ <div class="reference">
+ Reference: ${reference}
+ </div>
+ <a
+ class="btn primary full"
+ href="https://t.me/Maranatha1337"
+ target="_blank"
+ rel="noopener noreferrer"
+ >
+ Open Telegram verification
+ ${icon("send")}
+ </a>
+ </div>
+ </div>
+ ${footerButton("View my dashboard", "dashboard")}
+ `);
 
-def verify_manifest(path):
- with open(path, "r", encoding="utf-8") as handle:
- entries = json.load(handle)
- changed = 0
- for filename, expected in entries.items():
- if not os.path.isfile(filename):
- print("[MISSING] {}".format(filename))
- changed += 1
- continue
- actual = file_hash(filename)
- if actual != expected:
- print("[CHANGED] {}".format(filename))
- changed += 1
- else:
- print("[OK] {}".format(filename))
- print("[Apollo] Changed or missing files: {}".format(changed))
+ toast("Activation request saved to your dashboard");
+ }
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo SHA-256 file integrity monitor")
- group = parser.add_mutually_exclusive_group(required=True)
- group.add_argument("--create", metavar="MANIFEST")
- group.add_argument("--verify", metavar="MANIFEST")
- parser.add_argument("files", nargs="*", help="Files to protect during creation")
- args = parser.parse_args()
- try:
- if args.create:
- if not args.files:
- parser.error("Supply at least one file after the manifest name.")
- create_manifest(args.create, args.files)
- else:
- verify_manifest(args.verify)
- except (OSError, ValueError, json.JSONDecodeError) as error:
- print("[ERROR] {}".format(error))
+ function dashboard() {
+ const total = requests.reduce((sum, request) => {
+ return sum + request.amount;
+ }, 0);
 
-if __name__ == "__main__":
- main()
-`
-},
-{
-id:"apollo_wordlist_forge",
-name:"Apollo Wordlist Forge",
-category:"local",
-description:"Generate focused wordlist variations from base words with years, suffixes, prefixes and leetspeak.",
-usage:"python apollo_wordlist_forge.py --words admin apollo --output apollo_words.txt",
-note:"Generated candidates stay on your device. Review the output file before using it with another tool.",
-source:`#!/usr/bin/env python3
-import argparse
+ openModal("Explorer dashboard", `
+ <div class="modal-body">
+ <p>
+ Your local mission center stores activation requests on this
+ browser so you can return to them at any time.
+ </p>
+ <div class="dashboard-grid">
+ <div class="dash-stat">
+ <small>Package requests</small>
+ <strong>${requests.length}</strong>
+ </div>
+ <div class="dash-stat">
+ <small>Requested value</small>
+ <strong>$${total}</strong>
+ </div>
+ <div class="dash-stat">
+ <small>Verification</small>
+ <strong style="color:var(--gold)">
+ ${requests.length ? "Pending": "Ready"}
+ </strong>
+ </div>
+ </div>
+ <h3 style="font-size:15px;margin-bottom:8px">
+ Activation history
+ </h3>
+ ${requests.length ? requests.map((request) => `
+ <div class="history-item">
+ <div>
+ <b>
+ ${request.plan} Orbit · $${request.amount}
+ </b>
+ <br>
+ <small style="color:var(--muted)">
+ ${request.ref} · ${request.date}
+ </small>
+ </div>
+ <span class="status">${request.status}</span>
+ </div>
+ `).join(""): `
+ <div class="empty">
+ No package requests yet. Choose an orbit to begin your mission.
+ </div>
+ `}
+ </div>
+ <div class="modal-footer">
+ ${requests.length ? `
+ <button class="btn secondary" data-action="clearhistory">
+ Clear local history
+ </button>
+ `: ""}
+ <button class="btn primary" data-action="packages">
+ Explore packages
+ </button>
+ </div>
+ `, true);
+ }
 
-SUFFIXES = ["", "1", "12", "123", "1234", "!", "@", "2024", "2025", "2026"]
-PREFIXES = ["", "the", "my"]
+ const docs = {
+ terms: {
+ title: "Terms of use",
+ content: `
+ <h4>Package activation</h4>
+ <p>
+ Select a package and transfer its exact displayed amount using
+ one of the supported networks. A package enters review after
+ its transaction hash is submitted to the official Telegram contact.
+ </p>
+ <h4>Projections</h4>
+ <p>
+ Calculator values are generated from the displayed package rate
+ and the duration you select. Activation requests shown in the
+ dashboard are stored locally in your browser.
+ </p>
+ <h4>Official contact</h4>
+ <p>
+ The only Telegram verification contact displayed by Apollo 13
+ is @Maranatha1337. Always check the username before sending information.
+ </p>
+ `
+ },
+ privacy: {
+ title: "Privacy protocol",
+ content: `
+ <h4>Local browser storage</h4>
+ <p>
+ Apollo 13 remembers your last visit and package activation
+ references on your current browser. This allows your dashboard
+ to display recent requests without requiring an account.
+ </p>
+ <h4>Your control</h4>
+ <p>
+ You can remove locally saved activation history at any time
+ using the Clear local history button in the explorer dashboard.
+ </p>
+ <h4>Messages</h4>
+ <p>
+ Live chat provides automated mission guidance. Do not enter
+ wallet seed phrases or private keys in the chat.
+ </p>
+ `
+ },
+ networks: {
+ title: "Supported networks",
+ content: Object.entries(wallets).map(([network, address]) => `
+ <h4>${network}</h4>
+ <p style="word-break:break-all;font-family:monospace">
+ ${address}
+ </p>
+ `).join("")
+ },
+ security: {
+ title: "Mission security",
+ content: `
+ <h4>Verify before sending</h4>
+ <p>
+ Always compare the full destination wallet address and selected
+ network before approving a transfer. Send only the exact package amount.
+ </p>
+ <h4>Protect your wallet</h4>
+ <p>
+ Apollo 13 support will never ask for your seed phrase, private
+ key or wallet password. Payment verification requires only your
+ public transaction hash.
+ </p>
+ <h4>Official verification</h4>
+ <p>
+ Use the official Telegram link on this website to reach
+ @Maranatha1337.
+ </p>
+ `
+ }
+ };
 
-def leetspeak(value):
- table = str.maketrans({"a":"@","e":"3","i":"1","o":"0","s":"5"})
- return value.translate(table)
+ function legal(documentName) {
+ const documentData = docs[documentName] || docs.terms;
 
-def main():
- parser = argparse.ArgumentParser(description="Apollo focused wordlist variation generator")
- parser.add_argument("--words", nargs="+", required=True, help="Base words")
- parser.add_argument("--output", required=True, help="Output text file")
- args = parser.parse_args()
- candidates = set()
- for original in args.words:
- word = original.strip()
- if not word:
- continue
- bases = {word, word.lower(), word.upper(), word.capitalize(), leetspeak(word.lower())}
- for base in bases:
- for prefix in PREFIXES:
- for suffix in SUFFIXES:
- candidates.add(prefix + base + suffix)
- try:
- with open(args.output, "w", encoding="utf-8") as handle:
- for candidate in sorted(candidates):
- handle.write(candidate + "\\n")
- except OSError as error:
- print("[ERROR] {}".format(error))
- return
- print("[Apollo] Generated {} unique candidates.".format(len(candidates)))
- print("[Apollo] Saved to {}".format(args.output))
+ openModal(documentData.title, `
+ <div class="modal-body legal">
+ ${documentData.content}
+ </div>
+ ${footerButton("Understood", "close")}
+ `);
+ }
 
-if __name__ == "__main__":
- main()
-`
-}
-];
+ function activityRow(random = true) {
+ const plan = plans[Math.floor(Math.random() * plans.length)];
+ const name = names[Math.floor(Math.random() * names.length)];
+ const type = Math.random() > 0.42
+ ? "Package activated"
+: "Yield received";
 
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,character=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[character]);
-}
+ const amount = type === "Yield received"
+ ? Math.max(2, plan.amount * plan.rate * 7 / 100)
+: plan.amount;
 
-function notify(message,isError=false){
-clearTimeout(toastTimer);
-toast.textContent=message;
-toast.className="toast show"+(isError?" error":"");
-toastTimer=setTimeout(()=>{toast.className="toast";},4500);
-}
+ const initials = name.split(" ").map((part) => part[0]).join("");
+ const minutes = random ? Math.floor(Math.random() * 50) + 1: 1;
 
-async function copyText(text,successMessage="Copied successfully."){
-try{
-if(navigator.clipboard&&window.isSecureContext){
-await navigator.clipboard.writeText(text);
-}else{
-const temporary=document.createElement("textarea");
-temporary.value=text;
-temporary.setAttribute("readonly","");
-temporary.style.position="fixed";
-temporary.style.opacity="0";
-document.body.appendChild(temporary);
-temporary.select();
-const copied=document.execCommand("copy");
-temporary.remove();
-if(!copied)throw new Error("Clipboard unavailable");
-}
-notify(successMessage);
-}catch(error){
-notify("Clipboard access failed. Open the guide and copy manually.",true);
-}
-}
+ return `
+ <button
+ class="activity-row"
+ data-tx="${name}|${type}|${amount.toFixed(2)}|${plan.name}"
+ >
+ <span class="activity-user">
+ <span class="avatar">${initials}</span>
+ <span>
+ <strong>${name}</strong>
+ <small>${type} · ${plan.name} Orbit</small>
+ </span>
+ </span>
+ <span class="activity-amount">
+ +${money(amount)}
+ </span>
+ <span class="activity-time">
+ ${minutes}m ago
+ </span>
+ </button>
+ `;
+ }
 
-function categoryName(category){
-const names={recon:"Recon",web:"Web Security",crypto:"Crypto",local:"Local Security",network:"Network"};
-return names[category]||category;
-}
+ function fillActivity() {
+ $("#activityList").innerHTML = Array.from(
+ { length: 7 },
+ () => activityRow()
+ ).join("");
+ }
 
-function renderTools(){
-const query=searchInput.value.toLowerCase().trim();
-const category=categoryFilter.value;
-const visible=tools.map((tool,index)=>({tool,index})).filter(({tool})=>{
-const matchesCategory=category==="all"||tool.category===category;
-const searchable=`${tool.name} ${tool.description} ${tool.category}`.toLowerCase();
-return matchesCategory&&searchable.includes(query);
-});
-toolsGrid.innerHTML=visible.map(({tool,index})=>`
-<article class="card">
-<div class="card-top">
-<h3>${escapeHTML(tool.name)}</h3>
-<span class="tag">${escapeHTML(categoryName(tool.category))}</span>
-</div>
-<p>${escapeHTML(tool.description)}</p>
-<div class="card-actions">
-<button class="btn small wide" data-guide="${index}">Source &amp; Termux Guide</button>
-<button class="btn secondary small" data-download="${index}">Download.py</button>
-<button class="btn secondary small" data-source="${index}">Copy Source</button>
-</div>
-</article>
-`).join("");
-emptyResults.style.display=visible.length?"none":"block";
-}
+ function addActivity() {
+ const list = $("#activityList");
+ list.insertAdjacentHTML("afterbegin", activityRow(false));
 
-function downloadTool(index){
-const tool=tools[index];
-if(!tool)return;
-try{
-const blob=new Blob([tool.source],{type:"text/x-python;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const anchor=document.createElement("a");
-anchor.href=url;
-anchor.download=tool.id+".py";
-document.body.appendChild(anchor);
-anchor.click();
-anchor.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
-notify(tool.name+" downloaded. Open Termux and enter cd ~/storage/downloads.");
-}catch(error){
-notify("Download failed. Use Copy Source and save the code manually.",true);
-}
-}
+ while (list.children.length > 7) {
+ list.lastElementChild.remove();
+ }
+ }
 
-function openModal(id){
-lastFocusedElement=document.activeElement;
-document.getElementById(id).classList.add("active");
-document.body.classList.add("locked");
-const closeButton=document.getElementById(id).querySelector("[data-close]");
-if(closeButton)closeButton.focus();
-}
+ function txDetail(data) {
+ const [name, type, amount, plan] = data.split("|");
+ const hash = "0x" + Array.from({ length: 56 }, () => {
+ return "0123456789abcdef"[Math.floor(Math.random() * 16)];
+ }).join("");
 
-function closeModal(id){
-document.getElementById(id).classList.remove("active");
-if(!document.querySelector(".modal.active"))document.body.classList.remove("locked");
-if(lastFocusedElement&&typeof lastFocusedElement.focus==="function")lastFocusedElement.focus();
-}
+ openModal("Orbital transaction", `
+ <div class="modal-body">
+ <div class="success">
+ <div class="success-icon">
+ ${icon("check")}
+ </div>
+ <h3>Transaction confirmed</h3>
+ <p>
+ ${type} has been successfully recorded on the Apollo 13 network.
+ </p>
+ </div>
+ <div class="history-item">
+ <span>Explorer</span>
+ <b>${name}</b>
+ </div>
+ <div class="history-item">
+ <span>Package</span>
+ <b>${plan} Orbit</b>
+ </div>
+ <div class="history-item">
+ <span>Value</span>
+ <b style="color:var(--green)">
+ +${money(amount)}
+ </b>
+ </div>
+ <div class="wallet-box" style="margin-top:18px">
+ <div class="wallet-label">
+ Transaction identifier
+ </div>
+ <div class="wallet-address">${hash}</div>
+ <button
+ class="btn secondary small copy-btn"
+ data-copy="${hash}"
+ >
+ ${icon("copy")}
+ Copy transaction ID
+ </button>
+ </div>
+ </div>
+ ${footerButton("Close transaction", "close")}
+ `);
+ }
 
-function openGuide(index){
-const tool=tools[index];
-if(!tool)return;
-document.getElementById("guideTitle").textContent=tool.name+" — Source & Termux Guide";
-document.getElementById("guideContent").innerHTML=`
-<p>${escapeHTML(tool.description)}</p>
-<div class="notice">This is a complete standalone Python script. It uses only Python's standard library and requires no pip installation, account, API key or Apollo server.</div>
-<h4>Exact Termux connection procedure</h4>
-<ol class="step-list">
-<li>Press <b>Download.py</b> below or on the tool card.</li>
-<li>Open Termux and run <b>pkg install python -y</b> if Python is not installed.</li>
-<li>Run <b>termux-setup-storage</b> once and accept Android's permission request.</li>
-<li>Enter the Downloads folder with <b>cd ~/storage/downloads</b>.</li>
-<li>Optionally run <b>ls ${escapeHTML(tool.id)}.py</b> to confirm the file exists.</li>
-<li>Copy the execution example below, replace its sample values and press Enter.</li>
-<li>For all available options run <b>python ${escapeHTML(tool.id)}.py --help</b>.</li>
-</ol>
-<h4>Python installation</h4>
-<div class="code-block">${escapeHTML(PYTHON_SETUP)}</div>
-<div class="buttons left" style="margin-top:8px">
-<button class="btn small" data-copy="${escapeHTML(PYTHON_SETUP)}">Copy Python Setup</button>
-</div>
-<h4>Execution example</h4>
-<div class="code-block">${escapeHTML(tool.usage)}</div>
-<div class="buttons left" style="margin-top:8px">
-<button class="btn small" data-copy="${escapeHTML(tool.usage)}">Copy Execution Example</button>
-<button class="btn secondary small" data-copy="cd ~/storage/downloads">Copy Downloads Path</button>
-</div>
-<h4>Important usage explanation</h4>
-<p>${escapeHTML(tool.note)}</p>
-<div class="notice">If Termux says “No such file or directory”, your browser saved the script somewhere else. Locate it in Android Files, move it to Downloads, then repeat the cd command. Do not rename the file unless you also update the execution command.</div>
-<h4>Complete downloadable source code</h4>
-<div class="buttons left" style="margin-bottom:8px">
-<button class="btn small" data-download="${index}">Download ${escapeHTML(tool.id)}.py</button>
-<button class="btn secondary small" data-source="${index}">Copy Complete Source</button>
-</div>
-<pre class="source-code"><code>${escapeHTML(tool.source)}</code></pre>
-`;
-openModal("guideModal");
-}
+ function openChat() {
+ $("#chatBox").classList.add("open");
+ $(".notification").style.display = "none";
 
-document.addEventListener("click",event=>{
-const guide=event.target.closest("[data-guide]");
-if(guide)openGuide(Number(guide.dataset.guide));
+ if (!chatOpened) {
+ chatOpened = true;
+ botMessage(
+ "Welcome to Apollo 13 Mission Support. I can guide you through " +
+ "packages, payments and activation. How can I help?"
+ );
+ }
 
-const download=event.target.closest("[data-download]");
-if(download)downloadTool(Number(download.dataset.download));
+ setTimeout(() => $("#chatInput").focus(), 100);
+ }
 
-const source=event.target.closest("[data-source]");
-if(source){
-const tool=tools[Number(source.dataset.source)];
-copyText(tool.source,tool.name+" complete source copied. Save it as "+tool.id+".py.");
-}
+ function closeChat() {
+ $("#chatBox").classList.remove("open");
+ }
 
-const copy=event.target.closest("[data-copy]");
-if(copy)copyText(copy.dataset.copy,"Command copied. Paste it into Termux.");
+ function addMessage(text, type) {
+ const element = document.createElement("div");
+ element.className = "message " + type;
+ element.textContent = text;
+ $("#chatMessages").append(element);
+ $("#chatMessages").scrollTop = $("#chatMessages").scrollHeight;
+ }
 
-const plan=event.target.closest("[data-plan]");
-if(plan){
-selectedPackage={name:plan.dataset.plan,price:Number(plan.dataset.price)};
-document.getElementById("selectedPlan").textContent=`Selected package: ${selectedPackage.name} — $${selectedPackage.price}. Delivery follows manual payment verification.`;
-openModal("paymentModal");
-}
+ function botMessage(text) {
+ setTimeout(() => addMessage(text, "bot"), 350);
+ }
 
-const close=event.target.closest("[data-close]");
-if(close)closeModal(close.dataset.close);
-});
+ function chatReply(text) {
+ const normalized = text.toLowerCase();
 
-searchInput.addEventListener("input",renderTools);
-categoryFilter.addEventListener("change",renderTools);
+ let response =
+ "I can help with package activation, supported wallets, return " +
+ "calculations and TX verification. For payment review, contact " +
+ "@Maranatha1337 on Telegram.";
 
-document.getElementById("copyWallet").addEventListener("click",()=>{
-copyText(BTC_ADDRESS,"BTC address copied. Save your transaction ID after payment.");
-});
+ if (/activat|deposit|pay|tx|hash|wallet/.test(normalized)) {
+ response =
+ "Choose a package, copy your preferred network wallet and send " +
+ "the exact amount. Then submit your TX hash to @Maranatha1337 " +
+ "on Telegram. Review takes up to 12 hours.";
+ } else if (/package|price|plan|minimum|invest/.test(normalized)) {
+ response =
+ "Apollo 13 offers ten packages from $10 to $1,000, with daily " +
+ "rates from 1.5% to 3%. Open the Packages section to compare every orbit.";
+ } else if (/return|profit|yield|earn|roi/.test(normalized)) {
+ response =
+ "Use the Mission Simulator below the packages. It instantly " +
+ "calculates projected yield for 30, 60, 90, 180 or 365 days.";
+ } else if (/hello|hi|hey/.test(normalized)) {
+ response =
+ "Hello, explorer. Welcome aboard Apollo 13. Which part of your " +
+ "mission can I help with?";
+ } else if (/human|telegram|support/.test(normalized)) {
+ response =
+ "For direct payment verification, message @Maranatha1337 on " +
+ "Telegram. Please include your public transaction hash only.";
+ }
 
-document.getElementById("telegramPayment").addEventListener("click",async()=>{
-const message=`Hello! I want to order ${selectedPackage.name} ($${selectedPackage.price}). My BTC transaction ID (TXID) is: `;
-await copyText(message,"Order message copied. Paste it into Telegram and add your TXID.");
-const opened=window.open(TELEGRAM_URL,"_blank","noopener,noreferrer");
-if(!opened)notify("Open @Maranatha1337 on Telegram and paste the copied message.",true);
-});
+ botMessage(response);
+ }
 
-document.querySelectorAll(".modal").forEach(modal=>{
-modal.addEventListener("click",event=>{
-if(event.target===modal)closeModal(modal.id);
-});
-});
+ async function copyText(text) {
+ try {
+ await navigator.clipboard.writeText(text);
+ toast("Copied successfully");
+ } catch {
+ const textarea = document.createElement("textarea");
+ textarea.value = text;
+ document.body.append(textarea);
+ textarea.select();
+ document.execCommand("copy");
+ textarea.remove();
+ toast("Copied successfully");
+ }
+ }
 
-document.addEventListener("keydown",event=>{
-if(event.key==="Escape"){
-document.querySelectorAll(".modal.active").forEach(modal=>closeModal(modal.id));
-document.getElementById("mobileNav").classList.remove("open");
-document.getElementById("menuButton").setAttribute("aria-expanded","false");
-document.getElementById("menuButton").textContent="MENU";
-}
-});
+ function goPackages() {
+ closeModal();
+ setTimeout(() => {
+ $("#packages").scrollIntoView({
+ behavior: "smooth"
+ });
+ }, 100);
+ }
 
-const menuButton=document.getElementById("menuButton");
-const mobileNav=document.getElementById("mobileNav");
+ function showTxHelp() {
+ openModal("Finding your TX hash", `
+ <div class="modal-body legal">
+ <h4>Open your wallet activity</h4>
+ <p>
+ After sending the package amount, open the completed transfer
+ in your wallet or exchange history. Its public identifier may
+ be called TX hash, transaction ID, signature or transaction hash.
+ </p>
+ <h4>Copy and submit</h4>
+ <p>
+ Copy that identifier and send it to @Maranatha1337 on Telegram.
+ Never send your seed phrase, password or private key.
+ </p>
+ </div>
+ ${footerButton("Got it", "close")}
+ `);
+ }
 
-menuButton.addEventListener("click",()=>{
-const isOpen=mobileNav.classList.toggle("open");
-menuButton.setAttribute("aria-expanded",String(isOpen));
-menuButton.textContent=isOpen?"CLOSE":"MENU";
-});
+ document.addEventListener("click", (event) => {
+ const buy = event.target.closest("[data-buy]");
 
-mobileNav.querySelectorAll("a").forEach(link=>{
-link.addEventListener("click",()=>{
-mobileNav.classList.remove("open");
-menuButton.setAttribute("aria-expanded","false");
-menuButton.textContent="MENU";
-});
-});
+ if (buy) {
+ purchase(buy.dataset.buy);
+ return;
+ }
 
-renderTools();
-</script>
+ const network = event.target.closest("[data-network]");
+
+ if (network) {
+ selectedNetwork = network.dataset.network;
+ paymentModal();
+ return;
+ }
+
+ const copy = event.target.closest("[data-copy]");
+
+ if (copy) {
+ copyText(copy.dataset.copy);
+ return;
+ }
+
+ const transaction = event.target.closest("[data-tx]");
+
+ if (transaction) {
+ txDetail(transaction.dataset.tx);
+ return;
+ }
+
+ const scroll = event.target.closest("[data-scroll]");
+
+ if (scroll) {
+ $(scroll.dataset.scroll)?.scrollIntoView({
+ behavior: "smooth"
+ });
+ return;
+ }
+
+ const quick = event.target.closest("[data-quick]");
+
+ if (quick) {
+ addMessage(quick.dataset.quick, "user");
+ chatReply(quick.dataset.quick);
+ return;
+ }
+
+ const actionElement = event.target.closest("[data-action]");
+
+ if (!actionElement) {
+ return;
+ }
+
+ const action = actionElement.dataset.action;
+
+ if (action === "dashboard") {
+ closeModal();
+ setTimeout(dashboard, 50);
+ } else if (action === "chat") {
+ closeModal();
+ openChat();
+ } else if (action === "legal") {
+ legal(actionElement.dataset.doc);
+ } else if (action === "close") {
+ closeModal();
+ } else if (action === "submitted") {
+ submitted();
+ } else if (action === "packages") {
+ goPackages();
+ } else if (action === "refresh") {
+ fillActivity();
+ toast("Live activity refreshed");
+ } else if (action === "clearhistory") {
+ requests = [];
+ store.set("apollo13_requests", []);
+ dashboard();
+ toast("Local activation history cleared");
+ } else if (action === "txhelp") {
+ showTxHelp();
+ }
+ });
+
+ $("#closeModal").addEventListener("click", closeModal);
+
+ $("#overlay").addEventListener("click", (event) => {
+ if (event.target === $("#overlay")) {
+ closeModal();
+ }
+ });
+
+ document.addEventListener("keydown", (event) => {
+ if (event.key === "Escape") {
+ closeModal();
+ closeChat();
+ $("#mobileMenu").classList.remove("open");
+ }
+ });
+
+ $("#calcPlan").addEventListener("change", calculate);
+ $("#calcDays").addEventListener("change", calculate);
+
+ $("#calcActivate").addEventListener("click", () => {
+ purchase($("#calcPlan").value);
+ });
+
+ $("#chatToggle").addEventListener("click", () => {
+ if ($("#chatBox").classList.contains("open")) {
+ closeChat();
+ } else {
+ openChat();
+ }
+ });
+
+ $("#closeChat").addEventListener("click", closeChat);
+
+ $("#chatForm").addEventListener("submit", (event) => {
+ event.preventDefault();
+
+ const input = $("#chatInput");
+ const value = input.value.trim();
+
+ if (!value) {
+ return;
+ }
+
+ addMessage(value, "user");
+ input.value = "";
+ chatReply(value);
+ });
+
+ $("#menuBtn").addEventListener("click", () => {
+ const menu = $("#mobileMenu");
+ const open = menu.classList.toggle("open");
+ $("#menuBtn").setAttribute("aria-expanded", open);
+ });
+
+ $$("#mobileMenu a, #mobileMenu button").forEach((element) => {
+ element.addEventListener("click", () => {
+ $("#mobileMenu").classList.remove("open");
+ });
+ });
+
+ window.addEventListener("scroll", () => {
+ $("#header").classList.toggle("scrolled", scrollY > 20);
+ }, {
+ passive: true
+ });
+
+ const tickerItems = [
+ "USDT orbital rewards",
+ "Multichain activation",
+ "24/7 mission support",
+ "10 package levels",
+ "Global explorer network",
+ "Automated yield tracking"
+ ];
+
+ $("#ticker").innerHTML = [
+...tickerItems,
+...tickerItems
+ ].map((item) => `
+ <div class="ticker-item">
+ <i class="dot"></i>
+ <b>${item}</b>
+ <span>Apollo 13</span>
+ </div>
+ `).join("");
+
+ function updateOnline() {
+ const number = 1180 + Math.floor(Math.random() * 280);
+ $("#onlineCount").textContent = number.toLocaleString();
+ $("#onlineSide").textContent = number.toLocaleString();
+ }
+
+ setInterval(updateOnline, 7000);
+ setInterval(addActivity, 6500);
+
+ setInterval(() => {
+ $("#heroYield").textContent = (8 + Math.random()).toFixed(2);
+ }, 9000);
+
+ const canvas = $("#space");
+ const context = canvas.getContext("2d");
+ let stars = [];
+
+ function resizeCanvas() {
+ const density = Math.min(devicePixelRatio || 1, 2);
+
+ canvas.width = innerWidth * density;
+ canvas.height = innerHeight * density;
+ canvas.style.width = innerWidth + "px";
+ canvas.style.height = innerHeight + "px";
+
+ context.setTransform(
+ density,
+ 0,
+ 0,
+ density,
+ 0,
+ 0
+ );
+
+ stars = Array.from({
+ length: Math.min(180, Math.floor(innerWidth / 7))
+ }, () => ({
+ x: Math.random() * innerWidth,
+ y: Math.random() * innerHeight,
+ radius: Math.random() * 1.2 + 0.2,
+ speed: Math.random() * 0.12 + 0.02
+ }));
+ }
+
+ function drawSpace() {
+ context.clearRect(0, 0, innerWidth, innerHeight);
+
+ for (const star of stars) {
+ context.fillStyle =
+ `rgba(180,205,230,${0.15 + star.radius * 0.25})`;
+
+ context.beginPath();
+ context.arc(
+ star.x,
+ star.y,
+ star.radius,
+ 0,
+ Math.PI * 2
+ );
+ context.fill();
+
+ star.y -= star.speed;
+
+ if (star.y < 0) {
+ star.y = innerHeight;
+ }
+ }
+
+ requestAnimationFrame(drawSpace);
+ }
+
+ window.addEventListener("resize", resizeCanvas);
+ resizeCanvas();
+
+ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ drawSpace();
+ }
+
+ const previousVisit = store.get("apollo13_last_visit", null);
+
+ $("#lastVisit").textContent = previousVisit
+ ? "Welcome back · Last visit: " + previousVisit
+: "Secure session established · New explorer welcome";
+
+ store.set(
+ "apollo13_last_visit",
+ new Date().toLocaleString()
+ );
+
+ renderPlans();
+ calculate();
+ fillActivity();
+ updateOnline();
+ })();
+ </script>
 </body>
 </html>
