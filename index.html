@@ -1,549 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Familija Holliday - 3D Story</title>
- <script src="https://cdn.tailwindcss.com"></script>
- <style>
- body { margin: 0; overflow: hidden; background-color: #0f172a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
- #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
- #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
-.hud-panel {
- pointer-events: auto;
- background: rgba(15, 23, 42, 0.85);
- backdrop-filter: blur(10px);
- border: 1px solid rgba(255, 255, 255, 0.1);
- border-radius: 8px;
- padding: 1rem;
- color: white;
- box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
- }
-
-.character-card {
- pointer-events: auto;
- transition: all 0.3s ease;
- transform-style: preserve-3d;
- }
-
-.character-card:hover {
- transform: translateY(-5px) scale(1.02);
- border-color: #fbbf24;
- box-shadow: 0 10px 15px -3px rgba(251, 191, 36, 0.3);
- }
-
-.glow-text {
- text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
- }
-
- #start-overlay {
- position: absolute;
- top: 0; left: 0; width: 100%; height: 100%;
- background: rgba(0,0,0,0.9);
- display: flex;
- justify-content: center;
- align-items: center;
- z-index: 50;
- pointer-events: auto;
- }
-
-.btn-primary {
- background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
- border: none;
- padding: 12px 24px;
- color: white;
- font-weight: bold;
- border-radius: 6px;
- cursor: pointer;
- transition: transform 0.2s, box-shadow 0.2s;
- text-transform: uppercase;
- letter-spacing: 1px;
- }
-
-.btn-primary:hover {
- transform: scale(1.05);
- box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
- }
-
-.scene-title {
- font-size: 3rem;
- font-weight: 900;
- background: linear-gradient(to right, #fbbf24, #f59e0b);
- -webkit-background-clip: text;
- -webkit-text-fill-color: transparent;
- margin-bottom: 0.5rem;
- }
-
-.scene-subtitle {
- color: #94a3b8;
- font-size: 1.2rem;
- margin-bottom: 2rem;
- }
- 
- /* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #0f172a; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
- </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080706">
+<meta name="description" content="Holliday Family — službeni digitalni arhiv obitelji. YUnited Balkan RolePlay.">
+<title>Holliday Family — The Legacy of Los Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#070706;--panel:#100e0c;--panel2:#17120f;--gold:#c9a45c;--gold2:#f0d28a;--dim:#8b7348;--wine:#571c25;--red:#8b303b;--silver:#a8adb4;--text:#eee8dd;--muted:#a29a8c;--line:rgba(201,164,92,.19);--serif:"Cormorant Garamond",serif;--title:"Cinzel",serif;--sans:"Inter",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:var(--dim) #090807;scrollbar-width:thin}body{margin:0;background:var(--black);color:var(--text);font-family:var(--sans);overflow-x:hidden}body.locked{overflow:hidden}::selection{background:var(--gold);color:#080706}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}.noise{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}.cursor{position:fixed;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.055),transparent 68%);pointer-events:none;z-index:2;transform:translate(-50%,-50%)}
+#loader{position:fixed;inset:0;background:#070706;z-index:1000;display:grid;place-items:center;transition:opacity.8s,visibility.8s}#loader.done{opacity:0;visibility:hidden}.load-inner{text-align:center}.load-inner.crest{width:90px;animation:pulse 2s infinite}.load-line{width:180px;height:1px;background:#282117;margin:28px auto;overflow:hidden}.load-line:after{content:"";display:block;width:50%;height:100%;background:var(--gold);animation:load 1.5s infinite}.load-inner small{font-family:var(--title);font-size:9px;letter-spacing:5px;color:var(--gold)}
+.crest{color:var(--gold);filter:drop-shadow(0 0 18px rgba(201,164,92,.15))}.topbar{position:fixed;top:0;left:0;right:0;height:86px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid transparent;transition:.4s}.topbar.scrolled{height:70px;background:rgba(7,7,6,.9);backdrop-filter:blur(18px);border-color:var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand svg{width:40px;height:48px}.brand-text{font-family:var(--title);font-size:12px;letter-spacing:3px}.brand-text small{display:block;color:var(--gold);font-family:var(--sans);font-size:7px;letter-spacing:2px;margin-top:5px}.nav{display:flex;align-items:center;gap:27px}.nav a{font-size:9px;letter-spacing:2px;color:#b8b0a4;text-transform:uppercase;transition:.25s;position:relative}.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:1px;background:var(--gold);transition:.3s}.nav a:hover{color:var(--gold2)}.nav a:hover:after{right:0}.icon-btn{border:1px solid var(--line);background:rgba(15,13,11,.55);color:var(--gold);height:40px;width:40px;display:grid;place-items:center;transition:.3s}.icon-btn:hover{background:var(--gold);color:#090807}.sound{display:flex;gap:9px;width:auto;padding:0 13px}.sound-bars{display:flex;gap:2px;align-items:center;height:15px}.sound-bars i{width:2px;height:4px;background:currentColor}.playing.sound-bars i{animation:bars.8s infinite alternate}.playing.sound-bars i:nth-child(2){animation-delay:.2s}.playing.sound-bars i:nth-child(3){animation-delay:.4s}.menu-btn{display:none}.mobile-menu{display:none}
+.hero{height:100svh;min-height:680px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;isolation:isolate;overflow:hidden}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,3,.45),rgba(4,4,3,.15) 40%,#070706 98%),radial-gradient(circle at center,transparent 15%,rgba(0,0,0,.65));z-index:-1}#villa{position:absolute;inset:0;z-index:-2;width:100%;height:100%}.hero-content{margin-top:35px;padding:25px;position:relative;z-index:2}.hero-crest{width:100px;height:120px;margin:0 auto 24px;animation:float 5s ease-in-out infinite}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:6px;color:var(--gold);font-weight:500}.hero h1{font-family:var(--title);font-size:clamp(38px,6.8vw,100px);font-weight:500;letter-spacing:clamp(4px,1vw,15px);margin:18px 0 12px;line-height:1.08;text-shadow:0 10px 50px #000}.hero h1 span{display:block;color:var(--gold2)}.hero-sub{font-family:var(--serif);font-size:clamp(18px,2vw,27px);letter-spacing:5px;color:#d1c8b9}.server-name{margin-top:24px;font-size:8px;letter-spacing:4px;color:#827a6d}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:42px}.btn{border:1px solid var(--gold);background:var(--gold);color:#0a0907;padding:15px 24px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.3s}.btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-2px)}.btn.ghost{background:rgba(0,0,0,.25);color:var(--gold);border-color:rgba(201,164,92,.45)}.btn.ghost:hover{background:rgba(201,164,92,.1);border-color:var(--gold)}.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:7px;letter-spacing:3px;color:#777065}.scroll-cue:after{content:"";display:block;width:1px;height:35px;background:linear-gradient(var(--gold),transparent);margin:12px auto 0;animation:scroll 2s infinite}
+.manifesto{padding:110px 5vw;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(87,28,37,.12),transparent 65%)}.manifesto blockquote{font-family:var(--title);font-size:clamp(17px,2.5vw,32px);letter-spacing:clamp(3px,.7vw,9px);margin:0;color:var(--gold2)}.manifesto p{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--muted);margin:22px 0 0}.section{padding:110px 5vw;position:relative;max-width:1600px;margin:auto}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:48px}.section-index{font-family:var(--serif);color:var(--gold);font-size:14px;font-style:italic;margin-bottom:12px}.section h2{font-family:var(--title);font-size:clamp(25px,3.2vw,46px);font-weight:400;letter-spacing:4px;margin:0}.section-desc{font-family:var(--serif);font-size:18px;color:var(--muted);max-width:560px;line-height:1.6;margin:14px 0 0}.hairline{width:65px;height:1px;background:var(--gold);margin-top:22px}.search{border:1px solid var(--line);background:#0d0b09;color:var(--text);padding:13px 17px;width:240px;font-size:11px}.search::placeholder{color:#6f685d}.members{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.member{position:relative;min-height:420px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:pointer;text-align:left;padding:0;color:white;transition:.5s}.member img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.18) brightness(.64);transition:.7s}.member:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,5,4,.95) 88%)}.member:hover{border-color:var(--gold);transform:translateY(-7px)}.member:hover img{transform:scale(1.055);filter:grayscale(.35) sepia(.15) brightness(.75)}.member-info{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:24px 20px}.member-info small{font-size:7px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.member-info h3{font-family:var(--title);font-size:16px;letter-spacing:1px;margin:10px 0}.member-info span{font-family:var(--serif);font-size:15px;color:#aaa093}.member-no{position:absolute;top:15px;right:15px;z-index:2;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:13px}.empty{grid-column:1/-1;border:1px solid var(--line);padding:40px;text-align:center;color:var(--muted);font-family:var(--serif);font-size:20px}
+.circle-section{background:linear-gradient(180deg,#0b0908,#100c0b,#0b0908);max-width:none}.inner{max-width:1480px;margin:auto}.allies{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ally{border:1px solid var(--line);background:#100e0c;padding:0;text-align:left;color:var(--text);display:flex;align-items:center;gap:17px;overflow:hidden;transition:.3s}.ally:hover{border-color:var(--dim);background:#17120f;transform:translateX(4px)}.ally img{width:82px;height:105px;object-fit:cover;filter:grayscale(1) brightness(.7)}.ally h3{font-family:var(--title);font-size:12px;letter-spacing:1px;margin:0 0 8px}.ally p{font-size:8px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:0}.archive-card{margin-top:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:25px 30px;background:linear-gradient(90deg,rgba(87,28,37,.15),transparent);gap:20px}.archive-card h3{font-family:var(--title);font-size:14px;letter-spacing:2px;margin:0 0 8px}.archive-card p{font-family:var(--serif);color:var(--muted);font-size:17px;margin:0}.archive-card.btn{flex-shrink:0}
+.network-wrap{border:1px solid var(--line);background:radial-gradient(circle,#19130e,#090807 70%);position:relative;overflow:hidden}.network-toolbar{display:flex;gap:18px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line);font-size:8px;letter-spacing:1px;color:var(--muted)}.legend{display:flex;align-items:center;gap:7px}.legend i{width:20px;height:1px;background:var(--gold)}.legend.silver i{background:var(--silver)}.legend.red i{background:var(--red)}#network{display:block;width:100%;height:580px}.net-line{stroke-width:1;opacity:.6}.net-node{cursor:pointer}.net-node circle{fill:#14110e;stroke:var(--gold);stroke-width:1;transition:.3s}.net-node text{fill:#d8d0c3;font-family:var(--title);font-size:9px;letter-spacing:.5px;text-anchor:middle;pointer-events:none}.net-node:hover circle{fill:var(--gold);r:29}.net-node:hover text{fill:var(--gold2)}.net-node.core circle{fill:#392b17;stroke:var(--gold2);stroke-width:1.5}.net-node.rival circle{stroke:var(--red)}
+.story-layout{display:grid;grid-template-columns:320px 1fr;gap:30px}.story-list{border-top:1px solid var(--line)}.story-item{display:flex;width:100%;gap:18px;text-align:left;padding:20px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);transition:.3s}.story-item:hover,.story-item.active{background:rgba(201,164,92,.055);color:var(--text);padding-left:20px}.story-item time{font-family:var(--serif);font-size:13px;color:var(--gold);white-space:nowrap}.story-item span{font-family:var(--title);font-size:10px;letter-spacing:1px}.story-preview{border:1px solid var(--line);min-height:440px;position:relative;padding:55px;background:linear-gradient(120deg,rgba(87,28,37,.13),transparent),#0d0b09;overflow:hidden}.story-preview:before{content:"H";position:absolute;right:-10px;bottom:-140px;font-family:var(--serif);font-size:430px;color:rgba(201,164,92,.035)}.story-preview h3{font-family:var(--title);font-weight:400;font-size:28px;letter-spacing:2px;margin:20px 0}.story-preview p{font-family:var(--serif);font-size:20px;line-height:1.65;color:#b0a699;max-width:700px}.story-preview.btn{margin-top:20px}.rival{border:1px solid rgba(139,48,59,.35);margin-top:100px;padding:45px;background:linear-gradient(110deg,rgba(87,28,37,.18),transparent 65%)}.rival-top{display:flex;justify-content:space-between;gap:30px;align-items:start}.rival h3{font-family:var(--title);font-size:25px;font-weight:400;letter-spacing:3px;margin:12px 0}.rival p{font-family:var(--serif);font-size:19px;color:var(--muted);line-height:1.6;max-width:700px}.rival img{width:150px;height:180px;object-fit:cover;filter:grayscale(1) brightness(.55)}.event-form{display:grid;grid-template-columns:150px 1fr auto;gap:10px;margin-top:25px}.event-form input,.event-form textarea,.modal-form input,.modal-form textarea{background:#0b0908;border:1px solid var(--line);color:var(--text);padding:13px}.events{margin-top:20px}.event{display:flex;gap:20px;border-top:1px solid var(--line);padding:18px 0;align-items:start}.event time{font-family:var(--serif);color:var(--gold);min-width:100px}.event p{margin:0;color:#b7aea1;font-family:var(--serif);font-size:17px;flex:1}.event button{background:none;border:0;color:#796b5b;font-size:16px}.event button:hover{color:var(--red)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:240px;gap:12px}.gallery button{padding:0;border:1px solid var(--line);position:relative;overflow:hidden;background:#111}.gallery button:nth-child(1){grid-column:span 7;grid-row:span 2}.gallery button:nth-child(2){grid-column:span 5}.gallery button:nth-child(3){grid-column:span 5}.gallery button:nth-child(4),.gallery button:nth-child(5),.gallery button:nth-child(6){grid-column:span 4}.gallery img{width:100%;height:100%;object-fit:cover;filter:grayscale(.65) brightness(.65);transition:.6s}.gallery button:hover img{filter:grayscale(.1) brightness(.8);transform:scale(1.04)}.gallery span{position:absolute;bottom:18px;left:18px;font-size:8px;letter-spacing:2px;color:#e2d9ca;background:rgba(0,0,0,.55);padding:8px 10px}.tree{display:flex;justify-content:center;align-items:center;flex-direction:column;overflow:auto;padding:30px 0}.tree-row{display:flex;gap:15px;justify-content:center;position:relative}.tree-row+.tree-row{margin-top:65px}.tree-row+.tree-row:before{content:"";position:absolute;top:-35px;width:60%;height:1px;background:var(--line)}.tree-person{border:1px solid var(--line);background:#100e0c;color:var(--text);padding:18px 25px;min-width:150px;font-family:var(--title);font-size:10px;letter-spacing:1px;position:relative}.tree-person:hover{border-color:var(--gold);color:var(--gold2)}.tree-person:before{content:"";position:absolute;top:-36px;left:50%;height:35px;width:1px;background:var(--line)}.tree-row:first-child.tree-person:before{display:none}.map-box{height:450px;border:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(circle at 30% 40%,#1b1811,#090908)}.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,164,92,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.045) 1px,transparent 1px);background-size:40px 40px;transform:rotate(-8deg) scale(1.2)}.coast{position:absolute;inset:10%;border:1px solid rgba(201,164,92,.15);border-radius:45% 25% 50% 30%;transform:rotate(15deg)}.map-label{position:absolute;font-family:var(--title);font-size:20px;letter-spacing:5px;color:#5e513b}.map-label.ls{left:25%;top:60%}.map-label.sf{right:18%;top:20%}.map-pin{position:absolute;border:1px solid var(--gold);background:#17110b;color:var(--gold);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;transition:.3s}.map-pin:after{content:"";position:absolute;inset:-8px;border:1px solid rgba(201,164,92,.25);border-radius:50%;animation:pulse 2s infinite}.map-pin:hover{background:var(--gold);color:#090807}.pin1{left:37%;top:47%}.pin2{right:29%;top:36%}.map-caption{position:absolute;bottom:25px;left:25px;right:25px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:2px}
+.footer{border-top:1px solid var(--line);padding:65px 5vw 30px;text-align:center;background:#090807}.footer.crest{width:60px;margin:auto}.footer h3{font-family:var(--title);font-size:18px;letter-spacing:5px;margin:20px 0 8px}.footer p{font-family:var(--serif);color:var(--muted);font-size:17px}.server-ip{margin:28px auto;display:flex;max-width:390px;border:1px solid var(--line)}.server-ip span{padding:15px;flex:1;color:var(--gold);font-size:12px;letter-spacing:1px}.server-ip button{border:0;border-left:1px solid var(--line);background:#14110d;color:var(--gold);padding:0 18px;font-size:9px;letter-spacing:1px}.server-ip button:hover{background:var(--gold);color:#080706}.copyright{border-top:1px solid var(--line);margin-top:45px;padding-top:25px;font-size:8px;letter-spacing:2px;color:#5f584e}
+.modal{position:fixed;inset:0;z-index:300;background:rgba(3,3,2,.88);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;visibility:hidden;transition:.35s}.modal.open{opacity:1;visibility:visible}.modal-panel{width:min(900px,100%);max-height:90vh;overflow:auto;background:#100e0c;border:1px solid rgba(201,164,92,.3);position:relative;transform:translateY(20px) scale(.98);transition:.35s;box-shadow:0 30px 100px #000}.modal.open.modal-panel{transform:none}.modal-close{position:sticky;top:15px;margin-left:calc(100% - 52px);z-index:5;width:37px;height:37px;background:#17120e;border:1px solid var(--line);color:var(--gold);font-size:20px}.profile-modal{display:grid;grid-template-columns:42% 58%}.profile-modal>img{width:100%;height:100%;min-height:540px;object-fit:cover;filter:grayscale(.65) sepia(.15) brightness(.72)}.profile-copy{padding:20px 40px 45px}.profile-copy h2{font-family:var(--title);font-size:28px;letter-spacing:2px;font-weight:400;margin:15px 0}.profile-copy.role{font-size:8px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.profile-copy p,.article-body{font-family:var(--serif);font-size:19px;line-height:1.7;color:#b8afa1}.traits{display:flex;flex-wrap:wrap;gap:7px;margin:25px 0}.traits span{font-size:8px;letter-spacing:1px;border:1px solid var(--line);padding:8px 10px;color:var(--gold)}.relation-note{padding:17px;border-left:1px solid var(--gold);background:rgba(201,164,92,.04);font-family:var(--serif);color:#b7ac9b;line-height:1.5}.article{padding:10px 55px 55px}.article h2{font-family:var(--title);font-size:30px;font-weight:400;letter-spacing:2px}.article-meta{font-size:8px;color:var(--gold);letter-spacing:2px}.article-body{white-space:pre-line}.article-nav{display:flex;justify-content:space-between;margin-top:35px}.lightbox-img{max-height:75vh;width:100%;object-fit:contain}.lightbox-caption{padding:20px;text-align:center;font-family:var(--serif);font-size:18px;color:var(--muted)}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,30px);background:#17130e;border:1px solid var(--gold);color:var(--gold2);padding:14px 24px;font-size:10px;letter-spacing:1px;z-index:500;opacity:0;visibility:hidden;transition:.3s}.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.reveal{opacity:0;transform:translateY(25px);transition:opacity.8s,transform.8s}.reveal.visible{opacity:1;transform:none}
+@keyframes pulse{50%{opacity:.45;transform:scale(.97)}}@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes bars{to{height:15px}}@keyframes scroll{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+@media(max-width:1150px){.members{grid-template-columns:repeat(3,1fr)}.member{min-height:440px}.allies{grid-template-columns:repeat(2,1fr)}.nav{gap:17px}.nav a{font-size:8px}.story-layout{grid-template-columns:270px 1fr}}
+@media(max-width:800px){.topbar{height:70px}.nav{display:none}.menu-btn{display:grid}.sound{margin-left:auto;margin-right:10px}.mobile-menu{position:fixed;inset:0;background:rgba(7,7,6,.98);z-index:90;padding:120px 8vw;display:flex;flex-direction:column;gap:25px;opacity:0;visibility:hidden;transition:.3s}.mobile-menu.open{opacity:1;visibility:visible}.mobile-menu a{font-family:var(--title);font-size:20px;letter-spacing:2px;color:var(--gold)}.hero h1{letter-spacing:4px}.members{grid-template-columns:repeat(2,1fr)}.member{min-height:400px}.section{padding:80px 5vw}.section-head{display:block}.search{margin-top:25px;width:100%}.story-layout{grid-template-columns:1fr}.story-list{max-height:270px;overflow:auto}.story-preview{padding:35px;min-height:350px}.event-form{grid-template-columns:1fr}.gallery{grid-auto-rows:200px}.gallery button:nth-child(n){grid-column:span 6;grid-row:span 1}.gallery button:nth-child(1){grid-column:span 12;grid-row:span 2}.profile-modal{grid-template-columns:1fr}.profile-modal>img{height:340px;min-height:0}.profile-copy{padding:15px 28px 35px}.modal{padding:15px}.article{padding:5px 28px 35px}.tree{justify-content:flex-start}.tree-row{min-width:max-content}.rival{padding:28px}.map-box{height:380px}}
+@media(max-width:480px){.brand-text{font-size:10px;letter-spacing:2px}.brand-text small{font-size:6px}.hero-actions{flex-direction:column}.hero-actions.btn{width:100%}.members{grid-template-columns:1fr}.member{min-height:480px}.allies{grid-template-columns:1fr}.archive-card{display:block;padding:22px}.archive-card.btn{margin-top:20px}.rival-top img{display:none}.gallery button:nth-child(n){grid-column:span 12}.gallery button:nth-child(1){grid-row:span 1}#network{height:480px}.manifesto{padding:80px 5vw}.manifesto blockquote{line-height:1.8}.article-nav{gap:10px}.article-nav.btn{padding:12px}.map-caption{font-size:7px}.story-preview h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
- <!-- 3D Scene Container -->
- <div id="canvas-container"></div>
-
- <!-- UI Overlay -->
- <div id="ui-layer" class="flex flex-col justify-between p-6">
- <!-- Header -->
- <div class="flex justify-between items-start">
- <div class="hud-panel max-w-md">
- <h1 class="text-2xl font-bold text-amber-400 glow-text mb-2">Familija Holliday</h1>
- <p class="text-sm text-slate-300">Los Santos • 2026</p>
- <div class="mt-4 text-xs text-slate-400">
- <p>🎯 <span class="text-white">Cilj:</span> Očistiti ulicu od Franka Aleyida.</p>
- <p>🚗 <span class="text-white">Vozilo:</span> Mup (Police Cruiser) Lidera.</p>
- </div>
- </div>
-
- <!-- Controls -->
- <div class="hud-panel">
- <h3 class="text-sm font-bold text-slate-200 mb-2 uppercase tracking-wider">Nalaz</h3>
- <div id="status-display" class="text-amber-400 font-mono text-lg">PRIČA NIJE POČELA</div>
- </div>
- </div>
-
- <!-- Character Selection / Story Cards -->
- <div class="absolute top-1/2 left-4 transform -translate-y-1/2 flex flex-col gap-4 w-64">
- <div class="hud-panel character-card" onclick="updateScene('eric')">
- <div class="flex items-center gap-3 mb-2">
- <div class="w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center font-bold">E</div>
- <div>
- <h4 class="font-bold text-white">Eric Holliday</h4>
- <span class="text-xs text-slate-400">Brat</span>
- </div>
- </div>
- <p class="text-xs text-slate-300 leading-relaxed">"Papa kaže da Frank sada vlada cestom. Moramo tući."</p>
- </div>
-
- <div class="hud-panel character-card" onclick="updateScene('henry')">
- <div class="flex items-center gap-3 mb-2">
- <div class="w-10 h-10 rounded-full bg-amber-700 flex items-center justify-center font-bold">H</div>
- <div>
- <h4 class="font-bold text-white">Henry Holliday</h4>
- <span class="text-xs text-slate-400">Otac</span>
- </div>
- </div>
- <p class="text-xs text-slate-300 leading-relaxed">"Frank je slab. Ja sam stareši."</p>
- </div>
-
- <div class="hud-panel character-card" onclick="updateScene('dwyane')">
- <div class="flex items-center gap-3 mb-2">
- <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center font-bold">D</div>
- <div>
- <h4 class="font-bold text-white">Dwyane Holliday</h4>
- <span class="text-xs text-slate-400">Brat</span>
- </div>
- </div>
- <p class="text-xs text-slate-300 leading-relaxed">"Pogledaj taj mup. On je moj."</p>
- </div>
-
- <div class="hud-panel character-card" onclick="updateScene('merle')">
- <div class="flex items-center gap-3 mb-2">
- <div class="w-10 h-10 rounded-full bg-slate-600 flex items-center justify-center font-bold">M</div>
- <div>
- <h4 class="font-bold text-white">Merle Holliday</h4>
- <span class="text-xs text-slate-400">Brat</span>
- </div>
- </div>
- <p class="text-xs text-slate-300 leading-relaxed">"Kazalatko? Ne, ja znam put."</p>
- </div>
- 
- <div class="hud-panel character-card" onclick="updateScene('john')">
- <div class="flex items-center gap-3 mb-2">
- <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center font-bold">J</div>
- <div>
- <h4 class="font-bold text-white">John Holliday</h4>
- <span class="text-xs text-slate-400">Brat</span>
- </div>
- </div>
- <p class="text-xs text-slate-300 leading-relaxed">"Samo nemoj da te vidiš."</p>
- </div>
- </div>
-
- <!-- Main Story Text Area (Right Side) -->
- <div class="absolute top-1/2 right-4 transform -translate-y-1/2 w-96">
- <div class="hud-panel h-full flex flex-col">
- <h2 id="story-title" class="text-xl font-bold text-amber-400 mb-4 border-b border-slate-700 pb-2">Izbor lika</h2>
- <div id="story-content" class="flex-grow overflow-y-auto pr-2 text-slate-200 leading-relaxed text-sm">
- <p class="text-slate-400 italic">Klikni na karticu jednog od Hollidayjeva da vidiš priču.</p>
- </div>
- <div id="story-actions" class="mt-4 pt-4 border-t border-slate-700 hidden">
- <button id="action-btn" class="btn-primary w-full">Dalje</button>
- </div>
- </div>
- </div>
-
- <!-- Footer -->
- <div class="text-center text-slate-500 text-xs">
- Samp Roleplay • Familija Holliday • 2026
- </div>
- </div>
-
- <!-- Start Overlay -->
- <div id="start-overlay">
- <div class="text-center">
- <h1 class="scene-title mb-2">Familija Holliday</h1>
- <p class="scene-subtitle">3D Story Experience</p>
- <button id="start-btn" class="btn-primary">Započni Priču</button>
- </div>
- </div>
-
- <!-- Three.js Library -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
- <script>
- // --- 3D Scene Setup ---
- const container = document.getElementById('canvas-container');
- const scene = new THREE.Scene();
- scene.fog = new THREE.FogExp2(0x0f172a, 0.03); // Distance fog
-
- const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
- camera.position.set(0, 2, 8);
-
- const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
- renderer.setSize(window.innerWidth, window.innerHeight);
- renderer.setPixelRatio(window.devicePixelRatio);
- container.appendChild(renderer.domElement);
-
- // --- Lighting ---
- const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
- scene.add(ambientLight);
-
- const dirLight = new THREE.DirectionalLight(0xffaa33, 0.8); // Warm street light
- dirLight.position.set(5, 10, 5);
- scene.add(dirLight);
-
- const spotLight = new THREE.SpotLight(0x00aaff, 1); // Cool police blue light
- spotLight.position.set(-5, 8, -5);
- spotLight.angle = Math.PI / 6;
- spotLight.penumbra = 0.5;
- scene.add(spotLight);
-
- // --- Environment ---
- const groundGeo = new THREE.PlaneGeometry(100, 100);
- const groundMat = new THREE.MeshStandardMaterial({ 
- color: 0x1e293b, 
- roughness: 0.8,
- metalness: 0.2
- });
- const ground = new THREE.Mesh(groundGeo, groundMat);
- ground.rotation.x = -Math.PI / 2;
- ground.receiveShadow = true;
- scene.add(ground);
-
- // Grid helper for "City Map" feel
- const gridHelper = new THREE.GridHelper(100, 50, 0x334155, 0x0f172a);
- scene.add(gridHelper);
-
- // --- Objects (Mup & Frank) ---
- const carGroup = new THREE.Group();
- 
- // Mup Body
- const mupGeo = new THREE.BoxGeometry(2.2, 1, 4.5);
- const carMat = new THREE.MeshPhysicalMaterial({ 
- color: 0x1e3a8a, 
- metalness: 0.9, 
- roughness: 0.1, 
- clearcoat: 1.0,
- clearcoatRoughness: 0.1
- });
- const mupBody = new THREE.Mesh(mupGeo, carMat);
- mupBody.position.y = 0.8;
- mupBody.castShadow = true;
- carGroup.add(mupBody);
-
- // Mup Windows
- const windowGeo = new THREE.PlaneGeometry(2, 0.6);
- const windowMat = new THREE.MeshPhysicalMaterial({ 
- color: 0x0f172a, 
- metalness: 0.9, 
- roughness: 0.0,
- transparent: true,
- opacity: 0.8,
- side: THREE.DoubleSide
- });
- const frontWindow = new THREE.Mesh(windowGeo, windowMat);
- frontWindow.position.set(0, 1.1, 2.2);
- carGroup.add(frontWindow);
-
- const backWindow = new THREE.Mesh(windowGeo, windowMat);
- backWindow.position.set(0, 1.1, -2.2);
- backWindow.rotation.y = Math.PI;
- carGroup.add(backWindow);
-
- // Police Lights
- const lightBarGeo = new THREE.BoxGeometry(2.4, 0.2, 0.1);
- const redLightMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
- const blueLightMat = new THREE.MeshBasicMaterial({ color: 0x0000ff });
- const redLight = new THREE.Mesh(lightBarGeo, redLightMat);
- const blueLight = new THREE.Mesh(lightBarGeo, blueLightMat);
- redLight.position.set(0, 1.5, 2.26);
- blueLight.position.set(0, 1.5, -2.26);
- carGroup.add(redLight);
- carGroup.add(blueLight);
-
- // Spotlight attachment
- const spotLightGeo = new THREE.BoxGeometry(0.2, 0.2, 0.2);
- const spotLightMesh = new THREE.Mesh(spotLightGeo, new THREE.MeshBasicMaterial({color: 0xffffff}));
- spotLightMesh.position.set(0, 1.5, -2.2);
- carGroup.add(spotLightMesh);
- const spotLightTarget = new THREE.Object3D();
- spotLightTarget.position.set(0, 0, -10);
- carGroup.add(spotLightTarget);
- const carSpot = new THREE.SpotLight(0xffffff, 2);
- carSpot.angle = 0.5;
- carSpot.penumbra = 0.3;
- carSpot.distance = 20;
- carSpot.target = spotLightTarget;
- carGroup.add(carSpot);
-
- // Frank Aleyid (Abstract representation)
- const frankGroup = new THREE.Group();
- const frankHead = new THREE.Mesh(
- new THREE.SphereGeometry(0.4, 16, 16),
- new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.5 })
- );
- frankHead.position.y = 1.8;
- frankGroup.add(frankHead);
- 
- const frankBody = new THREE.Mesh(
- new THREE.CylinderGeometry(0.3, 0.3, 1.2, 16),
- new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.7 })
- );
- frankBody.position.y = 0.8;
- frankGroup.add(frankBody);
-
- frankGroup.position.set(3, 0, 3);
- frankGroup.rotation.y = -Math.PI / 4;
- scene.add(frankGroup);
- scene.add(carGroup);
-
- // --- Story Data ---
- const stories = {
- eric: {
- title: "Eric Holliday",
- text: `
- <p class="mb-3">Jack pot stoji ispred tebe. Frank Aleyid se odmara u svom mupu na kapiji ulice. Njegov reflektor svrce u prazan asfalt, a on čita novine.</p>
- <p class="mb-3">„Papa kaže da je Frank sada šef policije“, šapuće Eric dok se spušta u sjeni banke. „Ali ako ga sada napadnemo, on će nas sviđati.“</p>
- <p class="mb-3">Eric dodiruje svoj pištolj. <em>Klik-klak</em>. On želi da iskoristi mup. Želi da vozi njemu.</p>
- <p class="text-amber-400 font-bold">Mogućnost:</p>
- <ul class="list-disc list-inside mb-3 text-slate-300">
- <li>Pokupiti predmet sa zemlje (štap za šetnju).</li>
- <li>Pokupiti predmet sa vrata (štit).</li>
- <li>Pokupiti predmet sa zemlje (kamen).</li>
- </ul>
- <p class="text-slate-400 italic">Frank se pomerio. Možeš li ga primorati da izađe?</p>
- `,
- onAction: () => {
- alert("Eric baca kamen prema mupu. Frank skida naočare.");
- updateScene('henry');
- }
- },
- henry: {
- title: "Henry Holliday",
- text: `
- <p class="mb-3">Henry Holliday gleda na mup kao na svog naslednika. Frank Aleyid sjedi za volanom, a ispod ruke mu drži štand sa oznakom LVPD.</p>
- <p class="mb-3">„Frank je slab“, mrmlja Henry. „On je samo čuvar. Ja sam stareši.“</p>
- <p class="mb-3">Henry izvlači ključeve iz džepa. Njegovi ključevi su zlatni i ogromni. On želi da vidi Frankovo lice kada im on uzima mup.</p>
- <p class="text-amber-400 font-bold">Mogućnost:</p>
- <ul class="list-disc list-inside mb-3 text-slate-300">
- <li>Kucati na staklo mupa (Vruće).</li>
- <li>Kucati na staklo mupa (Hladno).</li>
- <li>Dozvati pomoć.</li>
- </ul>
- <p class="text-slate-400 italic">Frank je napustio mup. Možeš li ga zadržati?</p>
- `,
- onAction: () => {
- updateScene('dwyane');
- }
- },
- dwyane: {
- title: "Dwyane Holliday",
- text: `
- <p class="mb-3">Dwyane gleda na mup kao na svog naslednika. Frank Aleyid sjedi za volanom, a ispod ruke mu drži štand sa oznakom LVPD.</p>
- <p class="mb-3">„Frank je slab“, mrmlja Dwyane. „On je samo čuvar. Ja sam stareši.“</p>
- <p class="mb-3">Dwyane izvlači ključeve iz džepa. Njegovi ključevi su zlatni i ogromni. On želi da vidi Frankovo lice kada im on uzima mup.</p>
- <p class="text-amber-400 font-bold">Mogućnost:</p>
- <ul class="list-disc list-inside mb-3 text-slate-300">
- <li>Otvoriti vrata mupa.</li>
- <li>Ubaciti se unutra.</li>
- <li>Prignuti se i otići.</li>
- </ul>
- <p class="text-slate-400 italic">Frank se nalazi unutar mupa. Možeš li ga izbaciti?</p>
- `,
- onAction: () => {
- animateCar();
- updateScene('merle');
- }
- },
- merle: {
- title: "Merle Holliday",
- text: `
- <p class="mb-3">Merle gleda na mup kao na svoju srebrenu čašu. Frank Aleyid je sada u unutrašnjosti mupa, ali Merle zna da Frank ne zna pravi put.</p>
- <p class="mb-3">„Kazalatko? Ne, ja znam put“, kaže Merle. „Frank je slep.“</p>
- <p class="mb-3">Merle se baca na mup sa strane. On želi da sruši mup sa svojim telom.</p>
- <p class="text-amber-400 font-bold">Mogućnost:</p>
- <ul class="list-disc list-inside mb-3 text-slate-300">
- <li>Ubrzati ka staklu.</li>
- <li>Skok na staklo.</li>
- <li>Izbaciti se iz mupa.</li>
- </ul>
- <p class="text-slate-400 italic">Merle se baca na mup. Možeš li ga sprečiti?</p>
- `,
- onAction: () => {
- alert("Merle udara u staklo. Frakture!");
- updateScene('john');
- }
- },
- john: {
- title: "John Holliday",
- text: `
- <p class="mb-3">John Holliday je ćutanje. On ne sme da se pokrene. On mora da se sakrije.</p>
- <p class="mb-3">Frank Aleyid je izašao iz mupa i gleda ka Johnu. Frank drži pištolj. John želi da se sakrije u mupu.</p>
- <p class="mb-3">„Samo nemoj da te vidiš“, kaže John. „Mup je sigurna zona.“</p>
- <p class="text-amber-400 font-bold">Mogućnost:</p>
- <ul class="list-disc list-inside mb-3 text-slate-300">
- <li>Sakriti se iza mupa.</li>
- <li>Sakriti se ispod mupa.</li>
- <li>Sakriti se u mupu.</li>
- </ul>
- <p class="text-slate-400 italic">Frank gleda u tvoju stranu. Koji potez?</p>
- `,
- onAction: () => {
- alert("John uspeva da se sakrije u mupu. Frank prolazi pored.");
- endGame();
- }
- }
- };
-
- // --- Interaction Logic ---
- let currentScene = null;
-
- function updateScene(key) {
- currentScene = key;
- const data = stories[key];
- 
- // Update UI
- document.getElementById('story-title').innerText = data.title;
- document.getElementById('story-content').innerHTML = data.text;
- 
- const statusEl = document.getElementById('status-display');
- statusEl.innerText = `PRIČA: ${data.title.toUpperCase()}`;
- statusEl.className = "text-amber-400 font-mono text-lg";
-
- const actionBtn = document.getElementById('action-btn');
- const actionsDiv = document.getElementById('story-actions');
- 
- actionsDiv.classList.remove('hidden');
- actionBtn.innerText = "Vidi Dalje";
- actionBtn.onclick = data.onAction;
-
- // Camera Transition
- const targetPos = getCameraPosition(key);
- // Simple tween logic could go here, but we'll do a simple lerp in render loop
- targetCameraPos = targetPos;
- }
-
- function getCameraPosition(key) {
- switch(key) {
- case 'eric': return { x: 0, y: 2, z: 6 };
- case 'henry': return { x: 2, y: 3, z: 2 };
- case 'dwyane': return { x: -3, y: 3, z: 2 };
- case 'merle': return { x: -1, y: 4, z: 0 };
- case 'john': return { x: 2, y: 1, z: -1 };
- default: return { x: 0, y: 2, z: 6 };
- }
- }
-
- let targetCameraPos = { x: 0, y: 2, z: 6 };
-
- // --- Animation Loop ---
- const clock = new THREE.Clock();
-
- function animate() {
- requestAnimationFrame(animate);
-
- const time = clock.getElapsedTime();
-
- // Animate Cars
- carGroup.position.x = Math.sin(time * 0.5) * 2;
- carGroup.position.z = Math.cos(time * 0.5) * 2;
- carGroup.rotation.y += 0.005;
-
- // Animate Frank
- frankGroup.rotation.y = Math.sin(time * 0.2) * 0.2;
-
- // Animate Lights
- redLight.visible = Math.floor(time * 5) % 2 === 0;
- blueLight.visible = Math.floor(time * 5 + 1) % 2 === 0;
-
- // Camera Smooth Follow
- camera.position.x += (targetCameraPos.x - camera.position.x) * 0.05;
- camera.position.y += (targetCameraPos.y - camera.position.y) * 0.05;
- camera.position.z += (targetCameraPos.z - camera.position.z) * 0.05;
- camera.lookAt(0, 1, 0);
-
- renderer.render(scene, camera);
- }
-
- function animateCar() {
- // Quick spin effect
- const startRot = carGroup.rotation.y;
- const endRot = startRot + Math.PI * 4;
- const duration = 2000;
- const startTime = Date.now();
-
- function spin() {
- const now = Date.now();
- const progress = Math.min((now - startTime) / duration, 1);
- carGroup.rotation.y = startRot + (endRot - startRot) * progress;
- 
- if (progress < 1) {
- requestAnimationFrame(spin);
- } else {
- carGroup.rotation.y = startRot;
- targetCameraPos = { x: -3, y: 3, z: 2 };
- }
- }
- spin();
- }
-
- function endGame() {
- document.getElementById('story-content').innerHTML = `
- <p class="text-green-400 font-bold mb-3">POBEDA!</p>
- <p class="mb-3">Familija Holliday je povratila ulicu. Frank Aleyid je zaboravio na svoj mup.</p>
- <p class="text-slate-400 italic">Klikni na 'Započni Priču' da ponoviš.</p>
- `;
- document.getElementById('story-actions').classList.add('hidden');
- document.getElementById('status-display').innerText = "KRAJ PRIČE";
- document.getElementById('status-display').className = "text-green-400 font-mono text-lg";
- 
- // Reset camera
- targetCameraPos = { x: 0, y: 5, z: 10 };
- }
-
- // --- Event Listeners ---
- document.getElementById('start-btn').addEventListener('click', () => {
- document.getElementById('start-overlay').style.display = 'none';
- animate();
- });
-
- window.addEventListener('resize', () => {
- camera.aspect = window.innerWidth / window.innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(window.innerWidth, window.innerHeight);
- });
-
- </script>
+<div id="loader"><div class="load-inner"><svg class="crest" viewBox="0 0 100 120"><use href="#crestSymbol"/></svg><div class="load-line"></div><small>OPENING THE ARCHIVE</small></div></div>
+<div class="noise"></div><div class="cursor"></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="crestSymbol" viewBox="0 0 100 120"><path d="M50 4 88 18v37c0 28-16 48-38 61C28 103 12 83 12 55V18Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M50 11 81 22v32c0 23-12 40-31 53-19-13-31-30-31-53V22Z" fill="none" stroke="currentColor" opacity=".45"/><path d="m34 28 7-12 9 9 9-9 7 12-4 7H38Z" fill="currentColor"/><path d="M39 68c-8-3-9-13-3-18 4-4 9-3 12 0 1-7 8-10 13-6 4 3 4 8 2 12 7 4 5 14-1 17-4 2-7 0-9-2-1 8-8 11-14 7-4-3-4-7 0-10Z" fill="currentColor"/><path d="M42 82h16M38 88h24" stroke="currentColor"/></symbol></defs></svg>
+<header class="topbar" id="topbar">
+<a class="brand" href="#home" aria-label="Holliday Family početna"><svg class="crest" viewBox="0 0 100 120"><use href="#crestSymbol"/></svg><span class="brand-text">HOLLIDAY<small>FAMILY ARCHIVE</small></span></a>
+<nav class="nav" aria-label="Glavna navigacija"><a href="#family">Obitelj</a><a href="#circle">Inner Circle</a><a href="#network-section">Veze</a><a href="#legacy">Kronika</a><a href="#gallery">Galerija</a><a href="#territory">Teritorij</a></nav>
+<button class="icon-btn sound" id="soundBtn" aria-label="Uključi glazbu" aria-pressed="false"><span class="sound-bars"><i></i><i></i><i></i></span><span style="font-size:7px;letter-spacing:1px">ZVUK</span></button>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Otvori navigaciju">☰</button>
+</header>
+<nav class="mobile-menu" id="mobileMenu"><a href="#family">Obitelj</a><a href="#circle">Inner Circle</a><a href="#network-section">Veze</a><a href="#legacy">Kronika</a><a href="#gallery">Galerija</a><a href="#territory">Teritorij</a></nav>
+<main>
+<section class="hero" id="home"><canvas id="villa"></canvas><div class="hero-content"><svg class="crest hero-crest" viewBox="0 0 100 120"><use href="#crestSymbol"/></svg><div class="eyebrow">The official family archive</div><h1>HOLLIDAY <span>FAMILY</span></h1><div class="hero-sub">THE LEGACY OF LOS SANTOS</div><div class="server-name">YUNITED BALKAN ROLEPLAY</div><div class="hero-actions"><a class="btn" href="#family">Uđi u arhivu</a><button class="btn ghost" data-story="0">Naša povijest</button></div></div><div class="scroll-cue">ISTRAŽI</div></section>
+<section class="manifesto reveal"><blockquote>BLOOD. LOYALTY. POWER. LEGACY.</blockquote><p>Jedna obitelj. Jedna krv. Jedna dominacija.</p></section>
+<section class="section" id="family"><div class="section-head reveal"><div><div class="section-index">I. The Bloodline</div><h2>GLAVNI ČLANOVI</h2><div class="hairline"></div><p class="section-desc">Imena iza odluka. Ljudi iza nasljeđa. Svaki član nosi dio odgovornosti za sve što Holliday predstavlja.</p></div><input class="search" id="memberSearch" type="search" placeholder="Pretraži članove..." aria-label="Pretraži članove"></div><div class="members" id="members"></div></section>
+<section class="section circle-section" id="circle"><div class="inner"><div class="section-head reveal"><div><div class="section-index">II. Beyond The Name</div><h2>THE INNER CIRCLE</h2><div class="hairline"></div><p class="section-desc">Saveznici i povjerenje. Utjecaj se ne mjeri samo imenom, nego i odnosima koji opstaju kada interesi postanu komplicirani.</p></div></div><div class="allies" id="allies"></div><div class="archive-card reveal"><div><h3>AMRA SANTISKY — ARHIVA PROŠLIH VREMENA</h3><p>Povijesni zapis o ženi čija se životna priča čuva kao dostojanstven dio starog društvenog kruga.</p></div><button class="btn ghost" data-person="amra">Otvori zapis</button></div></div></section>
+<section class="section" id="network-section"><div class="section-head reveal"><div><div class="section-index">III. Connections</div><h2>MREŽA ODNOSA</h2><div class="hairline"></div><p class="section-desc">Interaktivni prikaz krvi, lojalnosti, poslovnih veza i suprotnih interesa. Odaberite osobu za njezin dosje.</p></div></div><div class="network-wrap reveal"><div class="network-toolbar"><span class="legend"><i></i> OBITELJ / POSAO</span><span class="legend silver"><i></i> PRIJATELJSTVO</span><span class="legend red"><i></i> RIVALSTVO</span></div><svg id="network" role="img" aria-label="Interaktivna mreža odnosa obitelji Holliday"></svg></div></section>
+<section class="section" id="legacy" style="max-width:none;background:#0b0908"><div class="inner" style="max-width:1480px;margin:auto"><div class="section-head reveal"><div><div class="section-index">IV. Written In Time</div><h2>IC KRONIKA</h2><div class="hairline"></div><p class="section-desc">Povijest dinastije čuva se kroz zabilježena razdoblja. Ova arhiva ne predstavlja nepoznate događaje kao potvrđene server činjenice.</p></div></div><div class="story-layout"><div class="story-list" id="storyList"></div><article class="story-preview" id="storyPreview"></article></div>
+<div class="rival reveal"><div class="rival-top"><div><div class="eyebrow" style="color:var(--red)">Special dossier</div><h3>FRANK ALEYID</h3><div class="eyebrow">THE MAN ON THE OTHER SIDE</div><p>Frank Aleyid, lider MUP-a, ne gleda blagonaklono na Hollidaye. Njihov odnos predstavlja prostor suprotnih interesa, nesuglasica i mogućih sukoba. Konkretni događaji upisuju se isključivo kao IC zabilješke.</p><button class="btn ghost" data-person="frank">Otvori dosje</button></div><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Frank Aleyid dosje"></div><form class="event-form" id="eventForm"><input type="date" id="eventDate" required aria-label="Datum događaja"><input id="eventText" maxlength="300" required placeholder="Dodaj potvrđeni IC događaj..." aria-label="Opis IC događaja"><button class="btn ghost" type="submit">Dodaj zapis</button></form><div class="events" id="events"></div></div>
+</div></section>
+<section class="section" id="gallery"><div class="section-head reveal"><div><div class="section-index">V. Visual Records</div><h2>OBITELJSKA GALERIJA</h2><div class="hairline"></div><p class="section-desc">Vila, garaža i ambijenti koji pripadaju vizuelnom identitetu obitelji Holliday.</p></div></div><div class="gallery" id="galleryGrid"></div></section>
+<section class="section" id="lineage" style="padding-top:20px"><div class="section-head reveal"><div><div class="section-index">VI. Bloodline</div><h2>OBITELJSKO STABLO</h2><div class="hairline"></div></div></div><div class="tree reveal"><div class="tree-row"><button class="tree-person" data-person="john">JOHN HOLLIDAY</button></div><div class="tree-row"><button class="tree-person" data-person="henry">HENRY HOLLIDAY</button><button class="tree-person" data-person="eric">ERIC HOLLIDAY</button><button class="tree-person" data-person="dwyane">DWYANE HOLLIDAY</button><button class="tree-person" data-person="merle">MERLE HOLLIDAY</button></div></div></section>
+<section class="section" id="territory"><div class="section-head reveal"><div><div class="section-index">VII. Sphere Of Influence</div><h2>LOS SANTOS / SAN FIERRO</h2><div class="hairline"></div><p class="section-desc">Arhivski pregled gradova povezanih s obiteljskim društvenim i poslovnim krugom. Odaberite oznaku za dostupne podatke.</p></div></div><div class="map-box reveal"><div class="map-grid"></div><div class="coast"></div><span class="map-label ls">LOS SANTOS</span><span class="map-label sf">SAN FIERRO</span><button class="map-pin pin1" data-location="ls" aria-label="Los Santos zapis">H</button><button class="map-pin pin2" data-location="sf" aria-label="San Fierro zapis">E</button><div class="map-caption"><span>YUNITED BALKAN ROLEPLAY</span><span>RESTRICTED FAMILY ARCHIVE</span></div></div></section>
+</main>
+<footer class="footer"><svg class="crest" viewBox="0 0 100 120"><use href="#crestSymbol"/></svg><h3>HOLLIDAY FAMILY</h3><p>MORE THAN A NAME. IT'S A LEGACY.</p><div class="server-ip"><span>82.22.145.93:7777</span><button id="copyIp">KOPIRAJ IP</button></div><div class="copyright">© 2026 HOLLIDAY FAMILY · YUNITED BALKAN ROLEPLAY</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Arhivski prikaz"><div class="modal-panel" id="modalPanel"><button class="modal-close" id="modalClose" aria-label="Zatvori">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+"use strict";
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const img=(id,w=700)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+const people={
+john:{name:"John Holliday",role:"Glava obitelji · Najviši autoritet",image:img("photo-1560250097-0b93528c311a"),traits:["Strateg","Autoritet","Odlučan"],bio:"John Holliday stoji na čelu obitelji i predstavlja njezin najviši autoritet. Njegova riječ nosi težinu konačne odluke, a njegova uloga nadilazi formalno vođenje: on je čvar jedinstva, pravca i nasljeđa Hollidaya.",history:"Johnova pozicija temelji se na odgovornosti prema obitelji i njezinom ugledu. U društvenom i poslovnom okruženju predstavlja osobu čije se odluke pažljivo prate. Njegov odnos prema članovima obitelji određen je lojalnošću, povjerenjem i zahtjevom da obiteljsko ime uvijek ostane iznad pojedinca.",relation:"Obitelj · Glava dinastije"},
+henry:{name:"Henry Holliday",role:"Brat glave obitelji · Krug najvećeg povjerenja",image:img("photo-1506794778202-cad84cf45f1d"),traits:["Lojalan","Promišljen","Pouzdan"],bio:"Henry Holliday je Johnov brat i jedan od najvažnijih ljudi obitelji. Njegova bliskost s glavom obitelji nije samo krvna veza, nego odnos izgrađen na povjerenju i razumijevanju obiteljskih interesa.",history:"Henry pripada najužem krugu osoba na koje se John oslanja. Njegov značaj ogleda se u diskreciji, dostupnosti i spremnosti da štiti ono što obitelj smatra važnim.",relation:"Obitelj · Najviše povjerenje"},
+eric:{name:"Eric Holliday",role:"Obiteljski operativac",image:img("photo-1507003211169-0a1dd7228f2d"),traits:["Diskretan","Operativan","Fokusiran"],bio:"Eric Holliday zadužen je za osjetljive i diskretne obiteljske poslove. Djeluje zajedno s Dwyaneom, a njihova suradnja temelji se na jasnoj podjeli povjerenja i odgovornosti.",history:"Ericova snaga nije u javnoj istaknutosti, nego u sposobnosti da zadatke obavi bez nepotrebne pažnje. Unutar obitelji predstavlja pouzdanog operativca za poslove koji zahtijevaju taktičnost.",relation:"Obitelj · Operativna suradnja s Dwyaneom"},
+dwyane:{name:"Dwyane Holliday",role:"Ericov partner i bliski suradnik",image:img("photo-1500648767791-00dcc994a43e"),traits:["Suradnik","Lojalan","Riješen"],bio:"Dwyane Holliday je Ericov partner i bliski suradnik u obiteljskim poslovima. Njegova uloga vezana je uz izvršavanje zadataka i održavanje stabilnosti operativnog dijela obitelji.",history:"Partnerstvo s Ericom čini Dwyanea važnim dijelom diskretnog obiteljskog mehanizma. Povjerenje koje uživa proizlazi iz lojalnosti i zajedničkog rada.",relation:"Obitelj · Operativna suradnja s Ericom"},
+merle:{name:"Merle Holliday",role:"Desna ruka · Koordinacija i disciplina",image:img("photo-1519085360753-af0119f7cbe7"),traits:["Organizator","Koordinator","Discipliniran"],bio:"Merle Holliday je desna ruka glavnih članova obitelji. Zadužen je za koordinaciju, organizaciju i održavanje obiteljske discipline.",history:"Merleova uloga povezuje odluke najužeg vodstva s ostatkom obitelji. Njegov značaj leži u sposobnosti da očuva red, jasnoću i dosljednost u svakodnevnom djelovanju.",relation:"Obitelj · Desna ruka vodstva"},
+elias:{name:"Elias Bennet",role:"Utjecajna osoba San Fierra i šire",image:img("photo-1568602471122-7832951cc4c5"),traits:["Utjecajan","Cijenjen","Povezan"],bio:"Elias Bennet jedan je od najutjecajnijih ljudi San Fierra i šire. Holliday Family održava blisku suradnju s Eliasom.",history:"Njegov utjecaj, poznanstva i ugled čine ga važnom osobom u širem krugu obiteljskih veza. Odnos je zabilježen kroz suradnju i međusobno uvažavanje.",relation:"Bliska suradnja · Širi obiteljski krug"},
+belmin:{name:"Belmin Karic",role:"Pouzdan suradnik obitelji",image:img("photo-1566492031773-4f4e44671857"),traits:["Pouzdan","Suradnik","Dosljedan"],bio:"Belmin Karic je pouzdan suradnik obitelji Holliday.",history:"Suradnja se temelji na međusobnom povjerenju, zajedničkim interesima i dugoročnim odnosima. Takav odnos čini ga stabilnim dijelom obiteljskog poslovnog kruga.",relation:"Poslovna veza · Međusobno povjerenje"},
+leonid:{name:"Leonid Lebedev",role:"Dobar prijatelj obitelji",image:img("photo-1531384441138-2736e62e0919"),traits:["Prijatelj","Poštovan","Lojalan"],bio:"Leonid Lebedev je dobar prijatelj obitelji Holliday.",history:"Osoba je koja uživa poštovanje i povjerenje članova obitelji. Njegovo mjesto u obiteljskom društvenom krugu proizlazi iz prijateljskog odnosa, a ne formalnih obaveza.",relation:"Prijateljstvo · Društveni krug"},
+dexter:{name:"Dexter Cavanni",role:"Blizak i dobar prijatelj",image:img("photo-1552374196-c4e7ffc6e126"),traits:["Blizak","Dugogodišnji prijatelj","Poštovan"],bio:"Dexter Cavanni je blizak i dobar prijatelj obitelji Holliday.",history:"Njegov odnos s Hollidayima temelji se na dugogodišnjem poznanstvu, lojalnosti i međusobnom poštovanju.",relation:"Prijateljstvo · Dugogodišnje poznanstvo"},
+amra:{name:"Amra Santisky",role:"Arhiva prošlih vremena",image:img("photo-1534528741775-53994a69daeb"),traits:["Povijesni zapis","Prošlost","Dostojanstvo"],bio:"Amra Santisky je osoba iz prošlosti obiteljskog društvenog kruga. U mladosti je radila kao prostitutka, a njezin životni put predstavlja jedan od neobičnih dijelova tog vremena.",history:"Arhiva njezinu priču čuva bez vulgariziranja i sudjenja. Njezina prošlost ne svodi se na jedno razdoblje života, nego se pamti kao svedočanstvo društvenih okolnosti i ljudi koji su se u njima susretali. Daljnje pojedinosti nisu zabilježene i ne izmišljaju se.",relation:"Povijesno poznanstvo · Poseban arhivski zapis"},
+frank:{name:"Frank Aleyid",role:"Lider MUP-a · Rivalstvo",image:img("photo-1556157382-97eda2d62296"),traits:["MUP","Suprotan interes","Nesuglasice"],bio:"Frank Aleyid je lider MUP-a i osoba koja ne gleda blagonaklono na Hollidaye.",history:"Odnos Franka i obitelji predstavljen je kroz rivalstvo, nesuglasice i moguće sukobe interesa. Arhiva ne navodi nepotvrđene događaje kao stvarne server činjenice. Posjetitelji s pristupom ovom prikazu mogu dodavati vlastite potvrđene IC zabilješke.",relation:"Rivalstvo · Suprotni interesi"}
+};
+const familyIds=["john","henry","eric","dwyane","merle"], allyIds=["elias","belmin","leonid","dexter"];
+const stories=[
+{date:"POČECI",title:"Početak dinastije Holliday",text:"Prije bogatstva, utjecaja i poznatog imena postojala je ideja obitelji čija snaga počiva na krvi i lojalnosti. Početak dinastije pripada najranijem sloju arhive.",body:"Najranije razdoblje obitelji Holliday predstavlja temelj svega što će kasnije postati njezino nasljeđe. U ovom zapisu ne navode se nepotvrđena mjesta, datumi ni događaji.\n\nOno što ostaje trajno jest filozofija: obitelj se ne gradi samo imenom, nego odgovornošću ljudi koji ga nose. BLOOD. LOYALTY. POWER. LEGACY."},
+{date:"NOVO DOBA",title:"Dolazak u Los Santos",text:"Los Santos postaje središte novog poglavlja i prostor u kojem obiteljsko ime dobiva društvenu težinu.",body:"Dolazak u Los Santos označava prijelaz u novo razdoblje obiteljske povijesti. Grad postaje pozornica na kojoj se Hollidayi predstavljaju širem društvenom krugu.\n\nDetalji samog dolaska nisu arhivirani kao potvrđene server činjenice, stoga ih ovaj zapis ne nadograđuje izmišljenim sadržajem."},
+{date:"USPON",title:"Uspon obiteljskog bogatstva",text:"Bogatstvo obitelji postaje prepoznatljivi dio njezina identiteta i sredstvo jačanja neovisnosti.",body:"Holliday Family predstavlja jednu od najbogatijih obitelji na YUnited Balkan RolePlay serveru. Taj status dio je njezina sadašnjeg identiteta.\n\nArhiva bilježi uspon kao razdoblje, dok pojedinačne poslovne transakcije i događaji ostaju otvoreni za buduće potvrđene IC zapise."},
+{date:"UTJECAJ",title:"Širenje društvenog utjecaja",text:"S imenom i bogatstvom raste krug ljudi koji Hollidaye doživljavaju kao važan društveni faktor.",text2:"",body:"Utjecaj obitelji ne odnosi se isključivo na njezine članove. On se ogleda u odnosima, poznanstvima i sposobnosti da obiteljsko ime bude prepoznato.\n\nOvo razdoblje čini osnovu kasnijih savezništava, prijateljstava i suprotnih interesa."},
+{date:"SAVEZI",title:"Upoznavanje važnih saveznika",text:"Obiteljski krug širi se na osobe čije poznanstvo i ugled postaju dio šire mreže povjerenja.",body:"Društveni položaj obitelji Holliday ne može se odvojiti od ljudi s kojima održava odnose. Inner Circle predstavlja taj dio arhive.\n\nSuradnja i prijateljstva prikazana su prema dostupnim podacima, bez pridavanja nepostojećih organizacijskih pozicija."},
+{date:"SURADNJA",title:"Elias Bennet",text:"Bliska suradnja s jednim od najutjecajnijih ljudi San Fierra i šire.",body:"Holliday Family održava blisku suradnju s Eliasom Bennetom. Njegov utjecaj, poznanstva i ugled čine ga važnom osobom u širem krugu obiteljskih veza.\n\nOva suradnja zabilježena je kao trajni odnos; arhiva ne navodi nepotvrđene pojedinačne sastanke ili događaje."},
+{date:"POVJERENJE",title:"Belmin Karic",text:"Odnos utemeljen na zajedničkim interesima i dugoročnoj suradnji.",body:"Belmin Karic je pouzdan suradnik obitelji Holliday. Suradnja se temelji na međusobnom povjerenju, zajedničkim interesima i dugoročnim odnosima.\n\nU mreži odnosa njegova pozicija označena je zlatnom poslovnom vezom."},
+{date:"PRIJATELJI",title:"Leonid Lebedev i Dexter Cavanni",text:"Prijateljstva izgrađena na poštovanju, lojalnosti i dugogodišnjem poznanstvu.",body:"Leonid Lebedev uživa poštovanje i povjerenje članova obitelji te zauzima mjesto važnog prijatelja u njezinu društvenom krugu.\n\nDexter Cavanni je blizak i dobar prijatelj obitelji. Njihov odnos temelji se na dugogodišnjem poznanstvu, lojalnosti i međusobnom poštovanju."},
+{date:"ARHIVA",title:"Amra Santisky",text:"Dostojanstven zapis o ženi iz prošlosti obiteljskog društvenog kruga.",body:"Amra Santisky pripada prošlim vremenima obiteljskog društvenog kruga. U mladosti je bila mlada prostitutka, a njezin životni put čuva se kao jedna od neobičnih priča tog razdoblja.\n\nNjezin zapis ne sadrži eksplicitne detalje niti sudove. Arhiva joj pristupa dostojanstveno i ne izmišlja daljnje činjenice."},
+{date:"DRUGA STRANA",title:"Rivalstvo s Frankom Aleyidom",text:"Lider MUP-a i odnos obilježen nesuglasicama te suprotnim interesima.",body:"Frank Aleyid ne gleda blagonaklono na Hollidaye. Njihov odnos predstavlja rivalstvo i prostor mogućih sukoba interesa.\n\nKonkretni događaji nisu unaprijed napisani kao server činjenice. Potvrđene IC zabilješke mogu se dodati u posebnom dosjeu."},
+{date:"DANAS",title:"Pozicija obitelji",text:"Holliday Family nastavlja predstavljati bogatstvo, utjecaj i snagu zajedničkog imena.",body:"Danas Holliday Family stoji kao jedna od najbogatijih, najutjecajnijih i najmoćnijih obitelji na YUnited Balkan RolePlay serveru.\n\nNjezina filozofija ostaje nepromijenjena: jedna obitelj, jedna krv, jedna dominacija. MORE THAN A NAME. IT'S A LEGACY."}
+];
+const galleryData=[
+{src:img("photo-1600607687939-ce8a6c25118c",1400),title:"Holliday Residence · Los Santos"},
+{src:img("photo-1503376780353-7e6692767b70",1000),title:"Privatna garaža"},
+{src:img("photo-1493238792000-8113da705763",1000),title:"Obiteljska kolekcija"},
+{src:img("photo-1600566753086-00f18fb6b3ea",1000),title:"Interijer rezidencije"},
+{src:img("photo-1519501025264-65ba15a82390",1000),title:"Los Santos · Noćni zapis"},
+{src:img("photo-1449824913935-59a10b8d2000",1000),title:"Gradska arhiva"}
+];
+function personCard(id,index){const p=people[id];return `<button class="member reveal" data-person="${id}"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="member-no">0${index+1}</span><div class="member-info"><small>Holliday Bloodline</small><h3>${p.name.toUpperCase()}</h3><span>${p.role}</span></div></button>`}
+$("#members").innerHTML=familyIds.map(personCard).join("");
+$("#allies").innerHTML=allyIds.map(id=>{const p=people[id];return `<button class="ally reveal" data-person="${id}"><img src="${p.image}" alt="${p.name}" loading="lazy"><div><h3>${p.name.toUpperCase()}</h3><p>Otvori profil →</p></div></button>`}).join("");
+$("#galleryGrid").innerHTML=galleryData.map((g,i)=>`<button class="reveal" data-gallery="${i}" aria-label="Otvori: ${g.title}"><img src="${g.src}" alt="${g.title}" loading="lazy"><span>${g.title.toUpperCase()}</span></button>`).join("");
+let activeStory=0;
+function renderStories(){ $("#storyList").innerHTML=stories.map((s,i)=>`<button class="story-item ${i===activeStory?"active":""}" data-select-story="${i}"><time>${s.date}</time><span>${s.title}</span></button>`).join("");const s=stories[activeStory];$("#storyPreview").innerHTML=`<div class="eyebrow">${s.date} · FAMILY CHRONICLE</div><h3>${s.title}</h3><p>${s.text}</p><button class="btn ghost" data-story="${activeStory}">Pročitaj cijeli zapis</button>`}
+renderStories();
+let previousFocus=null;
+function openModal(html){previousFocus=document.activeElement;$("#modalContent").innerHTML=html;$("#modal").classList.add("open");document.body.classList.add("locked");$("#modalClose").focus()}
+function closeModal(){ $("#modal").classList.remove("open");document.body.classList.remove("locked");if(previousFocus)previousFocus.focus() }
+function openPerson(id){const p=people[id];if(!p)return;openModal(`<div class="profile-modal"><img src="${p.image}" alt="${p.name}"><div class="profile-copy"><div class="eyebrow">Family archive · Personal file</div><h2>${p.name.toUpperCase()}</h2><div class="role">${p.role}</div><div class="traits">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div><p>${p.bio}</p><p>${p.history}</p><div class="relation-note">${p.relation}</div></div></div>`)}
+function openStory(i){const s=stories[i];openModal(`<article class="article"><div class="article-meta">${s.date} · HOLLIDAY FAMILY CHRONICLE</div><h2>${s.title.toUpperCase()}</h2><div class="article-body">${s.body}</div><div class="article-nav">${i>0?`<button class="btn ghost" data-story="${i-1}">← Prethodno</button>`:"<span></span>"}${i<stories.length-1?`<button class="btn ghost" data-story="${i+1}">Sljedeće →</button>`:"<span></span>"}</div></article>`)}
+function openLocation(id){const ls=id==="ls";openModal(`<article class="article"><div class="article-meta">TERRITORY RECORD · ${ls?"LOS SANTOS":"SAN FIERRO"}</div><h2>${ls?"SJEDIŠTE NASLJEĐA":"UTJECAJ I SURADNJA"}</h2><div class="article-body">${ls?"Los Santos je središte identiteta i nasljeđa obitelji Holliday. Ova oznaka predstavlja obiteljsku povezanost s gradom, bez navođenja nepotvrđenih teritorijalnih posjeda.":"San Fierro povezan je s utjecajem Eliasa Benneta i bliskom suradnjom koju Holliday Family održava s njim. Nema dodatnih potvrđenih teritorijalnih podataka."}</div></article>`)}
+let toastTimer;function toast(msg){$("#toast").textContent=msg;$("#toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").classList.remove("show"),2500)}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-person]");if(p)openPerson(p.dataset.person);const s=e.target.closest("[data-story]");if(s)openStory(Number(s.dataset.story));const ss=e.target.closest("[data-select-story]");if(ss){activeStory=Number(ss.dataset.selectStory);renderStories()}const g=e.target.closest("[data-gallery]");if(g){const item=galleryData[Number(g.dataset.gallery)];openModal(`<img class="lightbox-img" src="${item.src}" alt="${item.title}"><div class="lightbox-caption">${item.title}</div>`)}const l=e.target.closest("[data-location]");if(l)openLocation(l.dataset.location)});
+$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();$("#mobileMenu").classList.remove("open")}});
+$("#memberSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();const found=familyIds.filter(id=>(people[id].name+" "+people[id].role).toLowerCase().includes(q));$("#members").innerHTML=found.length?found.map((id)=>personCard(id,familyIds.indexOf(id))).join(""):`<div class="empty">Nijedan član ne odgovara pretrazi.</div>`});
+const menu=$("#mobileMenu");$("#menuBtn").addEventListener("click",()=>menu.classList.toggle("open"));$$("a",menu).forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
+$("#copyIp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("82.22.145.93:7777");toast("IP adresa je kopirana.")}catch{const t=document.createElement("textarea");t.value="82.22.145.93:7777";document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("IP adresa je kopirana.")}});
+const eventKey="holliday_frank_events_v1";let customEvents=[];try{customEvents=JSON.parse(localStorage.getItem(eventKey)||"[]");if(!Array.isArray(customEvents))customEvents=[]}catch{customEvents=[]}
+function renderEvents(){ $("#events").innerHTML=customEvents.length?customEvents.map((ev,i)=>`<div class="event"><time>${escapeHtml(ev.date)}</time><p>${escapeHtml(ev.text)}</p><button data-delete-event="${i}" aria-label="Obriši događaj">×</button></div>`).join(""):`<div class="event"><p>Još nema upisanih IC događaja. Nepotvrđene činjenice nisu izmišljene.</p></div>`}
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]))}
+renderEvents();$("#eventForm").addEventListener("submit",e=>{e.preventDefault();const date=$("#eventDate").value,text=$("#eventText").value.trim();if(!date||!text)return;customEvents.push({date,text});customEvents.sort((a,b)=>b.date.localeCompare(a.date));try{localStorage.setItem(eventKey,JSON.stringify(customEvents))}catch{}renderEvents();e.target.reset();toast("IC događaj je dodan u dosje.")});$("#events").addEventListener("click",e=>{const b=e.target.closest("[data-delete-event]");if(!b)return;customEvents.splice(Number(b.dataset.deleteEvent),1);try{localStorage.setItem(eventKey,JSON.stringify(customEvents))}catch{}renderEvents();toast("Zapis je uklonjen.")});
+function buildNetwork(){const svg=$("#network"),w=svg.clientWidth,h=svg.clientHeight,cx=w/2,cy=h/2;svg.setAttribute("viewBox",`0 0 ${w} ${h}`);const nodes=[{id:"john",x:cx,y:cy,core:1}];familyIds.slice(1).forEach((id,i)=>{const a=(-150+i*42)*Math.PI/180;nodes.push({id,x:cx+Math.cos(a)*Math.min(w*.19,190),y:cy+Math.sin(a)*Math.min(h*.31,170)})});["elias","belmin","leonid","dexter","amra","frank"].forEach((id,i)=>{const a=(-90+i*60)*Math.PI/180;nodes.push({id,x:cx+Math.cos(a)*Math.min(w*.39,470),y:cy+Math.sin(a)*Math.min(h*.4,220),rival:id==="frank"})});let html="";nodes.slice(1).forEach(n=>{const silver=["leonid","dexter","amra"].includes(n.id),red=n.id==="frank";html+=`<line class="net-line" x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="${red?"#8b303b":silver?"#a8adb4":"#c9a45c"}"/>`});nodes.forEach(n=>{const p=people[n.id],short=p.name.split(" ")[0].toUpperCase();html+=`<g class="net-node ${n.core?"core":""} ${n.rival?"rival":""}" data-person="${n.id}" transform="translate(${n.x},${n.y})" role="button" tabindex="0"><circle r="${n.core?39:27}"/><text y="${n.core?58:43}">${short}</text></g>`});svg.innerHTML=html;$$('.net-node',svg).forEach(n=>n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPerson(n.dataset.person)}}))}
+buildNetwork();let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(buildNetwork,180)});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target)}}),{threshold:.08});function observeReveals(){$$(".reveal").forEach(el=>revealObserver.observe(el))}observeReveals();
+window.addEventListener("scroll",()=>$("#topbar").classList.toggle("scrolled",scrollY>40),{passive:true});document.addEventListener("pointermove",e=>{$(".cursor").style.left=e.clientX+"px";$(".cursor").style.top=e.clientY+"px"},{passive:true});
+let audioCtx=null,audioNodes=[],musicOn=false;
+function startMusic(){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const master=audioCtx.createGain();master.gain.setValueAtTime(0,audioCtx.currentTime);master.gain.linearRampToValueAtTime(.055,audioCtx.currentTime+1.5);master.connect(audioCtx.destination);[55,82.41,110,164.81].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i<2?"sine":"triangle";o.frequency.value=f;g.gain.value=i<2?.35:.08;o.connect(g);g.connect(master);o.start();audioNodes.push(o,g)});audioNodes.push(master);musicOn=true;$("#soundBtn").classList.add("playing");$("#soundBtn").setAttribute("aria-pressed","true");$("#soundBtn").setAttribute("aria-label","Isključi glazbu")}
+function stopMusic(){if(audioCtx){const master=audioNodes[audioNodes.length-1];if(master&&master.gain)master.gain.linearRampToValueAtTime(0,audioCtx.currentTime+.4);setTimeout(()=>{audioNodes.forEach(n=>{try{if(n.stop)n.stop();n.disconnect()}catch{}});audioNodes=[]},500)}musicOn=false;$("#soundBtn").classList.remove("playing");$("#soundBtn").setAttribute("aria-pressed","false");$("#soundBtn").setAttribute("aria-label","Uključi glazbu")}
+$("#soundBtn").addEventListener("click",()=>musicOn?stopMusic():startMusic());
+function initThree(){if(!window.THREE)return;const canvas=$("#villa"),scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x070706,.027);const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,200);camera.position.set(17,10,24);camera.lookAt(0,2,0);const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x070706,1);scene.add(new THREE.HemisphereLight(0xbfa574,0x080706,.45));const moon=new THREE.DirectionalLight(0xe9c77e,1.5);moon.position.set(-8,15,8);scene.add(moon);const warm=new THREE.PointLight(0xc47a35,35,30);warm.position.set(0,4,7);scene.add(warm);const mat=new THREE.MeshStandardMaterial({color:0x171512,roughness:.75,metalness:.15}),trim=new THREE.MeshStandardMaterial({color:0x5a4729,roughness:.55,metalness:.45}),glass=new THREE.MeshStandardMaterial({color:0x7a4b21,emissive:0x5a2d0d,emissiveIntensity:.7});function box(w,h,d,x,y,z,m=mat){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o}box(20,.5,14,0,-.2,0);box(13,4,7,0,2,0);box(7,3,8,-8,1.5,-1);box(7,3,8,8,1.5,-1);box(5,6,5,0,4,-1);box(15,.3,8,0,4.2,0,trim);box(6,.35,6,0,7.1,-1,trim);for(let x=-5;x<=5;x+=2.5){box(1.25,1.8,.12,x,2.2,3.56,glass);box(.13,3,.13,x+1,1.7,4,trim)}for(const x of[-10,-8,-6,6,8,10])box(1.15,1.5,.12,x,1.8,3.06,glass);box(2.4,3,.2,0,1.5,3.58,trim);box(30,.3,30,0,-.55,0,new THREE.MeshStandardMaterial({color:0x090908}));for(let i=0;i<18;i++){const a=i/18*Math.PI*2,r=19+Math.random()*8;box(.18,4+Math.random()*5,.18,Math.cos(a)*r,2,Math.sin(a)*r,trim)}const geo=new THREE.BufferGeometry(),count=180,pos=new Float32Array(count*3);for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*45;pos[i*3+1]=Math.random()*18;pos[i*3+2]=(Math.random()-.5)*30}geo.setAttribute("position",new THREE.BufferAttribute(pos,3));const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xc9a45c,size:.035,transparent:true,opacity:.55}));scene.add(particles);let mx=0,my=0;document.addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2},{passive:true});const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();camera.position.x=17+Math.sin(t*.09)*1.5+mx*.6;camera.position.y=10-my*.35;camera.lookAt(0,2,0);particles.rotation.y=t*.012;renderer.render(scene,camera)}animate();window.addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)})}
+try{initThree()}catch(err){console.warn("3D prikaz nije dostupan; arhiva ostaje funkcionalna.",err)}
+window.addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("done"),650));setTimeout(()=>$("#loader").classList.add("done"),3000);
+</script>
 </body>
 </html>
